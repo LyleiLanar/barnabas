@@ -1,12 +1,12 @@
 /**
- * Függőség nélküli helyi szerver: a src/ mappát szolgálja ki, hogy a forrás build nélkül,
- * ES modulokkal fusson a böngészőben.
+ * Dependency-free local server for src/, so the source runs in the browser as ES modules
+ * without a build.
  *
- * Használat:
+ * Usage:
  *   npm start                  http://localhost:8000
- *   PORT=3000 npm start        más porton
+ *   PORT=3000 npm start        on another port
  *
- * Csak a saját gépről érhető el, és a src/ mappán kívüli fájlt nem ad ki.
+ * Listens on localhost only and never serves a file outside src/.
  */
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
@@ -29,8 +29,8 @@ const TYPES = {
 };
 
 /**
- * A kérés útvonalából a kiszolgálandó fájl abszolút útvonala, vagy null, ha az a src/
- * mappán kívülre mutatna (például kódolt `..%2f` részekkel).
+ * Absolute path of the file for a request URL, or null when it would leave src/
+ * (for example through encoded `..%2f` segments).
  * @param {string} url
  * @returns {string | null}
  */
@@ -68,6 +68,6 @@ export function createDevServer() {
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const port = Number(process.env.PORT) || 8000;
   createDevServer().listen(port, HOST, () => {
-    console.log(`Barnabás forrásból: http://localhost:${port}`);
+    console.log(`Barnabás from source: http://localhost:${port}`);
   });
 }

@@ -16,7 +16,7 @@ before(async () => {
 after(() => new Promise((done) => server.close(done)));
 
 /**
- * Nyers útvonallal kér le, hogy a kliens ne normalizálja a `..` részeket.
+ * Requests a raw path, so the client does not normalize `..` segments.
  * @param {string} path
  * @returns {Promise<{ status: number, type: string, body: string }>}
  */
@@ -33,25 +33,25 @@ function get(path) {
   });
 }
 
-test("a gyökér a forrás nyitóoldalát adja", async () => {
+test("the root serves the source index page", async () => {
   const res = await get("/");
   assert.equal(res.status, 200);
   assert.match(res.type, /^text\/html/);
   assert.match(res.body, /<script type="module"/);
 });
 
-test("a JS modult a böngésző által elvárt típussal küldi", async () => {
+test("JS modules are served with the MIME type browsers require", async () => {
   const res = await get("/js/main.js");
   assert.equal(res.status, 200);
   assert.match(res.type, /^text\/javascript/);
 });
 
-test("nem létező fájlra 404", async () => {
+test("a missing file gives 404", async () => {
   const res = await get("/nincs-ilyen.js");
   assert.equal(res.status, 404);
 });
 
-test("a src mappán kívüli fájlt nem adja ki", async () => {
+test("files outside src/ are never served", async () => {
   for (const path of ["/../package.json", "/%2e%2e/package.json", "/js/..%2f..%2fpackage.json"]) {
     const res = await get(path);
     assert.notEqual(res.status, 200, path);
