@@ -1,7 +1,7 @@
 /**
- * A képernyő ébren tartása (Screen Wake Lock API), hogy sütés közben, lisztes kézzel
- * ne kelljen felébreszteni a telefont. Ahol nem támogatott vagy nem engedélyezett,
- * csendben nem csinál semmit.
+ * Keeps the screen awake (Screen Wake Lock API) so nobody has to wake the phone
+ * with floury hands while baking. Where it is unsupported or not allowed, it
+ * silently does nothing.
  */
 export function createWakeLock() {
   const api = /** @type {any} */ (navigator).wakeLock;
@@ -19,9 +19,9 @@ export function createWakeLock() {
     }
   }
 
-  // Váltás után a böngésző elengedi a zárat, visszatéréskor újra kérjük.
+  // The browser releases the lock when the page is hidden; request it again on return.
   document.addEventListener("visibilitychange", acquire);
-  // Néhány böngésző csak felhasználói művelet után engedi.
+  // Some browsers only grant it after a user gesture.
   document.addEventListener("pointerdown", acquire, { passive: true });
 
   return {

@@ -1,9 +1,9 @@
 /**
- * Fiókos mentés a claude.ai oldalon (`db` képesség).
+ * Account-backed saving on claude.ai (the `db` capability).
  *
- * A pipák a bejelentkezett néző saját, privát dokumentumába kerülnek:
- * `data/users/<azonosító>/progress` → `{ v: 1, states: { <receptId>: Progress } }`.
- * Ha ez nem érhető el (kijelentkezve, GitHub Pages, helyi fájl), csak a böngésző tárol.
+ * Ticks go into the signed-in viewer's own private document:
+ * `data/users/<id>/progress` → `{ v: 1, states: { <recipeId>: Progress } }`.
+ * When that is unavailable (signed out, GitHub Pages, local file), only the browser stores them.
  */
 
 /** @typedef {"local" | "loading" | "ok" | "slow" | "err"} SyncStatus */
@@ -14,9 +14,9 @@ const FATAL_CODES = new Set(["invalid_argument", "revoked", "not_granted"]);
 
 /**
  * @param {object} options
- * @param {() => Record<string, unknown>} options.collect       Az összes recept aktuális állapota.
- * @param {(remote: Record<string, unknown>) => void} options.apply  Távoli állapot betöltése.
- * @param {() => boolean} options.hasLocalProgress              Van-e már pipa a böngészőben.
+ * @param {() => Record<string, unknown>} options.collect
+ * @param {(remote: Record<string, unknown>) => void} options.apply
+ * @param {() => boolean} options.hasLocalProgress
  * @param {(status: SyncStatus) => void} options.onStatus
  * @returns {{ schedulePush: () => void }}
  */
@@ -60,13 +60,13 @@ export function connectAccountSync({ collect, apply, hasLocalProgress, onStatus 
   function onSnapshot(snap) {
     const fresh = !snap.metadata.fromCache;
     if (snap.exists) {
-      // Saját, még úton lévő írás közben nem írjuk felül a helyi állapotot.
+      // Don't overwrite local state while our own write is still in flight.
       if (dirty || (writing && !snap.metadata.hasPendingWrites)) return;
       apply(snap.data()?.states ?? {});
       if (fresh) onStatus("ok");
     } else if (fresh) {
       onStatus("ok");
-      // Első belépés: a böngészőben már meglévő pipák feltöltése.
+      // First sign-in: upload the ticks already stored in the browser.
       if (!migrated) {
         migrated = true;
         if (hasLocalProgress()) schedulePush();

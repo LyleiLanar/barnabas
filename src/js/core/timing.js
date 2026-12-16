@@ -1,7 +1,7 @@
 /**
- * Várakozások: ha egy kipipálható tételnek van `wait` értéke (perc), kiszámoljuk, mikorra
- * esedékes az előző tétel, vagy az előző lépés befejezésének időpontjához képest.
- * Csak tiszta függvények, az idő mindig paraméterként érkezik.
+ * Waits: when a tickable item has a `wait` value (minutes), compute when it is due,
+ * counted from when the previous item was ticked or the previous step was completed.
+ * Pure functions only; the current time is always passed in.
  */
 
 /** @typedef {import("../recipes/types.js").Recipe} Recipe */
@@ -12,7 +12,7 @@ const MINUTE = 60_000;
 /**
  * @param {Recipe} recipe
  * @param {Progress} p
- * @returns {Record<string, number>}  tétel id → esedékesség (ms időbélyeg), csak a még nem kipipáltakra.
+ * @returns {Record<string, number>}  item id → due time (ms timestamp), only for items not yet ticked.
  */
 export function dueTimes(recipe, p) {
   /** @type {Record<string, number>} */
@@ -28,7 +28,7 @@ export function dueTimes(recipe, p) {
         continue;
       }
       if (task.wait && reference !== null) due[task.sub] = reference + task.wait * MINUTE;
-      // A következő tételek ehhez a még ki nem pipált tételhez igazodnak.
+      // Later items wait on this unticked one, so they have no reference time yet.
       reference = null;
     }
   });
@@ -36,7 +36,7 @@ export function dueTimes(recipe, p) {
 }
 
 /**
- * Rövid magyar időpont: „14:05”, „holnap 9:30”, „tegnap 22:10” vagy „dec. 18. 9:30”.
+ * Short Hungarian time label: „14:05”, „holnap 9:30”, „tegnap 22:10” or „dec. 18. 9:30”.
  * @param {number} ts
  * @param {number} now
  */
@@ -51,7 +51,7 @@ export function formatWhen(ts, now) {
 }
 
 /**
- * Mennyi van még hátra: „még 25 perc”, „még 2 óra 5 perc”, vagy „most” ha már esedékes.
+ * Time remaining: „még 25 perc”, „még 2 óra 5 perc”, or „most” once it is due.
  * @param {number} ts
  * @param {number} now
  */
@@ -65,7 +65,7 @@ export function formatRemaining(ts, now) {
 
 const MONTHS = ["jan.", "febr.", "márc.", "ápr.", "máj.", "jún.", "júl.", "aug.", "szept.", "okt.", "nov.", "dec."];
 
-/** Naptári napok különbsége helyi idő szerint. @param {number} ts @param {number} now */
+/** Difference in calendar days, in local time. @param {number} ts @param {number} now */
 function dayDiff(ts, now) {
   const a = new Date(ts), b = new Date(now);
   const day = (/** @type {Date} */ x) => Date.UTC(x.getFullYear(), x.getMonth(), x.getDate());

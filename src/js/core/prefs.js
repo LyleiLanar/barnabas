@@ -1,17 +1,17 @@
 /**
- * Felhasználói beállítások sütiben (és tartalékként a böngésző tárolójában, mert egyes
- * beágyazott nézetek a sütit nem engedik). A pipáktól függetlenek, nem szinkronizálódnak.
+ * User preferences in a cookie (with localStorage as a fallback, because some embedded
+ * views block cookies). They are independent of the ticks and are not synced.
  */
 import { cleanName } from "./naming.js";
 
 const PREFIX = "barnabas_";
-const MAX_AGE_S = 60 * 60 * 24 * 400; // a böngészők legfeljebb ~400 napig tartanak meg sütit
+const MAX_AGE_S = 60 * 60 * 24 * 400; // browsers keep a cookie for at most ~400 days
 
 /**
  * @typedef {object} Prefs
- * @property {string} starterName  A kovász neve.
- * @property {boolean} keepAwake   Ne aludjon el a képernyő, amíg az oldal nyitva van.
- * @property {boolean} helpSeen    Látta-e már a súgót (első látogatáskor magától nyílik).
+ * @property {string} starterName
+ * @property {boolean} keepAwake   Keep the screen awake while the page is open.
+ * @property {boolean} helpSeen    Help opens by itself until it has been seen once.
  */
 
 /** @returns {Prefs} */
@@ -31,7 +31,7 @@ export function savePrefs(changes) {
 }
 
 /**
- * @param {string} cookieString  A `document.cookie` értéke.
+ * @param {string} cookieString  The value of `document.cookie`.
  * @returns {Record<string, string>}
  */
 export function parseCookies(cookieString) {
@@ -41,7 +41,7 @@ export function parseCookies(cookieString) {
     const eq = part.indexOf("=");
     if (eq < 0) continue;
     const key = part.slice(0, eq).trim();
-    try { out[key] = decodeURIComponent(part.slice(eq + 1).trim()); } catch { /* hibás érték: kihagyjuk */ }
+    try { out[key] = decodeURIComponent(part.slice(eq + 1).trim()); } catch { /* malformed value: skip it */ }
   }
   return out;
 }
@@ -51,7 +51,7 @@ function read(key) {
   try {
     const value = parseCookies(document.cookie)[PREFIX + key];
     if (value !== undefined) return value;
-  } catch { /* a süti nem elérhető */ }
+  } catch { /* cookies unavailable */ }
   try { return localStorage.getItem(PREFIX + key); } catch { return null; }
 }
 
@@ -60,6 +60,6 @@ function write(key, value) {
   try {
     const path = location.pathname.replace(/[^/]*$/, "") || "/";
     document.cookie = `${PREFIX}${key}=${encodeURIComponent(value)}; max-age=${MAX_AGE_S}; path=${path}; SameSite=Lax`;
-  } catch { /* a süti nem elérhető */ }
-  try { localStorage.setItem(PREFIX + key, value); } catch { /* tárolás nélkül is működik */ }
+  } catch { /* cookies unavailable */ }
+  try { localStorage.setItem(PREFIX + key, value); } catch { /* the page works without storage */ }
 }

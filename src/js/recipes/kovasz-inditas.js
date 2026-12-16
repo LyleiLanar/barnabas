@@ -1,7 +1,7 @@
 /** @typedef {import("./types.js").Recipe} Recipe */
 
 /**
- * Kovász indítása nulláról, kb. két hét alatt.
+ * Starting a sourdough starter from scratch, in about two weeks.
  * @type {Recipe}
  */
 export const kovaszInditas = {

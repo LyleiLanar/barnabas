@@ -4,20 +4,20 @@
 /** @typedef {import("./types.js").Trouble} Trouble */
 
 /**
- * Új receptet készít egy meglévőből úgy, hogy az alaprecept változatlan marad.
+ * Builds a new recipe from an existing one, leaving the base recipe unchanged.
  *
- * A lépések azonosítóinak előtagja kicserélődik (pl. "s-" → "b-"), hogy a két recept
- * pipái külön mentődjenek. A `patch` kulcsai már az új azonosítók.
+ * The step id prefix is swapped (e.g. "s-" → "b-") so the two recipes save their
+ * checkmarks separately. The keys of `patch` are already the new ids.
  *
  * @param {Recipe} base
  * @param {object} options
  * @param {string} options.title
  * @param {string} options.key
  * @param {string} options.lead
- * @param {[string, string]} options.renameIds  [régi előtag, új előtag]
- * @param {Step[]} [options.prepend]           Az elejére beszúrt új lépések.
- * @param {Record<string, (step: Step) => Step>} [options.patch]  Lépésenkénti módosítás.
- * @param {Trouble[]} [options.extraTrouble]   A hibakereső végére kerülő új sorok.
+ * @param {[string, string]} options.renameIds  [old prefix, new prefix]
+ * @param {Step[]} [options.prepend]           New steps inserted at the start.
+ * @param {Record<string, (step: Step) => Step>} [options.patch]  Per-step changes.
+ * @param {Trouble[]} [options.extraTrouble]   Rows appended to the troubleshooting list.
  * @returns {Recipe}
  */
 export function deriveRecipe(base, { title, key, lead, renameIds, prepend = [], patch = {}, extraTrouble = [] }) {
@@ -28,7 +28,7 @@ export function deriveRecipe(base, { title, key, lead, renameIds, prepend = [], 
   }));
 
   const unknown = Object.keys(patch).filter(id => !renamed.some(step => step.id === id));
-  if (unknown.length) throw new Error(`deriveRecipe(${key}): nincs ilyen lépés: ${unknown.join(", ")}`);
+  if (unknown.length) throw new Error(`deriveRecipe(${key}): no such step: ${unknown.join(", ")}`);
 
   return {
     title,
@@ -40,9 +40,9 @@ export function deriveRecipe(base, { title, key, lead, renameIds, prepend = [], 
 }
 
 /**
- * A kipipálható tételek szövegét cseréli `sub` azonosító alapján.
+ * Replaces the text of checkable items by their `sub` id.
  * @param {Task[]} tasks
- * @param {Record<string, string>} texts  sub → új szöveg
+ * @param {Record<string, string>} texts  sub → new text
  * @returns {Task[]}
  */
 export function replaceSubTexts(tasks, texts) {
@@ -52,7 +52,7 @@ export function replaceSubTexts(tasks, texts) {
 }
 
 /**
- * Elemet szúr be egy tömb adott pozíciójára, új tömbként.
+ * Returns a new array; the input is not mutated.
  * @template T
  * @param {T[]} list
  * @param {number} index

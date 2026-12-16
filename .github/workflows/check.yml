@@ -1,4 +1,4 @@
-name: Ellenőrzés
+name: Check
 
 on:
   push:
@@ -12,5 +12,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Tesztek (a build frissességét is ellenőrzik)
+      - name: Tests (also check that the build is up to date)
         run: node --test

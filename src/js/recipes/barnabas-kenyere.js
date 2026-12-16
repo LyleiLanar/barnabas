@@ -2,7 +2,7 @@ import { deriveRecipe, insertAt } from "./derive.js";
 import { kovaszosCipo } from "./kovaszos-cipo.js";
 
 /**
- * Barnabás kenyere: a kovászos cipó magvas, részben teljes kiőrlésű változata.
+ * Barnabás's bread: a seeded, partly wholemeal variant of the sourdough loaf.
  * @type {import("./types.js").Recipe}
  */
 export const barnabasKenyere = deriveRecipe(kovaszosCipo, {

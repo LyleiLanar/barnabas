@@ -1,7 +1,7 @@
 /** @typedef {import("./types.js").Recipe} Recipe */
 
 /**
- * Sajtos keksz a felesleg (kidobott) kovászból.
+ * Cheese crackers made from discarded starter.
  * @type {Recipe}
  */
 export const sajtosKeksz = {
