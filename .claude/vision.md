@@ -17,7 +17,12 @@ de élesztős is lehet köztük.
 - Nincs sütisáv: csak azt tároljuk, ami a működéshez kell, és ezt egy rövid tájékoztató
   elmondja.
 
-## Első kör (MVP)
+## Első kör: 1.0
+
+A mai élő oldal a 0.x változat; az első kör adja az 1.0-t. A „Később” lista itemjei az
+1.1, 1.2 és további változatokba kerülnek, a kisebb javítások az 1.0.1 és hasonló számokat
+kapják. A boardon a Barnabás változatainak címkéje „b”-vel kezdődik (például b1.0), hogy ne
+ütközzön a többi sáv címkéivel.
 
 1. Kezdőút: kapott kovásszal vagy nulláról.
 2. Kovásznapló: mikor etetted, mikorra várható a csúcs, mikor esedékes a következő etetés.
