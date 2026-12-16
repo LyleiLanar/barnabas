@@ -1,5 +1,6 @@
 // The repository's instructions for Claude Code sessions: the push stays the owner's, the instructions load the
-// shared workflow and the lessons, every open lesson keeps its format, and nothing meant for sessions is published.
+// shared workflow, the lessons and the vision, every open lesson keeps its format, and nothing meant for sessions
+// is published.
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
@@ -44,18 +45,20 @@ test("the push rules leave the other git commands alone", () => {
 });
 
 // Imports in .claude/CLAUDE.md resolve against its own folder.
-test("the instructions load the shared workflow and the lessons, and stay short enough to be read whole", () => {
+test("the instructions load the shared workflow, the lessons and the vision, and stay short enough to be read whole", () => {
   const lines = read(".claude/CLAUDE.md").trimEnd().split(/\r?\n/);
   assert.ok(lines.includes("@shared-workflow.md"));
   assert.ok(lines.includes("@lessons.md"));
+  assert.ok(lines.includes("@vision.md"), "CLAUDE.md does not load the vision");
   assert.match(read(".claude/shared-workflow.md"), /^# Shared workflow\n/);
   assert.match(read(".claude/lessons.md"), /^# Lessons\n/);
+  assert.match(read(".claude/vision.md"), /^# A Barnabás víziója\n/);
   assert.ok(lines.length <= CLAUDE_MD_LIMIT, `CLAUDE.md has ${lines.length} lines, the limit is ${CLAUDE_MD_LIMIT}`);
 });
 
 // GitHub Pages publishes the repository root but skips folders whose name starts with a dot.
 test("no session file sits where GitHub Pages would publish it", () => {
-  for (const path of ["CLAUDE.md", "AGENTS.md", "lessons.md", "docs/lessons.md"]) {
+  for (const path of ["CLAUDE.md", "AGENTS.md", "lessons.md", "docs/lessons.md", "VISION.md", "vision.md", "docs/vision.md"]) {
     assert.ok(!existsSync(url(path)), `${path} would be published`);
   }
 });
