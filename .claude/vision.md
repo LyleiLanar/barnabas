@@ -23,7 +23,8 @@ de élesztős is lehet köztük.
 
 ## Első kör: 1.0
 
-A mai élő oldal a 0.x változat; az első kör adja az 1.0-t. A „Később” lista itemjei az
+A mai élő oldalnak nincs verziószáma. Az 1.0 akkor érvényes, amikor az első kör mindhárom
+itemje a `main`-re, vagyis az élő oldalra kerül. A „Később” lista itemjei az
 1.1, 1.2 és további változatokba kerülnek, a kisebb javítások az 1.0.1 és hasonló számokat
 kapják. A boardon a Barnabás változatainak címkéje „b”-vel kezdődik (például b1.0), hogy ne
 ütközzön a többi sáv címkéivel.
