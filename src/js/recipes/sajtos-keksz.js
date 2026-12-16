@@ -16,7 +16,7 @@ export const sajtosKeksz = {
   steps:[
   {id:"kk-gyujtes", name:"Kovász gyűjtése", time:"pár nap",
    tasks:["Az etetéseknél kimaradó kovászt gyűjtsd egy üvegben a hűtőben, amíg összejön 200 g."],
-   tips:["Mindhárom Barnabásé mehet bele, akár vegyesen is.",
+   tips:["Ha több kovászod van, mindegyikből mehet bele, akár vegyesen is.",
          "Egy hétnél tovább ne tárold, és ha penészes, dobd ki."]},
 
   {id:"kk-hozzavalok", name:"Hozzávalók kikészítése", time:"5 perc",

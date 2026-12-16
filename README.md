@@ -9,6 +9,15 @@ lenyitható és kipipálható, a tippek egy „i” gomb mögött vannak, alul h
 A pipák a böngészőben mentődnek. A claude.ai-os változatban a bejelentkezett felhasználó
 fiókjába is, így ott minden eszközön ugyanazok.
 
+Sütés közben:
+- **Időpontok:** kipipáláskor az oldal megjegyzi az időt, és ahol várni kell (hajtogatás,
+  kovászetetés), kiírja, mikorra esedékes a következő.
+- **Ébren tartott képernyő:** amíg az oldal nyitva van, a telefon nem alszik el.
+- **Visszavonás:** véletlen pipa után 8 másodpercig visszacsinálható.
+- **Ott folytatod, ahol tartottál:** betöltéskor az oldal az aktuális lépéshez ugrik.
+- **Súgó** (?) és **Beállítások** (fogaskerék): a kovász neve és az ébren tartás. A beállítások
+  sütiben tárolódnak (ahol a süti nem elérhető, a böngésző tárolójában).
+
 ## Felépítés
 
 ```
@@ -20,11 +29,15 @@ src/
     config/navigation.js  fülek és változatok → melyik recept látszik
     core/
       routing.js          fül/változat állapot és #hash kezelés (tiszta függvények)
-      progress.js         pipák állapota (tiszta függvények)
+      progress.js         pipák állapota és időbélyegei (tiszta függvények)
+      timing.js           esedékességek és időpontok formázása (tiszta függvények)
+      naming.js           a kovász nevének ragozása a szövegekben
+      prefs.js            beállítások sütiben
       storage.js          biztonságos localStorage
       account-sync.js     fiókos mentés a claude.ai-on (db képesség)
     ui/
       templates.js        HTML-sablonok
+      wake-lock.js        képernyő ébren tartása
       html.js             escape és ikonok
       text.js             állandó feliratok
     recipes/

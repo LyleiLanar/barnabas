@@ -27,6 +27,12 @@ for (const id of RECIPE_IDS) {
     }
   });
 
+  test(`${id}: a várakozási idők pozitív percek`, () => {
+    for (const task of recipe.steps.flatMap(s => s.tasks)) {
+      if (typeof task === "object" && "wait" in task) assert.ok(Number.isInteger(task.wait) && task.wait > 0, task.t);
+    }
+  });
+
   test(`${id}: mennyiségek grammban (nincs dkg, dl, ml)`, () => {
     const text = JSON.stringify(recipe);
     assert.doesNotMatch(text, /\d\s?(dkg|dl|ml)\b/, "régi mértékegység maradt benne");

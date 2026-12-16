@@ -3,13 +3,18 @@ import assert from "node:assert/strict";
 import { normalizeProgress, restoreProgress, emptyProgress, toggleStep, toggleSub, toggleOpen, countDone, hasProgress } from "../src/js/core/progress.js";
 
 const recipe = { steps: [{ id: "a" }, { id: "b" }, { id: "c" }] };
+const blank = { done: {}, sub: {}, open: null, doneAt: {}, subAt: {} };
 
 test("normalizeProgress eldobja a hibás mezőket", () => {
-  assert.deepEqual(normalizeProgress(null), { done: {}, sub: {}, open: null });
+  assert.deepEqual(normalizeProgress(null), blank);
   assert.deepEqual(
-    normalizeProgress({ done: { a: true, b: "igen" }, sub: [1], open: 5, extra: 1 }),
-    { done: { a: true }, sub: {}, open: null },
+    normalizeProgress({ done: { a: true, b: "igen" }, sub: [1], open: 5, doneAt: { a: 1700, b: "x", c: -1 }, extra: 1 }),
+    { ...blank, done: { a: true }, doneAt: { a: 1700 } },
   );
+});
+
+test("a régi, időbélyeg nélküli mentés is betölthető", () => {
+  assert.deepEqual(normalizeProgress({ done: { a: true }, sub: {}, open: "b" }), { ...blank, done: { a: true }, open: "b" });
 });
 
 test("restoreProgress az első még nem kész lépést nyitja le", () => {
@@ -18,27 +23,29 @@ test("restoreProgress az első még nem kész lépést nyitja le", () => {
   assert.equal(restoreProgress(recipe, { done: { a: true, b: true, c: true } }).open, null);
 });
 
-test("toggleStep: kipipálva a következő nem kész lépés nyílik le", () => {
-  const p = { done: { b: true }, sub: {}, open: "a" };
-  const { progress, opened } = toggleStep(recipe, p, "a");
+test("toggleStep: kipipálva a következő nem kész lépés nyílik le, és megjegyzi az időt", () => {
+  const p = { ...blank, done: { b: true }, open: "a" };
+  const { progress, opened } = toggleStep(recipe, p, "a", 1000);
   assert.equal(opened, "c");
-  assert.deepEqual(progress, { done: { a: true, b: true }, sub: {}, open: "c" });
+  assert.deepEqual(progress, { ...blank, done: { a: true, b: true }, open: "c", doneAt: { a: 1000 } });
   assert.deepEqual(p.done, { b: true }, "a bemenet nem változhat");
 });
 
-test("toggleStep: a pipa levétele nem nyit le semmit", () => {
-  const { progress, opened } = toggleStep(recipe, { done: { a: true }, sub: {}, open: "b" }, "a");
+test("toggleStep: a pipa levétele nem nyit le semmit, és törli az időt", () => {
+  const { progress, opened } = toggleStep(recipe, { ...blank, done: { a: true }, open: "b", doneAt: { a: 5 } }, "a", 9);
   assert.equal(opened, null);
-  assert.deepEqual(progress, { done: { a: false }, sub: {}, open: "b" });
+  assert.deepEqual(progress, { ...blank, done: { a: false }, open: "b" });
 });
 
-test("toggleSub, toggleOpen, countDone, hasProgress, emptyProgress", () => {
-  const p = toggleSub(emptyProgress(recipe), "s1");
+test("toggleSub időbélyeggel, toggleOpen, countDone, hasProgress, emptyProgress", () => {
+  const p = toggleSub(emptyProgress(recipe), "s1", 42);
   assert.equal(p.sub.s1, true);
+  assert.equal(p.subAt.s1, 42);
+  assert.equal(toggleSub(p, "s1", 50).subAt.s1, undefined);
   assert.equal(p.open, "a");
   assert.equal(toggleOpen(p, "a").open, null);
   assert.equal(toggleOpen(p, "b").open, "b");
-  assert.deepEqual(countDone(recipe, { done: { a: true, c: true }, sub: {}, open: null }), { done: 2, total: 3 });
+  assert.deepEqual(countDone(recipe, { ...blank, done: { a: true, c: true } }), { done: 2, total: 3 });
   assert.equal(hasProgress(p), true);
   assert.equal(hasProgress(emptyProgress(recipe)), false);
 });

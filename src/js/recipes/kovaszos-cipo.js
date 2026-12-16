@@ -20,7 +20,7 @@ export const kovaszosCipo = {
    tasks:["Etesd meg a kovászt reggel, ahogy szoktad: 50 g kovász + 50 g liszt + 50 g víz.",
           "Húzd a gumit a szintjéhez, és várd meg, amíg a csúcsára ér.",
           {note:true, t:"Kész, ha a duplájára nőtt, a teteje domború és buborékos, és egy kanálnyi fennmarad egy pohár víz tetején (úszópróba)."}],
-   tips:["A csúcsán használd, ne akkor, amikor már összeesett. 24 fokon ez nálad kb. 8 óra.",
+   tips:["A csúcsán használd, ne akkor, amikor már összeesett. 24 °C-on ez általában 4–8 óra.",
          "A tésztához 100 g kell. Ami marad, az lesz a következő kovászod: ugyanúgy eteted tovább, vagy hűtőbe teszed.",
          "Ha az úszópróba nem sikerül, várj még 1 órát, és próbáld újra."]},
 
@@ -54,10 +54,10 @@ export const kovaszosCipo = {
 
   {id:"s-hajtogatas", name:"Első kelesztés hajtogatással", time:"4–5 óra · 24 °C",
    tasks:[{note:true, t:"Hajtogatás: vizes kézzel nyúlj a tészta alá, húzd fel az egyik szélét, és hajtsd át a túloldalára. Fordítsd el a tálat negyed fordulattal, és ismételd meg négyszer."},
-          {sub:"sf1", t:"1. hajtogatás – 30 perc után"},
-          {sub:"sf2", t:"2. hajtogatás – 60 perc után"},
-          {sub:"sf3", t:"3. hajtogatás – 90 perc után"},
-          {sub:"sf4", t:"4. hajtogatás – 120 perc után"},
+          {sub:"sf1", t:"1. hajtogatás – 30 perc után", wait:30},
+          {sub:"sf2", t:"2. hajtogatás – 60 perc után", wait:30},
+          {sub:"sf3", t:"3. hajtogatás – 90 perc után", wait:30},
+          {sub:"sf4", t:"4. hajtogatás – 120 perc után", wait:30},
           "Az utolsó hajtogatás után hagyd letakarva békén kelni.",
           {note:true, t:"Kész, ha kb. másfélszeresére (50–75%-kal) nőtt, a teteje domború, a szélén és a tetején buborékok látszanak, és ha megmozdítod a tálat, a tészta rezeg, mint a kocsonya."}],
    tips:["Kovászos tésztánál ne várd meg a duplázást, mert a hűtőben még tovább kel, és szétfolyhat.",

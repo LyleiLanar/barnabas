@@ -22,7 +22,7 @@ img{max-width:100%}
 /* Layout: egyetlen keskeny oszlop, felül fülek és haladásjelző, alatta lenyitható lépéskártyák */
 :root{
   --bg:#f4f3ef; --surface:#ffffff; --line:#e3ded4; --fg:#2a211b; --muted:#73685c;
-  --accent:#b8701a; --accent-soft:#f6e7cf; --done:#4e7b47; --done-soft:#e3eedf;
+  --accent:#b8701a; --accent-ink:#8f5410; --accent-soft:#f6e7cf; --done:#4e7b47; --done-soft:#e3eedf;
   --tip-bg:#fbf6ec; --tip-line:#ead8b8;
   --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
   --body:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -30,13 +30,13 @@ img{max-width:100%}
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     --bg:#181512; --surface:#221e1a; --line:#363029; --fg:#efe8df; --muted:#a99d90;
-    --accent:#e2a24c; --accent-soft:#3a2c1a; --done:#8cbd82; --done-soft:#24301f;
+    --accent:#e2a24c; --accent-ink:#e2a24c; --accent-soft:#3a2c1a; --done:#8cbd82; --done-soft:#24301f;
     --tip-bg:#2a2319; --tip-line:#4a3b26; color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
   --bg:#181512; --surface:#221e1a; --line:#363029; --fg:#efe8df; --muted:#a99d90;
-  --accent:#e2a24c; --accent-soft:#3a2c1a; --done:#8cbd82; --done-soft:#24301f;
+  --accent:#e2a24c; --accent-ink:#e2a24c; --accent-soft:#3a2c1a; --done:#8cbd82; --done-soft:#24301f;
   --tip-bg:#2a2319; --tip-line:#4a3b26; color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -50,35 +50,37 @@ h1{font-family:var(--display);font-weight:700;font-size:clamp(28px,7vw,40px);lin
 .variant{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .variant-label{font-size:12px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
 .seg{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:99px;background:var(--surface)}
-.seg-btn{font:inherit;font-size:14px;font-weight:500;border:0;background:transparent;color:var(--muted);padding:6px 13px;border-radius:99px;cursor:pointer}
+.seg-btn{font:inherit;font-size:14px;font-weight:500;border:0;background:transparent;color:var(--muted);min-height:44px;padding:6px 14px;border-radius:99px;cursor:pointer}
 .seg-btn[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
-.tab{flex:1;min-width:0;font:inherit;font-size:14px;line-height:1.25;font-weight:600;padding:9px 6px;border:0;border-radius:9px;background:transparent;color:var(--muted);cursor:pointer}
+.tab{flex:1;min-width:0;min-height:44px;font:inherit;font-size:14px;line-height:1.25;font-weight:600;padding:9px 4px;overflow-wrap:anywhere;border:0;border-radius:9px;background:transparent;color:var(--muted);cursor:pointer}
 .tab[aria-selected="true"]{background:var(--accent-soft);color:var(--fg)}
 .progress{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
 .bar{flex:1;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
 .bar span{display:block;height:100%;width:0;background:var(--done);border-radius:99px;transition:width .3s ease}
 .sync{margin:-4px 0 0;font-size:13px;color:var(--muted)}
 .list{display:flex;flex-direction:column;gap:10px}
-.step{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:14px}
 .step.is-done{background:var(--done-soft);border-color:transparent}
 .head{display:flex;align-items:stretch}
-.check{flex:none;width:56px;display:grid;place-items:center;background:none;border:0;cursor:pointer;padding:0}
+.check{flex:none;width:56px;display:grid;place-items:center;background:none;border:0;cursor:pointer;padding:0;position:relative;border-radius:14px 0 0 14px}
+.check::after{content:"";position:absolute;right:0;top:14px;bottom:14px;width:1px;background:var(--line)}
+.step.is-done .check::after{background:transparent}
 .box{width:26px;height:26px;border-radius:8px;border:2px solid var(--muted);display:grid;place-items:center;transition:background .15s,border-color .15s}
 .box svg{width:16px;height:16px;opacity:0}
 .check[aria-pressed="true"] .box{background:var(--done);border-color:var(--done)}
 .check[aria-pressed="true"] .box svg{opacity:1}
 .box svg path{stroke:var(--surface)}
 .step.is-done .box svg path{stroke:var(--done-soft)}
-.toggle{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:14px 14px 14px 0;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.toggle{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:14px;border-radius:0 14px 14px 0;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .ttl{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-.num{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.num{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-ink)}
 .name{font-family:var(--display);font-weight:600;font-size:18px;line-height:1.25}
 .step.is-done .name{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1.5px}
 .time{flex:none;font-size:12.5px;font-weight:500;color:var(--muted);background:var(--bg);border-radius:99px;padding:3px 9px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .step.is-done .time{background:transparent}
 .chev{flex:none;width:18px;height:18px;color:var(--muted);transition:transform .2s}
 .toggle[aria-expanded="true"] .chev{transform:rotate(180deg)}
-.body{padding:2px 16px 16px 56px;display:flex;flex-direction:column;gap:12px}
+.body{padding:2px 16px 16px 70px;display:flex;flex-direction:column;gap:12px}
 .body-top{display:flex;align-items:flex-start;gap:10px}
 .tasks{flex:1;min-width:0;margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
 .tasks li{position:relative;padding-left:16px}
@@ -93,10 +95,11 @@ h1{font-family:var(--display);font-weight:700;font-size:clamp(28px,7vw,40px);lin
 .subcheck[aria-pressed="true"] .box svg{opacity:1}
 .subcheck[aria-pressed="true"] .lbl{color:var(--muted);text-decoration:line-through}
 .subcheck .box svg path{stroke:var(--surface)}
-.info{flex:none;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--accent);background:transparent;color:var(--accent);font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:700;font-size:17px;line-height:1;cursor:pointer;display:grid;place-items:center}
-.info[aria-expanded="true"]{background:var(--accent);color:var(--surface)}
+.info{flex:none;position:relative;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--accent-ink);background:transparent;color:var(--accent-ink);font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:700;font-size:17px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.info::before{content:"";position:absolute;inset:-6px}
+.info[aria-expanded="true"]{background:var(--accent-ink);color:var(--surface)}
 .tips{background:var(--tip-bg);border:1px solid var(--tip-line);border-radius:10px;padding:12px 14px;font-size:14.5px}
-.tips h3{margin:0 0 6px;font-size:12px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--accent)}
+.tips h3{margin:0 0 6px;font-size:12px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--accent-ink)}
 .tips ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
 .trouble{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
 .trouble h2{font-family:var(--display);font-weight:600;font-size:19px;margin:0 0 10px}
@@ -104,9 +107,10 @@ h1{font-family:var(--display);font-weight:700;font-size:clamp(28px,7vw,40px);lin
 .trouble dt{font-weight:600}
 .trouble dd{margin:2px 0 0;color:var(--muted)}
 .reset-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:center}
-.btn{font:inherit;font-size:14px;font-weight:500;border-radius:99px;padding:8px 16px;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--fg)}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--surface)}
-button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn{font:inherit;font-size:14px;font-weight:500;border-radius:99px;min-height:44px;padding:8px 18px;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--fg)}
+.btn.primary{background:var(--accent-ink);border-color:var(--accent-ink);color:var(--surface)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent-ink);outline-offset:2px}
+.check:focus-visible,.toggle:focus-visible{outline-offset:-3px}
 .time-inline{display:none;font-size:12.5px;color:var(--muted)}
 @media (max-width:420px){
   .check{width:48px}
@@ -114,20 +118,74 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   .time{display:none}
   .toggle .time-inline{display:block}
 }
+
+/* Fejléc gombok */
+.topbar{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.actions{display:flex;gap:6px;flex:none}
+.icon-btn{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:inherit;font-size:19px;font-weight:600;cursor:pointer}
+.icon-btn svg{width:22px;height:22px}
+
+/* Ugrás oda, ahol tartasz */
+.jump{align-self:flex-start;min-height:44px;margin-top:-8px;padding:8px 0;border:0;background:none;color:var(--accent-ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+
+/* Kész lépés: tömör, egysoros */
+.step.is-done .toggle{padding-block:9px}
+.step.is-done .num{display:none}
+
+/* Időpontok a tételeken */
+.subcheck{flex-wrap:wrap}
+.subcheck .lbl{flex:1;min-width:0}
+.meta{font-size:12.5px;font-weight:500;font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
+.meta.due{flex-basis:100%;margin-left:32px;color:var(--accent-ink)}
+.meta.due.is-ready{flex-basis:auto;color:var(--surface);background:var(--accent-ink);border-radius:99px;padding:2px 9px}
+
+/* Visszavonás üzenet */
+.toast{position:fixed;z-index:20;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));width:max-content;max-width:calc(100% - 32px);display:flex;align-items:center;gap:12px;padding:8px 8px 8px 18px;border-radius:99px;background:var(--fg);color:var(--bg);box-shadow:0 6px 24px rgb(0 0 0 / .25);font-size:14px}
+.toast span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.toast .btn{background:var(--bg);color:var(--fg);border-color:transparent;font-weight:600}
+
+/* Párbeszédablakok */
+.dialog{width:min(560px, calc(100% - 32px));max-height:calc(100% - 48px);padding:0;overflow:hidden;border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--fg)}
+.dialog::backdrop{background:rgb(0 0 0 / .45)}
+.dialog h2{font-family:var(--display);font-weight:700;font-size:24px;margin:0;padding:20px 20px 0}
+/* A fejléc és a gombok mindig látszanak, csak a tartalom görög. */
+.dialog[open],#settingsForm{display:flex;flex-direction:column;min-height:0}
+#settingsForm{flex:1}
+.dialog-body{padding:8px 20px 4px;display:flex;flex-direction:column;gap:10px;font-size:15px;overflow-y:auto;min-height:0;flex:1}
+.dialog-body h3{margin:10px 0 0;font-size:12px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--accent-ink)}
+.dialog-body ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.dialog-actions{display:flex;justify-content:flex-end;gap:10px;padding:14px 20px 20px;border-top:1px solid var(--line)}
+.field{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.field-label{font-weight:600}
+.field input{font:inherit;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg)}
+.field-hint{margin:0;font-size:13.5px;color:var(--muted)}
+.switch{display:flex;align-items:center;gap:12px;min-height:44px;margin-top:6px;cursor:pointer}
+.switch input{width:22px;height:22px;accent-color:var(--accent-ink);flex:none}
+
+@media (max-width:420px){
+  .seg-btn{padding:6px 11px}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <h1 id="h1">Házi cipó</h1>
+    <div class="topbar">
+      <h1 id="h1">Házi cipó</h1>
+      <div class="actions">
+        <button class="icon-btn" id="helpBtn" type="button" aria-label="Súgó" title="Súgó"><span aria-hidden="true">?</span></button>
+        <button class="icon-btn" id="settingsBtn" type="button" aria-label="Beállítások" title="Beállítások"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
     <div class="tabs" id="tabs" role="tablist" aria-label="Receptek"></div>
     <div class="variant">
       <span class="variant-label">Recept</span>
       <div id="variants"></div>
     </div>
     <p class="lead" id="lead"></p>
-    <div class="progress"><div class="bar"><span id="bar"></span></div><span id="count">0 / 0</span></div>
+    <div class="progress"><div class="bar"><span id="bar"></span></div><span id="count" aria-live="polite">0 / 0</span></div>
+    <button class="jump" id="jump" type="button" hidden></button>
     <p class="sync" id="sync"></p>
   </header>
 
@@ -140,6 +198,68 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
   <div class="reset-row" id="resetRow"></div>
 </div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<dialog class="dialog" id="helpDialog" aria-labelledby="helpTitle">
+  <h2 id="helpTitle">Így használd</h2>
+  <div class="dialog-body">
+    <h3>Lépésről lépésre</h3>
+    <ul>
+      <li>Fent válaszd ki a receptet, alatta a változatát.</li>
+      <li>Koppints egy lépés címére, és lenyílik, mi a teendő.</li>
+      <li>A bal oldali négyzettel pipáld ki, ha kész. Ilyenkor magától lenyílik a következő.</li>
+      <li>A hozzávalókat és a hajtogatásokat külön is kipipálhatod.</li>
+      <li>Az <strong>i</strong> gomb mögött tippek vannak, alul pedig hibakereső, ha valami nem úgy sikerült.</li>
+    </ul>
+    <h3>Időzítés</h3>
+    <ul>
+      <li>Kipipáláskor az oldal megjegyzi az időpontot.</li>
+      <li>Ahol várni kell (hajtogatás, kovász etetése), kiírja, mikorra esedékes a következő, és mennyi idő van még hátra.</li>
+    </ul>
+    <h3>Sütés közben</h3>
+    <ul>
+      <li>Amíg az oldal nyitva van, a képernyő nem alszik el, így lisztes kézzel sem kell felébreszteni. Ezt a Beállításokban kikapcsolhatod.</li>
+      <li>Ha véletlenül pipáltál ki egy lépést, alul a <strong>Visszavonás</strong> gombbal visszacsinálhatod.</li>
+      <li>Ha később visszatérsz, az oldal oda ugrik, ahol tartasz.</li>
+    </ul>
+    <h3>A kovász neve</h3>
+    <ul>
+      <li>A receptek a kovászt a nevén szólítják, alapból <strong>Barnabás</strong>. A Beállításokban átírhatod a sajátodéra.</li>
+    </ul>
+    <h3>Mentés</h3>
+    <ul>
+      <li>A pipák ebben a böngészőben mentődnek. A claude.ai-on bejelentkezve a fiókodba is, így minden eszközön ugyanazok.</li>
+      <li>A <strong>?</strong> gombbal ezt a súgót bármikor újra megnyithatod.</li>
+    </ul>
+  </div>
+  <div class="dialog-actions">
+    <button class="btn primary" type="button" data-close autofocus>Értem</button>
+  </div>
+</dialog>
+
+<dialog class="dialog" id="settingsDialog" aria-labelledby="settingsTitle">
+  <form id="settingsForm">
+    <h2 id="settingsTitle">Beállítások</h2>
+    <div class="dialog-body">
+      <label class="field" for="starterName">
+        <span class="field-label">A kovászod neve</span>
+        <input id="starterName" name="starterName" type="text" maxlength="24" autocomplete="off" placeholder="Barnabás" autofocus>
+        <span class="field-hint">A receptek így szólítják a kovászt. Ha üresen hagyod, Barnabás marad.</span>
+      </label>
+      <label class="switch" for="keepAwake">
+        <input id="keepAwake" name="keepAwake" type="checkbox">
+        <span>Képernyő ébren tartása, amíg az oldal nyitva van</span>
+      </label>
+      <p class="field-hint" id="keepAwakeNote" hidden>Ez a böngésző nem támogatja az ébren tartást.</p>
+      <p class="field-hint">A beállításokat ez a böngésző sütiben jegyzi meg.</p>
+    </div>
+    <div class="dialog-actions">
+      <button class="btn" type="button" data-close>Mégse</button>
+      <button class="btn primary" type="submit">Mentés</button>
+    </div>
+  </form>
+</dialog>
 <script>
 (() => {
 "use strict";
@@ -205,9 +325,9 @@ const elesztosCipo = {
   {id:"hajtogatas", name:"Kelesztés hajtogatással", time:"1,5 óra",
    tasks:["Tedd a tésztát olajozott tálba, és takard le folpackkal vagy nedves konyharuhával.",
           {note:true, t:"Hajtogatás: vizes kézzel nyúlj a tészta alá, húzd fel az egyik szélét, és hajtsd át a túloldalára. Fordítsd el a tálat negyed fordulattal, és ismételd meg négyszer."},
-          {sub:"f1", t:"1. hajtogatás – 30 perc után"},
-          {sub:"f2", t:"2. hajtogatás – 60 perc után"},
-          {sub:"f3", t:"3. hajtogatás – 90 perc után"}],
+          {sub:"f1", t:"1. hajtogatás – 30 perc után", wait:30},
+          {sub:"f2", t:"2. hajtogatás – 60 perc után", wait:30},
+          {sub:"f3", t:"3. hajtogatás – 90 perc után", wait:30}],
    tips:["Az első hajtogatásnál még szakadozni fog, a harmadikra sima és rugalmas lesz.",
          "A sikér pihenés közben is erősödik, ezért nem kell tovább dagasztani.",
          "Langyos helyen (24–26 °C) kel a legjobban. Hideg lakásban jó hely a kikapcsolt sütő égő lámpával."]},
@@ -307,7 +427,7 @@ const kovaszosCipo = {
    tasks:["Etesd meg a kovászt reggel, ahogy szoktad: 50 g kovász + 50 g liszt + 50 g víz.",
           "Húzd a gumit a szintjéhez, és várd meg, amíg a csúcsára ér.",
           {note:true, t:"Kész, ha a duplájára nőtt, a teteje domború és buborékos, és egy kanálnyi fennmarad egy pohár víz tetején (úszópróba)."}],
-   tips:["A csúcsán használd, ne akkor, amikor már összeesett. 24 fokon ez nálad kb. 8 óra.",
+   tips:["A csúcsán használd, ne akkor, amikor már összeesett. 24 °C-on ez általában 4–8 óra.",
          "A tésztához 100 g kell. Ami marad, az lesz a következő kovászod: ugyanúgy eteted tovább, vagy hűtőbe teszed.",
          "Ha az úszópróba nem sikerül, várj még 1 órát, és próbáld újra."]},
 
@@ -341,10 +461,10 @@ const kovaszosCipo = {
 
   {id:"s-hajtogatas", name:"Első kelesztés hajtogatással", time:"4–5 óra · 24 °C",
    tasks:[{note:true, t:"Hajtogatás: vizes kézzel nyúlj a tészta alá, húzd fel az egyik szélét, és hajtsd át a túloldalára. Fordítsd el a tálat negyed fordulattal, és ismételd meg négyszer."},
-          {sub:"sf1", t:"1. hajtogatás – 30 perc után"},
-          {sub:"sf2", t:"2. hajtogatás – 60 perc után"},
-          {sub:"sf3", t:"3. hajtogatás – 90 perc után"},
-          {sub:"sf4", t:"4. hajtogatás – 120 perc után"},
+          {sub:"sf1", t:"1. hajtogatás – 30 perc után", wait:30},
+          {sub:"sf2", t:"2. hajtogatás – 60 perc után", wait:30},
+          {sub:"sf3", t:"3. hajtogatás – 90 perc után", wait:30},
+          {sub:"sf4", t:"4. hajtogatás – 120 perc után", wait:30},
           "Az utolsó hajtogatás után hagyd letakarva békén kelni.",
           {note:true, t:"Kész, ha kb. másfélszeresére (50–75%-kal) nőtt, a teteje domború, a szélén és a tetején buborékok látszanak, és ha megmozdítod a tálat, a tészta rezeg, mint a kocsonya."}],
    tips:["Kovászos tésztánál ne várd meg a duplázást, mert a hűtőben még tovább kel, és szétfolyhat.",
@@ -602,11 +722,11 @@ const kovaszInditas = {
 
   {id:"k-het1", name:"3–7. nap: napi etetés", time:"naponta 5 perc",
    tasks:[{note:true, t:"Minden nap nagyjából ugyanakkor: tarts meg kb. 50 g kovászt, a többit dobd ki. Adj hozzá 50 g lisztet és 50 g vizet, keverd simára, és jelöld meg a szintjét befőttesgumival."},
-          {sub:"kd3", t:"3. nap"},
-          {sub:"kd4", t:"4. nap"},
-          {sub:"kd5", t:"5. nap"},
-          {sub:"kd6", t:"6. nap"},
-          {sub:"kd7", t:"7. nap"}],
+          {sub:"kd3", t:"3. nap", wait:1440},
+          {sub:"kd4", t:"4. nap", wait:1440},
+          {sub:"kd5", t:"5. nap", wait:1440},
+          {sub:"kd6", t:"6. nap", wait:1440},
+          {sub:"kd7", t:"7. nap", wait:1440}],
    tips:["A 2–4. nap körül gyakran nagyon felpezseg. Ezt még nem az élesztők csinálják, ezért nem jelenti, hogy kész.",
          "A 4–7. nap körül sokszor elcsendesedik, mintha meghalt volna. Etesd tovább, ez a legfontosabb szakasz.",
          "Ettől kezdve a liszt fele lehet sima kenyérliszt is.",
@@ -614,13 +734,13 @@ const kovaszInditas = {
 
   {id:"k-het2", name:"8–14. nap: napi etetés", time:"naponta 5 perc",
    tasks:[{note:true, t:"Ugyanúgy, mint eddig: 50 g kovász + 50 g liszt + 50 g víz, naponta egyszer."},
-          {sub:"kd8", t:"8. nap"},
-          {sub:"kd9", t:"9. nap"},
-          {sub:"kd10", t:"10. nap"},
-          {sub:"kd11", t:"11. nap"},
-          {sub:"kd12", t:"12. nap"},
-          {sub:"kd13", t:"13. nap"},
-          {sub:"kd14", t:"14. nap"}],
+          {sub:"kd8", t:"8. nap", wait:1440},
+          {sub:"kd9", t:"9. nap", wait:1440},
+          {sub:"kd10", t:"10. nap", wait:1440},
+          {sub:"kd11", t:"11. nap", wait:1440},
+          {sub:"kd12", t:"12. nap", wait:1440},
+          {sub:"kd13", t:"13. nap", wait:1440},
+          {sub:"kd14", t:"14. nap", wait:1440}],
    tips:["Ilyenkor újra beindul, és egyre kiszámíthatóbban dolgozik.",
          "Ha 4 óránál hamarabb éri el a csúcsát, és utána összeesik, etesd naponta kétszer.",
          "Hidegebb lakásban tovább tarthat, akár 3 hétig is. Ez sem baj.",
@@ -1160,7 +1280,7 @@ const sajtosKeksz = {
   steps:[
   {id:"kk-gyujtes", name:"Kovász gyűjtése", time:"pár nap",
    tasks:["Az etetéseknél kimaradó kovászt gyűjtsd egy üvegben a hűtőben, amíg összejön 200 g."],
-   tips:["Mindhárom Barnabásé mehet bele, akár vegyesen is.",
+   tips:["Ha több kovászod van, mindegyikből mehet bele, akár vegyesen is.",
          "Egy hétnél tovább ne tárold, és ha penészes, dobd ki."]},
 
   {id:"kk-hozzavalok", name:"Hozzávalók kikészítése", time:"5 perc",
@@ -1400,6 +1520,8 @@ const __js_core_progress = (() => {
  * @property {Record<string, boolean>} done  Kész lépések (lépés id → igaz).
  * @property {Record<string, boolean>} sub   Kipipált tételek (sub id → igaz).
  * @property {string | null} open           A lenyitott lépés, vagy null.
+ * @property {Record<string, number>} doneAt  Mikor lett kész egy lépés (ms időbélyeg).
+ * @property {Record<string, number>} subAt   Mikor lett kipipálva egy tétel (ms időbélyeg).
  */
 /** @typedef {import("../recipes/types.js").Recipe} Recipe */
 
@@ -1411,7 +1533,13 @@ const __js_core_progress = (() => {
  */
 function normalizeProgress(value) {
   const o = value && typeof value === "object" ? /** @type {Record<string, unknown>} */ (value) : {};
-  return { done: booleanMap(o.done), sub: booleanMap(o.sub), open: typeof o.open === "string" ? o.open : null };
+  return {
+    done: booleanMap(o.done),
+    sub: booleanMap(o.sub),
+    open: typeof o.open === "string" ? o.open : null,
+    doneAt: timeMap(o.doneAt),
+    subAt: timeMap(o.subAt),
+  };
 }
 
 /**
@@ -1431,7 +1559,7 @@ function restoreProgress(recipe, saved) {
  * @returns {Progress}
  */
 function emptyProgress(recipe) {
-  return { done: {}, sub: {}, open: recipe.steps[0]?.id ?? null };
+  return { done: {}, sub: {}, open: recipe.steps[0]?.id ?? null, doneAt: {}, subAt: {} };
 }
 
 /**
@@ -1439,24 +1567,28 @@ function emptyProgress(recipe) {
  * @param {Recipe} recipe
  * @param {Progress} p
  * @param {string} stepId
+ * @param {number} [now]  Az időbélyeg, alapból a mostani idő.
  * @returns {{ progress: Progress, opened: string | null }}  `opened`: az újonnan lenyitott lépés.
  */
-function toggleStep(recipe, p, stepId) {
+function toggleStep(recipe, p, stepId, now = Date.now()) {
   const nowDone = !p.done[stepId];
   const done = { ...p.done, [stepId]: nowDone };
-  if (!nowDone) return { progress: { ...p, done }, opened: null };
+  const doneAt = stamp(p.doneAt, stepId, nowDone, now);
+  if (!nowDone) return { progress: { ...p, done, doneAt }, opened: null };
   const index = recipe.steps.findIndex(s => s.id === stepId);
   const next = firstOpenStep(recipe, done, index + 1);
-  return { progress: { ...p, done, open: next }, opened: next };
+  return { progress: { ...p, done, doneAt, open: next }, opened: next };
 }
 
 /**
  * @param {Progress} p
  * @param {string} subId
+ * @param {number} [now]
  * @returns {Progress}
  */
-function toggleSub(p, subId) {
-  return { ...p, sub: { ...p.sub, [subId]: !p.sub[subId] } };
+function toggleSub(p, subId, now = Date.now()) {
+  const on = !p.sub[subId];
+  return { ...p, sub: { ...p.sub, [subId]: on }, subAt: stamp(p.subAt, subId, on, now) };
 }
 
 /**
@@ -1492,12 +1624,265 @@ function booleanMap(x) {
   return Object.fromEntries(Object.entries(x).filter(([, v]) => typeof v === "boolean"));
 }
 
+/** @param {unknown} x @returns {Record<string, number>} */
+function timeMap(x) {
+  if (!x || typeof x !== "object" || Array.isArray(x)) return {};
+  return Object.fromEntries(Object.entries(x).filter(([, v]) => Number.isFinite(v) && /** @type {number} */ (v) > 0));
+}
+
+/** Időbélyeg beírása vagy törlése. @param {Record<string, number>} map @param {string} id @param {boolean} on @param {number} now */
+function stamp(map, id, on, now) {
+  const next = { ...map };
+  if (on) next[id] = now;
+  else delete next[id];
+  return next;
+}
+
 /** @param {Recipe} recipe @param {Record<string, boolean>} done @param {number} from */
 function firstOpenStep(recipe, done, from) {
   return recipe.steps.slice(from).find(s => !done[s.id])?.id ?? null;
 }
 
 return { normalizeProgress, restoreProgress, emptyProgress, toggleStep, toggleSub, toggleOpen, countDone, hasProgress };
+})();
+
+// src/js/core/timing.js
+const __js_core_timing = (() => {
+/**
+ * Várakozások: ha egy kipipálható tételnek van `wait` értéke (perc), kiszámoljuk, mikorra
+ * esedékes az előző tétel, vagy az előző lépés befejezésének időpontjához képest.
+ * Csak tiszta függvények, az idő mindig paraméterként érkezik.
+ */
+
+/** @typedef {import("../recipes/types.js").Recipe} Recipe */
+/** @typedef {import("./progress.js").Progress} Progress */
+
+const MINUTE = 60_000;
+
+/**
+ * @param {Recipe} recipe
+ * @param {Progress} p
+ * @returns {Record<string, number>}  tétel id → esedékesség (ms időbélyeg), csak a még nem kipipáltakra.
+ */
+function dueTimes(recipe, p) {
+  /** @type {Record<string, number>} */
+  const due = {};
+  recipe.steps.forEach((step, index) => {
+    const prev = recipe.steps[index - 1];
+    /** @type {number | null} */
+    let reference = prev && p.done[prev.id] ? p.doneAt[prev.id] ?? null : null;
+    for (const task of step.tasks) {
+      if (typeof task !== "object" || !("sub" in task)) continue;
+      if (p.sub[task.sub]) {
+        reference = p.subAt[task.sub] ?? null;
+        continue;
+      }
+      if (task.wait && reference !== null) due[task.sub] = reference + task.wait * MINUTE;
+      // A következő tételek ehhez a még ki nem pipált tételhez igazodnak.
+      reference = null;
+    }
+  });
+  return due;
+}
+
+/**
+ * Rövid magyar időpont: „14:05”, „holnap 9:30”, „tegnap 22:10” vagy „dec. 18. 9:30”.
+ * @param {number} ts
+ * @param {number} now
+ */
+function formatWhen(ts, now) {
+  const d = new Date(ts);
+  const clock = `${d.getHours()}:${String(d.getMinutes()).padStart(2, "0")}`;
+  const days = dayDiff(ts, now);
+  if (days === 0) return clock;
+  if (days === 1) return `holnap ${clock}`;
+  if (days === -1) return `tegnap ${clock}`;
+  return `${MONTHS[d.getMonth()]} ${d.getDate()}. ${clock}`;
+}
+
+/**
+ * Mennyi van még hátra: „még 25 perc”, „még 2 óra 5 perc”, vagy „most” ha már esedékes.
+ * @param {number} ts
+ * @param {number} now
+ */
+function formatRemaining(ts, now) {
+  const minutes = Math.ceil((ts - now) / MINUTE);
+  if (minutes <= 0) return "most";
+  if (minutes < 60) return `még ${minutes} perc`;
+  const h = Math.floor(minutes / 60), m = minutes % 60;
+  return m ? `még ${h} óra ${m} perc` : `még ${h} óra`;
+}
+
+const MONTHS = ["jan.", "febr.", "márc.", "ápr.", "máj.", "jún.", "júl.", "aug.", "szept.", "okt.", "nov.", "dec."];
+
+/** Naptári napok különbsége helyi idő szerint. @param {number} ts @param {number} now */
+function dayDiff(ts, now) {
+  const a = new Date(ts), b = new Date(now);
+  const day = (/** @type {Date} */ x) => Date.UTC(x.getFullYear(), x.getMonth(), x.getDate());
+  return Math.round((day(a) - day(b)) / 86_400_000);
+}
+
+return { dueTimes, formatWhen, formatRemaining };
+})();
+
+// src/js/core/naming.js
+const __js_core_naming = (() => {
+/**
+ * A kovász neve. A recept szövegében a „Barnabás” (és a „Barnabást”, „Barnabással”,
+ * „Barnabásé” alak) helyére a felhasználó által megadott név kerül, magyarul ragozva.
+ */
+
+const DEFAULT_STARTER_NAME = "Barnabás";
+
+const VOWELS = "aáeéiíoóöőuúüű";
+const BACK = "aáoóuú";
+const FRONT_ROUNDED = "öőüű";
+const DIGRAPHS = ["dzs", "sz", "zs", "cs", "gy", "ly", "ny", "ty", "dz"];
+/** Ezek után a tárgyrag kötőhang nélkül járul (Pál → Pált, Barnabás → Barnabást). */
+const BARE_T = ["j", "l", "ly", "n", "ny", "r", "s", "sz", "z", "zs"];
+
+/** @typedef {"" | "t" | "val" | "é"} Case */
+
+/**
+ * @param {string} name
+ * @param {Case} kase  "" alanyeset, "t" tárgyeset, "val" eszközhatározó, "é" birtokos
+ * @returns {string}
+ */
+function inflect(name, kase) {
+  if (!kase) return name;
+  const lower = name.toLowerCase();
+  const last = lower.at(-1) ?? "";
+  const harmony = vowelHarmony(lower);
+
+  if (VOWELS.includes(last)) {
+    const stem = name.slice(0, -1) + lengthen(name.at(-1) ?? "");
+    if (kase === "t") return `${stem}t`;
+    if (kase === "é") return `${stem}é`;
+    return `${stem}${harmony === "back" ? "val" : "vel"}`;
+  }
+
+  const final = DIGRAPHS.find(d => lower.endsWith(d)) ?? last;
+  if (kase === "é") return `${name}é`;
+  if (kase === "t") {
+    if (BARE_T.includes(final)) return `${name}t`;
+    return `${name}${{ back: "o", front: "e", rounded: "ö" }[harmony]}t`;
+  }
+  // Eszközhatározó: a v hasonul, a mássalhangzó megkettőződik (Barnabás → Barnabással, sz → ssz).
+  const stem = name.slice(0, name.length - final.length);
+  const ending = name.slice(stem.length);
+  return `${stem}${ending[0]}${ending}${harmony === "back" ? "al" : "el"}`;
+}
+
+/**
+ * A szövegben lévő „Barnabás” alakokat a megadott névre cseréli.
+ * @param {string} text
+ * @param {string} name
+ */
+function personalize(text, name) {
+  const clean = cleanName(name);
+  if (clean === DEFAULT_STARTER_NAME) return text;
+  return text.replace(/Barnabás(sal|t|é)?/g, (_, ending = "") =>
+    inflect(clean, /** @type {Case} */ (ending === "sal" ? "val" : ending)));
+}
+
+/**
+ * Üres vagy túl hosszú bevitel esetén az alapnév, egyébként a megtisztított név.
+ * @param {unknown} value
+ */
+function cleanName(value) {
+  const name = typeof value === "string" ? value.replace(/\s+/g, " ").trim().slice(0, 24) : "";
+  return name || DEFAULT_STARTER_NAME;
+}
+
+/** @param {string} lower @returns {"back" | "front" | "rounded"} */
+function vowelHarmony(lower) {
+  const vowels = [...lower].filter(ch => VOWELS.includes(ch));
+  const last = vowels.at(-1) ?? "e";
+  if (BACK.includes(last)) return "back";
+  if (FRONT_ROUNDED.includes(last)) return "rounded";
+  // Az i/í/e/é semleges: ha előtte mély hangrendű magánhangzó van (pl. „Bodri”), mély marad.
+  return vowels.some(v => BACK.includes(v)) && "ií".includes(last) ? "back" : "front";
+}
+
+/** A szóvégi a/e megnyúlik toldalék előtt (Anna → Annát). @param {string} ch */
+function lengthen(ch) {
+  return { a: "á", e: "é", A: "Á", E: "É" }[ch] ?? ch;
+}
+
+return { DEFAULT_STARTER_NAME, inflect, personalize, cleanName };
+})();
+
+// src/js/core/prefs.js
+const __js_core_prefs = (() => {
+const { cleanName } = __js_core_naming;
+
+/**
+ * Felhasználói beállítások sütiben (és tartalékként a böngésző tárolójában, mert egyes
+ * beágyazott nézetek a sütit nem engedik). A pipáktól függetlenek, nem szinkronizálódnak.
+ */
+
+
+const PREFIX = "barnabas_";
+const MAX_AGE_S = 60 * 60 * 24 * 400; // a böngészők legfeljebb ~400 napig tartanak meg sütit
+
+/**
+ * @typedef {object} Prefs
+ * @property {string} starterName  A kovász neve.
+ * @property {boolean} keepAwake   Ne aludjon el a képernyő, amíg az oldal nyitva van.
+ * @property {boolean} helpSeen    Látta-e már a súgót (első látogatáskor magától nyílik).
+ */
+
+/** @returns {Prefs} */
+function loadPrefs() {
+  return {
+    starterName: cleanName(read("kovasz_nev")),
+    keepAwake: read("ebren") !== "0",
+    helpSeen: read("sugo") === "1",
+  };
+}
+
+/** @param {Partial<Prefs>} changes */
+function savePrefs(changes) {
+  if ("starterName" in changes) write("kovasz_nev", cleanName(changes.starterName));
+  if ("keepAwake" in changes) write("ebren", changes.keepAwake ? "1" : "0");
+  if ("helpSeen" in changes) write("sugo", changes.helpSeen ? "1" : "0");
+}
+
+/**
+ * @param {string} cookieString  A `document.cookie` értéke.
+ * @returns {Record<string, string>}
+ */
+function parseCookies(cookieString) {
+  /** @type {Record<string, string>} */
+  const out = {};
+  for (const part of cookieString.split(";")) {
+    const eq = part.indexOf("=");
+    if (eq < 0) continue;
+    const key = part.slice(0, eq).trim();
+    try { out[key] = decodeURIComponent(part.slice(eq + 1).trim()); } catch { /* hibás érték: kihagyjuk */ }
+  }
+  return out;
+}
+
+/** @param {string} key @returns {string | null} */
+function read(key) {
+  try {
+    const value = parseCookies(document.cookie)[PREFIX + key];
+    if (value !== undefined) return value;
+  } catch { /* a süti nem elérhető */ }
+  try { return localStorage.getItem(PREFIX + key); } catch { return null; }
+}
+
+/** @param {string} key @param {string} value */
+function write(key, value) {
+  try {
+    const path = location.pathname.replace(/[^/]*$/, "") || "/";
+    document.cookie = `${PREFIX}${key}=${encodeURIComponent(value)}; max-age=${MAX_AGE_S}; path=${path}; SameSite=Lax`;
+  } catch { /* a süti nem elérhető */ }
+  try { localStorage.setItem(PREFIX + key, value); } catch { /* tárolás nélkül is működik */ }
+}
+
+return { loadPrefs, savePrefs, parseCookies };
 })();
 
 // src/js/core/storage.js
@@ -1642,6 +2027,51 @@ function connectAccountSync({ collect, apply, hasLocalProgress, onStatus }) {
 return { connectAccountSync };
 })();
 
+// src/js/ui/wake-lock.js
+const __js_ui_wake_lock = (() => {
+/**
+ * A képernyő ébren tartása (Screen Wake Lock API), hogy sütés közben, lisztes kézzel
+ * ne kelljen felébreszteni a telefont. Ahol nem támogatott vagy nem engedélyezett,
+ * csendben nem csinál semmit.
+ */
+function createWakeLock() {
+  const api = /** @type {any} */ (navigator).wakeLock;
+  let wanted = false;
+  /** @type {any} */
+  let sentinel = null;
+
+  async function acquire() {
+    if (!api || !wanted || sentinel || document.visibilityState !== "visible") return;
+    try {
+      sentinel = await api.request("screen");
+      sentinel.addEventListener("release", () => { sentinel = null; });
+    } catch {
+      sentinel = null;
+    }
+  }
+
+  // Váltás után a böngésző elengedi a zárat, visszatéréskor újra kérjük.
+  document.addEventListener("visibilitychange", acquire);
+  // Néhány böngésző csak felhasználói művelet után engedi.
+  document.addEventListener("pointerdown", acquire, { passive: true });
+
+  return {
+    supported: Boolean(api),
+    /** @param {boolean} on */
+    set(on) {
+      wanted = on;
+      if (on) acquire();
+      else {
+        sentinel?.release?.();
+        sentinel = null;
+      }
+    },
+  };
+}
+
+return { createWakeLock };
+})();
+
 // src/js/ui/html.js
 const __js_ui_html = (() => {
 /**
@@ -1696,12 +2126,23 @@ return { SYNC_MESSAGES, RESET_TEXT };
 const __js_ui_templates = (() => {
 const { escapeHtml: e, flag, ICONS } = __js_ui_html;
 const { RESET_TEXT } = __js_ui_text;
+const { formatWhen, formatRemaining } = __js_core_timing;
 
 /** @typedef {import("../recipes/types.js").Recipe} Recipe */
 /** @typedef {import("../recipes/types.js").Step} Step */
 /** @typedef {import("../recipes/types.js").Task} Task */
 /** @typedef {import("../core/progress.js").Progress} Progress */
 /** @typedef {import("../config/navigation.js").Tab} Tab */
+
+/**
+ * Minden, amire a lépések kirajzolásához szükség van.
+ * @typedef {object} StepView
+ * @property {Progress} progress
+ * @property {(stepId: string) => boolean} tipsOpen
+ * @property {(text: string) => string} say   A kovász nevét a felhasználóéra cseréli.
+ * @property {Record<string, number>} due     Esedékes tételek (id → időbélyeg).
+ * @property {number} now
+ */
 
 /** @param {readonly Tab[]} tabs */
 function tabsHtml(tabs) {
@@ -1710,26 +2151,22 @@ function tabsHtml(tabs) {
     .join("");
 }
 
-/** @param {Tab} tab */
-function variantGroupHtml(tab) {
+/** @param {Tab} tab @param {(text: string) => string} say */
+function variantGroupHtml(tab, say) {
   const buttons = tab.variants
-    .map(v => `<button class="seg-btn" data-variant="${e(v.id)}" type="button" aria-pressed="false">${e(v.label)}</button>`)
+    .map(v => `<button class="seg-btn" data-variant="${e(v.id)}" type="button" aria-pressed="false">${e(say(v.label))}</button>`)
     .join("");
   return `<div class="seg" role="group" aria-label="${e(tab.groupLabel)}" data-group="${e(tab.id)}">${buttons}</div>`;
 }
 
-/**
- * @param {Recipe} recipe
- * @param {Progress} progress
- * @param {(stepId: string) => boolean} tipsOpen
- */
-function stepsHtml(recipe, progress, tipsOpen) {
-  return recipe.steps.map((step, i) => stepHtml(step, i, progress, tipsOpen(step.id))).join("");
+/** @param {Recipe} recipe @param {StepView} view */
+function stepsHtml(recipe, view) {
+  return recipe.steps.map((step, i) => stepHtml(step, i, view)).join("");
 }
 
-/** @param {Recipe} recipe */
-function troubleHtml(recipe) {
-  return recipe.trouble.map(([symptom, fix]) => `<div><dt>${e(symptom)}</dt><dd>${e(fix)}</dd></div>`).join("");
+/** @param {Recipe} recipe @param {(text: string) => string} say */
+function troubleHtml(recipe, say) {
+  return recipe.trouble.map(([symptom, fix]) => `<div><dt>${e(say(symptom))}</dt><dd>${e(say(fix))}</dd></div>`).join("");
 }
 
 /** @param {boolean} confirming */
@@ -1741,46 +2178,63 @@ function resetHtml(confirming) {
     : `<button class="btn" data-reset="ask" type="button">${e(RESET_TEXT.button)}</button>`;
 }
 
-/**
- * @param {Step} step
- * @param {number} index
- * @param {Progress} progress
- * @param {boolean} tipsOpen
- */
-function stepHtml(step, index, progress, tipsOpen) {
+/** @param {string} message */
+function undoToastHtml(message) {
+  return `<span>${e(message)}</span><button class="btn" data-undo type="button">Visszavonás</button>`;
+}
+
+/** @param {Step} step @param {number} index @param {StepView} view */
+function stepHtml(step, index, view) {
+  const { progress, say } = view;
   const id = e(step.id);
   const done = Boolean(progress.done[step.id]);
   const open = progress.open === step.id;
+  const tipsOpen = view.tipsOpen(step.id);
+  const finishedAt = done ? progress.doneAt[step.id] : undefined;
+  const time = e(finishedAt ? `kész · ${formatWhen(finishedAt, view.now)}` : step.time);
+  const name = e(say(step.name));
   return `<section class="step${done ? " is-done" : ""}" id="step-${id}">
   <div class="head">
-    <button type="button" class="check" data-action="step" data-id="${id}" aria-pressed="${done}" aria-label="${e(step.name)} kész"><span class="box">${ICONS.check}</span></button>
+    <button type="button" class="check" data-action="step" data-id="${id}" aria-pressed="${done}" aria-label="${name} kész"><span class="box">${ICONS.check}</span></button>
     <button type="button" class="toggle" data-action="open" data-id="${id}" aria-expanded="${open}" aria-controls="body-${id}">
-      <span class="ttl"><span class="num">${index + 1}. lépés</span><span class="name">${e(step.name)}</span><span class="time-inline">${e(step.time)}</span></span>
-      <span class="time">${e(step.time)}</span>${ICONS.chevron}
+      <span class="ttl"><span class="num">${index + 1}. lépés</span><span class="name">${name}</span><span class="time-inline">${time}</span></span>
+      <span class="time">${time}</span>${ICONS.chevron}
     </button>
   </div>
   <div class="body" id="body-${id}"${flag("hidden", !open)}>
     <div class="body-top">
-      <ul class="tasks">${step.tasks.map(task => taskHtml(task, progress)).join("")}</ul>
-      <button type="button" class="info" data-action="tips" data-id="${id}" aria-expanded="${tipsOpen}" aria-controls="tips-${id}" aria-label="Tippek">i</button>
+      <ul class="tasks">${step.tasks.map(task => taskHtml(task, view)).join("")}</ul>
+      <button type="button" class="info" data-action="tips" data-id="${id}" aria-expanded="${tipsOpen}" aria-controls="tips-${id}" aria-label="Tippek: ${name}">i</button>
     </div>
     <div class="tips" id="tips-${id}"${flag("hidden", !tipsOpen)}>
       <h3>Tippek</h3>
-      <ul>${step.tips.map(tip => `<li>${e(tip)}</li>`).join("")}</ul>
+      <ul>${step.tips.map(tip => `<li>${e(say(tip))}</li>`).join("")}</ul>
     </div>
   </div>
 </section>`;
 }
 
-/** @param {Task} task @param {Progress} progress */
-function taskHtml(task, progress) {
-  if (typeof task === "string") return `<li>${e(task)}</li>`;
-  if ("note" in task) return `<li class="note">${e(task.t)}</li>`;
+/** @param {Task} task @param {StepView} view */
+function taskHtml(task, view) {
+  const { progress, say } = view;
+  if (typeof task === "string") return `<li>${e(say(task))}</li>`;
+  if ("note" in task) return `<li class="note">${e(say(task.t))}</li>`;
   const on = Boolean(progress.sub[task.sub]);
-  return `<li class="sub"><button type="button" class="subcheck" data-action="sub" data-id="${e(task.sub)}" aria-pressed="${on}"><span class="box">${ICONS.check}</span><span class="lbl">${e(task.t)}</span></button></li>`;
+  return `<li class="sub"><button type="button" class="subcheck" data-action="sub" data-id="${e(task.sub)}" aria-pressed="${on}"><span class="box">${ICONS.check}</span><span class="lbl">${e(say(task.t))}</span>${subMeta(task.sub, on, view)}</button></li>`;
 }
 
-return { tabsHtml, variantGroupHtml, stepsHtml, troubleHtml, resetHtml };
+/** Kipipálás ideje, vagy ha várni kell rá, mikorra esedékes. @param {string} sub @param {boolean} on @param {StepView} view */
+function subMeta(sub, on, { progress, due, now }) {
+  const at = progress.subAt[sub];
+  if (on && at) return `<span class="meta stamp">${e(formatWhen(at, now))}</span>`;
+  const when = due[sub];
+  if (!when) return "";
+  const ready = when <= now;
+  const text = ready ? `esedékes (${formatWhen(when, now)})` : `kb. ${formatWhen(when, now)} · ${formatRemaining(when, now)}`;
+  return `<span class="meta due${ready ? " is-ready" : ""}">${e(text)}</span>`;
+}
+
+return { tabsHtml, variantGroupHtml, stepsHtml, troubleHtml, resetHtml, undoToastHtml };
 })();
 
 // src/js/main.js
@@ -1789,33 +2243,52 @@ const { RECIPES, RECIPE_IDS } = __js_recipes_index;
 const { TABS } = __js_config_navigation;
 const { normalizeUi, navigate, selectVariant, resolveView } = __js_core_routing;
 const { restoreProgress, normalizeProgress, emptyProgress, toggleStep, toggleSub, toggleOpen, countDone, hasProgress } = __js_core_progress;
+const { dueTimes } = __js_core_timing;
+const { personalize } = __js_core_naming;
+const { loadPrefs, savePrefs } = __js_core_prefs;
 const { readJson, writeJson } = __js_core_storage;
 const { connectAccountSync } = __js_core_account_sync;
-const { tabsHtml, variantGroupHtml, stepsHtml, troubleHtml, resetHtml } = __js_ui_templates;
+const { createWakeLock } = __js_ui_wake_lock;
+const { tabsHtml, variantGroupHtml, stepsHtml, troubleHtml, resetHtml, undoToastHtml } = __js_ui_templates;
 const { SYNC_MESSAGES } = __js_ui_text;
 
 /** @typedef {import("./core/progress.js").Progress} Progress */
 
 /** A felület állapota (aktív fül és változatok). A kulcs a régi oldallal közös. */
 const UI_STORAGE_KEY = "kenyer-ui-v1";
+const UNDO_MS = 8_000;
+const CLOCK_TICK_MS = 30_000;
 
 const $ = (/** @type {string} */ id) => /** @type {HTMLElement} */ (document.getElementById(id));
 const dom = {
   h1: $("h1"), tabs: $("tabs"), variants: $("variants"), lead: $("lead"),
-  bar: $("bar"), count: $("count"), sync: $("sync"),
-  list: $("list"), trouble: $("trouble"), reset: $("resetRow"),
+  bar: $("bar"), count: $("count"), jump: $("jump"), sync: $("sync"),
+  list: $("list"), trouble: $("trouble"), reset: $("resetRow"), toast: $("toast"),
+  help: /** @type {HTMLDialogElement} */ ($("helpDialog")),
+  settings: /** @type {HTMLDialogElement} */ ($("settingsDialog")),
+  settingsForm: /** @type {HTMLFormElement} */ ($("settingsForm")),
+  starterName: /** @type {HTMLInputElement} */ ($("starterName")),
+  keepAwake: /** @type {HTMLInputElement} */ ($("keepAwake")),
+  keepAwakeNote: $("keepAwakeNote"),
 };
 
 const state = {
   ui: normalizeUi(readJson(UI_STORAGE_KEY)),
   /** @type {Record<string, Progress>} */
   progress: Object.fromEntries(RECIPE_IDS.map(id => [id, restoreProgress(RECIPES[id], readJson(RECIPES[id].key))])),
+  prefs: loadPrefs(),
   /** Lenyitott tipp-panelek, „receptId:lépésId” formában. Nem mentődik. */
   tipsOpen: new Set(),
   confirmingReset: false,
   /** Melyik fül változatválasztója van épp kirajzolva. */
   renderedGroup: "",
+  /** @type {{ recipeId: string, previous: Progress, stepId: string, timer: ReturnType<typeof setTimeout> } | null} */
+  undo: null,
 };
+
+const say = (/** @type {string} */ text) => personalize(text, state.prefs.starterName);
+const wakeLock = createWakeLock();
+wakeLock.set(state.prefs.keepAwake);
 
 const sync = connectAccountSync({
   collect: () => ({ ...state.progress }),
@@ -1836,12 +2309,17 @@ const sync = connectAccountSync({
 
 /* ---------- Állapotváltások ---------- */
 
+/** @param {string} recipeId @param {Progress} progress */
+function setProgress(recipeId, progress) {
+  state.progress[recipeId] = progress;
+  writeJson(RECIPES[recipeId].key, progress);
+  sync.schedulePush();
+}
+
 /** @param {(p: Progress) => Progress} change */
 function updateProgress(change) {
   const { recipeId } = resolveView(state.ui);
-  state.progress[recipeId] = change(state.progress[recipeId]);
-  writeJson(RECIPES[recipeId].key, state.progress[recipeId]);
-  sync.schedulePush();
+  setProgress(recipeId, change(state.progress[recipeId]));
 }
 
 /** @param {import("./core/routing.js").UiState} ui */
@@ -1864,21 +2342,50 @@ function goTo(name, { updateHash = true } = {}) {
   setUi(ui);
 }
 
+/* ---------- Visszavonás ---------- */
+
+/** @param {string} recipeId @param {Progress} previous @param {string} stepId */
+function offerUndo(recipeId, previous, stepId) {
+  if (state.undo) clearTimeout(state.undo.timer);
+  const step = RECIPES[recipeId].steps.find(s => s.id === stepId);
+  state.undo = { recipeId, previous, stepId, timer: setTimeout(hideUndo, UNDO_MS) };
+  dom.toast.innerHTML = undoToastHtml(`Kész: ${say(step?.name ?? "")}`);
+  dom.toast.hidden = false;
+}
+
+function hideUndo() {
+  if (state.undo) clearTimeout(state.undo.timer);
+  state.undo = null;
+  dom.toast.hidden = true;
+  dom.toast.innerHTML = "";
+}
+
+function applyUndo() {
+  if (!state.undo) return;
+  const { recipeId, previous, stepId } = state.undo;
+  setProgress(recipeId, { ...previous, open: stepId });
+  hideUndo();
+  render();
+  scrollToStep(stepId);
+}
+
 /* ---------- Kirajzolás ---------- */
 
 function render() {
   const { tab, variantId, recipeId } = resolveView(state.ui);
   const recipe = RECIPES[recipeId];
   const progress = state.progress[recipeId];
+  const now = Date.now();
 
   dom.h1.textContent = tab.title;
-  dom.lead.textContent = recipe.lead;
+  dom.lead.textContent = say(recipe.lead);
+  document.title = `${say(recipe.title)} · Házi cipó`;
 
   for (const button of dom.tabs.querySelectorAll("[data-tab]")) {
     button.setAttribute("aria-selected", String(/** @type {HTMLElement} */ (button).dataset.tab === tab.id));
   }
   if (state.renderedGroup !== tab.id) {
-    dom.variants.innerHTML = variantGroupHtml(tab);
+    dom.variants.innerHTML = variantGroupHtml(tab, say);
     state.renderedGroup = tab.id;
   }
   for (const button of dom.variants.querySelectorAll("[data-variant]")) {
@@ -1887,13 +2394,23 @@ function render() {
 
   keepFocus(dom.list, () => {
     dom.list.setAttribute("aria-labelledby", `tab-${tab.id}`);
-    dom.list.innerHTML = stepsHtml(recipe, progress, stepId => state.tipsOpen.has(`${recipeId}:${stepId}`));
+    dom.list.innerHTML = stepsHtml(recipe, {
+      progress,
+      tipsOpen: stepId => state.tipsOpen.has(`${recipeId}:${stepId}`),
+      say,
+      due: dueTimes(recipe, progress),
+      now,
+    });
   });
-  dom.trouble.innerHTML = troubleHtml(recipe);
+  dom.trouble.innerHTML = troubleHtml(recipe, say);
 
   const { done, total } = countDone(recipe, progress);
   dom.count.textContent = `${done} / ${total} kész`;
   dom.bar.style.width = `${total ? (done / total) * 100 : 0}%`;
+
+  const openIndex = recipe.steps.findIndex(s => s.id === progress.open);
+  dom.jump.hidden = !(done > 0 && openIndex > 0);
+  dom.jump.textContent = `Itt tartasz: ${openIndex + 1}. lépés`;
 
   keepFocus(dom.reset, () => { dom.reset.innerHTML = resetHtml(state.confirmingReset); });
 }
@@ -1920,10 +2437,32 @@ function focusSelector(el) {
   return null;
 }
 
-/** @param {string} stepId */
-function scrollToStep(stepId) {
+/** @param {string} stepId @param {ScrollLogicalPosition} [block] */
+function scrollToStep(stepId, block = "nearest") {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  document.getElementById(`step-${stepId}`)?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "nearest" });
+  document.getElementById(`step-${stepId}`)?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block });
+}
+
+/* ---------- Párbeszédablakok ---------- */
+
+/** @param {HTMLDialogElement} dialog */
+function openDialog(dialog) {
+  if (typeof dialog.showModal === "function") dialog.showModal();
+  else dialog.setAttribute("open", "");
+}
+
+/** @param {HTMLDialogElement} dialog */
+function closeDialog(dialog) {
+  if (typeof dialog.close === "function") dialog.close();
+  else dialog.removeAttribute("open");
+}
+
+function openSettings() {
+  dom.starterName.value = state.prefs.starterName;
+  dom.keepAwake.checked = state.prefs.keepAwake;
+  dom.keepAwake.disabled = !wakeLock.supported;
+  dom.keepAwakeNote.hidden = wakeLock.supported;
+  openDialog(dom.settings);
 }
 
 /* ---------- Események ---------- */
@@ -1931,13 +2470,13 @@ function scrollToStep(stepId) {
 dom.tabs.innerHTML = tabsHtml(TABS);
 
 dom.tabs.addEventListener("click", event => {
-  const button = /** @type {HTMLElement} */ (event.target).closest("[data-tab]");
-  if (button) goTo(/** @type {string} */ (/** @type {HTMLElement} */ (button).dataset.tab));
+  const button = /** @type {HTMLElement | null} */ (/** @type {HTMLElement} */ (event.target).closest("[data-tab]"));
+  if (button) goTo(/** @type {string} */ (button.dataset.tab));
 });
 
 dom.variants.addEventListener("click", event => {
-  const button = /** @type {HTMLElement} */ (event.target).closest("[data-variant]");
-  if (button) setUi(selectVariant(state.ui, /** @type {string} */ (/** @type {HTMLElement} */ (button).dataset.variant)));
+  const button = /** @type {HTMLElement | null} */ (/** @type {HTMLElement} */ (event.target).closest("[data-variant]"));
+  if (button) setUi(selectVariant(state.ui, /** @type {string} */ (button.dataset.variant)));
 });
 
 dom.list.addEventListener("click", event => {
@@ -1947,12 +2486,11 @@ dom.list.addEventListener("click", event => {
   const { recipeId } = resolveView(state.ui);
 
   if (action === "step") {
-    let opened = null;
-    updateProgress(p => {
-      const result = toggleStep(RECIPES[recipeId], p, id);
-      opened = result.opened;
-      return result.progress;
-    });
+    const previous = state.progress[recipeId];
+    const { progress, opened } = toggleStep(RECIPES[recipeId], previous, id);
+    setProgress(recipeId, progress);
+    if (progress.done[id]) offerUndo(recipeId, previous, id);
+    else hideUndo();
     render();
     if (opened) scrollToStep(opened);
     return;
@@ -1973,16 +2511,65 @@ dom.reset.addEventListener("click", event => {
   if (choice === "confirm") {
     const { recipeId } = resolveView(state.ui);
     updateProgress(() => emptyProgress(RECIPES[recipeId]));
+    hideUndo();
   }
   state.confirmingReset = choice === "ask";
   render();
 });
 
+dom.toast.addEventListener("click", event => {
+  if (/** @type {HTMLElement} */ (event.target).closest("[data-undo]")) applyUndo();
+});
+
+dom.jump.addEventListener("click", () => {
+  const { recipeId } = resolveView(state.ui);
+  const open = state.progress[recipeId].open;
+  if (open) scrollToStep(open, "start");
+});
+
+$("helpBtn").addEventListener("click", () => openDialog(dom.help));
+$("settingsBtn").addEventListener("click", openSettings);
+for (const button of document.querySelectorAll("[data-close]")) {
+  button.addEventListener("click", () => closeDialog(/** @type {HTMLDialogElement} */ (button.closest("dialog"))));
+}
+
+dom.help.addEventListener("close", () => {
+  if (!state.prefs.helpSeen) {
+    state.prefs.helpSeen = true;
+    savePrefs({ helpSeen: true });
+  }
+});
+
+dom.settingsForm.addEventListener("submit", event => {
+  event.preventDefault();
+  savePrefs({ starterName: dom.starterName.value, keepAwake: dom.keepAwake.checked });
+  state.prefs = loadPrefs();
+  wakeLock.set(state.prefs.keepAwake);
+  state.renderedGroup = ""; // a változatok felirata is tartalmazhatja a nevet
+  closeDialog(dom.settings);
+  render();
+});
+
 window.addEventListener("hashchange", () => goTo(location.hash.slice(1), { updateHash: false }));
+
+// Az esedékességek („még 12 perc”) frissítése, és visszatéréskor azonnal.
+setInterval(() => {
+  if (document.visibilityState !== "visible") return;
+  const { recipeId } = resolveView(state.ui);
+  if (Object.keys(dueTimes(RECIPES[recipeId], state.progress[recipeId])).length) render();
+}, CLOCK_TICK_MS);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") render(); });
 
 /* ---------- Indulás ---------- */
 
 goTo(location.hash.slice(1) || state.ui.tab, { updateHash: false });
+{
+  // Visszatéréskor oda ugrunk, ahol tartasz.
+  const { recipeId } = resolveView(state.ui);
+  const { open } = state.progress[recipeId];
+  if (open && open !== RECIPES[recipeId].steps[0].id) scrollToStep(open, "start");
+}
+if (!state.prefs.helpSeen) openDialog(dom.help);
 
 return {  };
 })();

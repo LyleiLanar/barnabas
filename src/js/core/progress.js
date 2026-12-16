@@ -6,6 +6,8 @@
  * @property {Record<string, boolean>} done  Kész lépések (lépés id → igaz).
  * @property {Record<string, boolean>} sub   Kipipált tételek (sub id → igaz).
  * @property {string | null} open           A lenyitott lépés, vagy null.
+ * @property {Record<string, number>} doneAt  Mikor lett kész egy lépés (ms időbélyeg).
+ * @property {Record<string, number>} subAt   Mikor lett kipipálva egy tétel (ms időbélyeg).
  */
 /** @typedef {import("../recipes/types.js").Recipe} Recipe */
 
@@ -17,7 +19,13 @@
  */
 export function normalizeProgress(value) {
   const o = value && typeof value === "object" ? /** @type {Record<string, unknown>} */ (value) : {};
-  return { done: booleanMap(o.done), sub: booleanMap(o.sub), open: typeof o.open === "string" ? o.open : null };
+  return {
+    done: booleanMap(o.done),
+    sub: booleanMap(o.sub),
+    open: typeof o.open === "string" ? o.open : null,
+    doneAt: timeMap(o.doneAt),
+    subAt: timeMap(o.subAt),
+  };
 }
 
 /**
@@ -37,7 +45,7 @@ export function restoreProgress(recipe, saved) {
  * @returns {Progress}
  */
 export function emptyProgress(recipe) {
-  return { done: {}, sub: {}, open: recipe.steps[0]?.id ?? null };
+  return { done: {}, sub: {}, open: recipe.steps[0]?.id ?? null, doneAt: {}, subAt: {} };
 }
 
 /**
@@ -45,24 +53,28 @@ export function emptyProgress(recipe) {
  * @param {Recipe} recipe
  * @param {Progress} p
  * @param {string} stepId
+ * @param {number} [now]  Az időbélyeg, alapból a mostani idő.
  * @returns {{ progress: Progress, opened: string | null }}  `opened`: az újonnan lenyitott lépés.
  */
-export function toggleStep(recipe, p, stepId) {
+export function toggleStep(recipe, p, stepId, now = Date.now()) {
   const nowDone = !p.done[stepId];
   const done = { ...p.done, [stepId]: nowDone };
-  if (!nowDone) return { progress: { ...p, done }, opened: null };
+  const doneAt = stamp(p.doneAt, stepId, nowDone, now);
+  if (!nowDone) return { progress: { ...p, done, doneAt }, opened: null };
   const index = recipe.steps.findIndex(s => s.id === stepId);
   const next = firstOpenStep(recipe, done, index + 1);
-  return { progress: { ...p, done, open: next }, opened: next };
+  return { progress: { ...p, done, doneAt, open: next }, opened: next };
 }
 
 /**
  * @param {Progress} p
  * @param {string} subId
+ * @param {number} [now]
  * @returns {Progress}
  */
-export function toggleSub(p, subId) {
-  return { ...p, sub: { ...p.sub, [subId]: !p.sub[subId] } };
+export function toggleSub(p, subId, now = Date.now()) {
+  const on = !p.sub[subId];
+  return { ...p, sub: { ...p.sub, [subId]: on }, subAt: stamp(p.subAt, subId, on, now) };
 }
 
 /**
@@ -96,6 +108,20 @@ export function hasProgress(p) {
 function booleanMap(x) {
   if (!x || typeof x !== "object" || Array.isArray(x)) return {};
   return Object.fromEntries(Object.entries(x).filter(([, v]) => typeof v === "boolean"));
+}
+
+/** @param {unknown} x @returns {Record<string, number>} */
+function timeMap(x) {
+  if (!x || typeof x !== "object" || Array.isArray(x)) return {};
+  return Object.fromEntries(Object.entries(x).filter(([, v]) => Number.isFinite(v) && /** @type {number} */ (v) > 0));
+}
+
+/** Időbélyeg beírása vagy törlése. @param {Record<string, number>} map @param {string} id @param {boolean} on @param {number} now */
+function stamp(map, id, on, now) {
+  const next = { ...map };
+  if (on) next[id] = now;
+  else delete next[id];
+  return next;
 }
 
 /** @param {Recipe} recipe @param {Record<string, boolean>} done @param {number} from */

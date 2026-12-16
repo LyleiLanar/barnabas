@@ -16,14 +16,21 @@
 <body>
 <div class="wrap">
   <header>
-    <h1 id="h1">Házi cipó</h1>
+    <div class="topbar">
+      <h1 id="h1">Házi cipó</h1>
+      <div class="actions">
+        <button class="icon-btn" id="helpBtn" type="button" aria-label="Súgó" title="Súgó"><span aria-hidden="true">?</span></button>
+        <button class="icon-btn" id="settingsBtn" type="button" aria-label="Beállítások" title="Beállítások"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
     <div class="tabs" id="tabs" role="tablist" aria-label="Receptek"></div>
     <div class="variant">
       <span class="variant-label">Recept</span>
       <div id="variants"></div>
     </div>
     <p class="lead" id="lead"></p>
-    <div class="progress"><div class="bar"><span id="bar"></span></div><span id="count">0 / 0</span></div>
+    <div class="progress"><div class="bar"><span id="bar"></span></div><span id="count" aria-live="polite">0 / 0</span></div>
+    <button class="jump" id="jump" type="button" hidden></button>
     <p class="sync" id="sync"></p>
   </header>
 
@@ -36,6 +43,68 @@
 
   <div class="reset-row" id="resetRow"></div>
 </div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<dialog class="dialog" id="helpDialog" aria-labelledby="helpTitle">
+  <h2 id="helpTitle">Így használd</h2>
+  <div class="dialog-body">
+    <h3>Lépésről lépésre</h3>
+    <ul>
+      <li>Fent válaszd ki a receptet, alatta a változatát.</li>
+      <li>Koppints egy lépés címére, és lenyílik, mi a teendő.</li>
+      <li>A bal oldali négyzettel pipáld ki, ha kész. Ilyenkor magától lenyílik a következő.</li>
+      <li>A hozzávalókat és a hajtogatásokat külön is kipipálhatod.</li>
+      <li>Az <strong>i</strong> gomb mögött tippek vannak, alul pedig hibakereső, ha valami nem úgy sikerült.</li>
+    </ul>
+    <h3>Időzítés</h3>
+    <ul>
+      <li>Kipipáláskor az oldal megjegyzi az időpontot.</li>
+      <li>Ahol várni kell (hajtogatás, kovász etetése), kiírja, mikorra esedékes a következő, és mennyi idő van még hátra.</li>
+    </ul>
+    <h3>Sütés közben</h3>
+    <ul>
+      <li>Amíg az oldal nyitva van, a képernyő nem alszik el, így lisztes kézzel sem kell felébreszteni. Ezt a Beállításokban kikapcsolhatod.</li>
+      <li>Ha véletlenül pipáltál ki egy lépést, alul a <strong>Visszavonás</strong> gombbal visszacsinálhatod.</li>
+      <li>Ha később visszatérsz, az oldal oda ugrik, ahol tartasz.</li>
+    </ul>
+    <h3>A kovász neve</h3>
+    <ul>
+      <li>A receptek a kovászt a nevén szólítják, alapból <strong>Barnabás</strong>. A Beállításokban átírhatod a sajátodéra.</li>
+    </ul>
+    <h3>Mentés</h3>
+    <ul>
+      <li>A pipák ebben a böngészőben mentődnek. A claude.ai-on bejelentkezve a fiókodba is, így minden eszközön ugyanazok.</li>
+      <li>A <strong>?</strong> gombbal ezt a súgót bármikor újra megnyithatod.</li>
+    </ul>
+  </div>
+  <div class="dialog-actions">
+    <button class="btn primary" type="button" data-close autofocus>Értem</button>
+  </div>
+</dialog>
+
+<dialog class="dialog" id="settingsDialog" aria-labelledby="settingsTitle">
+  <form id="settingsForm">
+    <h2 id="settingsTitle">Beállítások</h2>
+    <div class="dialog-body">
+      <label class="field" for="starterName">
+        <span class="field-label">A kovászod neve</span>
+        <input id="starterName" name="starterName" type="text" maxlength="24" autocomplete="off" placeholder="Barnabás" autofocus>
+        <span class="field-hint">A receptek így szólítják a kovászt. Ha üresen hagyod, Barnabás marad.</span>
+      </label>
+      <label class="switch" for="keepAwake">
+        <input id="keepAwake" name="keepAwake" type="checkbox">
+        <span>Képernyő ébren tartása, amíg az oldal nyitva van</span>
+      </label>
+      <p class="field-hint" id="keepAwakeNote" hidden>Ez a böngésző nem támogatja az ébren tartást.</p>
+      <p class="field-hint">A beállításokat ez a böngésző sütiben jegyzi meg.</p>
+    </div>
+    <div class="dialog-actions">
+      <button class="btn" type="button" data-close>Mégse</button>
+      <button class="btn primary" type="submit">Mentés</button>
+    </div>
+  </form>
+</dialog>
 <script type="module" src="js/main.js"></script>
 <!-- build:fragment-end -->
 </body>
