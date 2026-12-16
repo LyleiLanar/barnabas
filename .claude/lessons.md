@@ -28,3 +28,10 @@ Entry format, newest last:
   (allowed: `<1h`, `1-2h`, `3-4h`, `1d`, `2d+`), so the same decision had to be asked twice.
 - Do instead: before proposing a value for a board field with a fixed list (effort, state, kind), take the value
   from that list, and name the list when it matters to the owner's choice.
+
+## 2026-12-16 Several board item pages put to one yes
+
+- What happened: four new item pages were shown in one message under one question ("Felvehetem a négy itemet?"),
+  and the owner asked to see them again one by one, then changed one of them on the way.
+- Do instead: show a new item's page alone, ask the yes for that one item, add it, and only then show the next.
+- Repeats: shared workflow rule 5 (a decision on a set comes after each item is told one by one).
