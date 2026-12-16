@@ -1,6 +1,4 @@
-// The repository's instructions for Claude Code sessions: the push stays the owner's, the instructions load the
-// shared workflow, the lessons and the vision, every open lesson keeps its format, and nothing meant for sessions
-// is published.
+// Checks on the repository's own session instructions.
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
