@@ -11,7 +11,7 @@ const base = {
   ],
 };
 
-test("deriveRecipe: átnevezi az előtagot, és nem módosítja az alapot", () => {
+test("deriveRecipe: renames the id prefix and leaves the base recipe unchanged", () => {
   const before = structuredClone(base);
   const r = deriveRecipe(base, {
     title: "Új", key: "uj-v1", lead: "U", renameIds: ["x-", "y-"],
@@ -24,17 +24,17 @@ test("deriveRecipe: átnevezi az előtagot, és nem módosítja az alapot", () =
   assert.equal(r.steps[2].name, "Módosított");
   assert.deepEqual(r.trouble, [["a", "b"], ["c", "d"]]);
   r.steps[1].tasks.push("x");
-  assert.equal(base.steps[0].tasks.length, 2, "mély másolat kell");
+  assert.equal(base.steps[0].tasks.length, 2, "must be a deep copy");
 });
 
-test("deriveRecipe: ismeretlen lépésre mutató patch hibát dob", () => {
+test("deriveRecipe: a patch for an unknown step throws", () => {
   assert.throws(
     () => deriveRecipe(base, { title: "", key: "k", lead: "", renameIds: ["x-", "y-"], patch: { "x-egy": s => s } }),
-    /nincs ilyen lépés: x-egy/,
+    /no such step: x-egy/,
   );
 });
 
-test("replaceSubTexts és insertAt", () => {
+test("replaceSubTexts and insertAt", () => {
   assert.deepEqual(replaceSubTexts(base.steps[0].tasks, { s1: "új" }), [{ sub: "s1", t: "új" }, "szöveg"]);
   assert.deepEqual(insertAt([1, 3], 1, 2), [1, 2, 3]);
 });

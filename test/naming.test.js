@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { inflect, personalize, cleanName } from "../src/js/core/naming.js";
 
-test("ragozás: tárgyeset, eszközhatározó, birtokos", () => {
+test("inflection: accusative, instrumental, possessive", () => {
   const cases = {
     Barnabás: ["Barnabást", "Barnabással", "Barnabásé"],
     Anna: ["Annát", "Annával", "Annáé"],
@@ -19,7 +19,7 @@ test("ragozás: tárgyeset, eszközhatározó, birtokos", () => {
   }
 });
 
-test("personalize a szöveg minden alakját cseréli", () => {
+test("personalize replaces every form of the name in the text", () => {
   assert.equal(
     personalize("Etesd meg Barnabást. Bejgli Barnabással. Barnabás kenyere.", "Anna"),
     "Etesd meg Annát. Bejgli Annával. Anna kenyere.",

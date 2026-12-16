@@ -3,7 +3,7 @@ import { TABS, LEGACY_ROUTES } from "../config/navigation.js";
 /** @typedef {import("../config/navigation.js").Tab} Tab */
 /** @typedef {{ tab: string } & Record<string, string>} UiState */
 
-/** @returns {UiState} A kezdőállapot: az első fül, minden fülön az első változattal. */
+/** @returns {UiState} */
 export function defaultUi() {
   /** @type {UiState} */
   const ui = { tab: TABS[0].id };
@@ -12,7 +12,7 @@ export function defaultUi() {
 }
 
 /**
- * Mentett (akár hiányos vagy hibás) állapotból érvényes állapotot készít.
+ * Builds a valid state from a saved one, which may be incomplete or malformed.
  * @param {unknown} saved
  * @returns {UiState}
  */
@@ -37,9 +37,9 @@ export function findTab(tabId) {
 }
 
 /**
- * A #hash alapján a következő állapot. Ismeretlen név esetén az első fül.
+ * The next state for a #hash. An unknown name falls back to the first tab.
  * @param {UiState} ui
- * @param {string} name  A hash a „#” nélkül.
+ * @param {string} name  The hash without the "#".
  * @returns {UiState}
  */
 export function navigate(ui, name) {
@@ -52,7 +52,6 @@ export function navigate(ui, name) {
 }
 
 /**
- * Az aktív fülön kiválasztja a változatot.
  * @param {UiState} ui
  * @param {string} variantId
  * @returns {UiState}

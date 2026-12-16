@@ -1,7 +1,7 @@
 /** @typedef {import("./types.js").Recipe} Recipe */
 
 /**
- * Klasszikus élesztős bejgli, mákos és diós töltelékkel, 4 rúd.
+ * Classic yeasted bejgli with poppy seed and walnut fillings, 4 rolls.
  * @type {Recipe}
  */
 export const bejgli = {

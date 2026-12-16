@@ -1,33 +1,33 @@
 /**
- * Recept-adatmodell. Ez a fájl csak típusleírást tartalmaz (JSDoc), futó kódot nem.
+ * Recipe data model. Type definitions only (JSDoc), no runtime code.
  *
  * @typedef {string} PlainTask
- *   Egyszerű teendő, pöttyös listaelemként jelenik meg.
+ *   A plain to-do, rendered as a bulleted list item.
  * @typedef {{ note: true, t: string }} NoteTask
- *   Halványabb megjegyzés vagy alcím a teendők között.
+ *   A dimmed note or subheading between the tasks.
  * @typedef {{ sub: string, t: string, wait?: number }} CheckTask
- *   Külön kipipálható tétel (pl. egy hozzávaló). A `sub` a recepten belül egyedi.
- *   `wait`: hány perccel az előző tétel (vagy az előző lépés befejezése) után esedékes.
- *   Ha meg van adva, az oldal kiírja, mikorra várható.
+ *   A separately checkable item (e.g. an ingredient). `sub` is unique within the recipe.
+ *   `wait`: minutes after the previous item (or after the previous step was finished) when it is due.
+ *   When set, the page shows the expected time.
  * @typedef {PlainTask | NoteTask | CheckTask} Task
  *
  * @typedef {object} Step
- * @property {string} id      A recepten belül egyedi azonosító. A mentett pipák erre hivatkoznak, ne nevezd át.
- * @property {string} name    A lépés címe.
- * @property {string} time    Rövid időtartam vagy időpont (pl. "15 perc · 180 °C").
- * @property {Task[]} tasks   Teendők.
- * @property {string[]} tips  Az „i” gomb mögötti tippek.
+ * @property {string} id      Unique within the recipe. Saved checkmarks refer to it, so do not rename it.
+ * @property {string} name
+ * @property {string} time    Short duration or point in time (e.g. "15 perc · 180 °C").
+ * @property {Task[]} tasks
+ * @property {string[]} tips  Tips shown behind the "i" button.
  *
- * @typedef {[string, string]} Trouble  [tünet, magyarázat]
+ * @typedef {[string, string]} Trouble  [symptom, explanation]
  *
  * @typedef {object} Recipe
- * @property {string} title     A recept címe.
- * @property {string} lead      Bevezető mondat a fejlécben.
+ * @property {string} title
+ * @property {string} lead      Intro sentence in the header.
  *
- * A szövegekben a „Barnabás” szó (és ragozott alakjai: -t, -sal, -é) a kovász neve:
- * a felhasználó a Beállításokban átnevezheti, és a felület a saját nevét írja a helyére.
- * @property {string} key       localStorage-kulcs a böngészős mentéshez. Ne változtasd meg, különben elvesznek a pipák.
- * @property {Trouble[]} trouble  Hibakereső.
- * @property {Step[]} steps     Lépések sorrendben.
+ * In the texts the word "Barnabás" (and its inflected forms: -t, -sal, -é) is the starter's name:
+ * the user can rename it in Settings, and the UI substitutes their chosen name.
+ * @property {string} key       localStorage key for in-browser saving. Do not change it, or saved checkmarks are lost.
+ * @property {Trouble[]} trouble  Troubleshooting rows.
+ * @property {Step[]} steps     In order.
  */
 export {};

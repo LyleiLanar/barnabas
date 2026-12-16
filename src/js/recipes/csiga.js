@@ -1,7 +1,7 @@
 /** @typedef {import("./types.js").Recipe} Recipe */
 
 /**
- * Kovászos fahéjas csiga, éjszakai hűtéssel.
+ * Sourdough cinnamon rolls, with an overnight rest in the fridge.
  * @type {Recipe}
  */
 export const csiga = {

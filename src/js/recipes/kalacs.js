@@ -1,7 +1,7 @@
 /** @typedef {import("./types.js").Recipe} Recipe */
 
 /**
- * Kovászos fonott kalács a finomlisztes kovásszal.
+ * Braided sourdough kalács, made with the white-flour starter.
  * @type {Recipe}
  */
 export const kalacs = {
