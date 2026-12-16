@@ -1,0 +1,1148 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Házi cipó</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Kipipálható, lépésről lépésre receptek házi sütéshez: kovászos, magvas és élesztős kenyér, kovászindítás és kovászgondozás, mákos-diós bejgli élesztővel vagy kovásszal, valamint kovászos fonott kalács, fahéjas csiga és sajtos keksz. Minden lépés lenyitható, a tippek egy i ikon mögött vannak, alul hibakereső segít. Meleg, kenyérhéj-színű, letisztult receptkártyás oldal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: egyetlen keskeny oszlop, felül fülek és haladásjelző, alatta lenyitható lépéskártyák */
+:root{
+  --bg:#f4f3ef; --surface:#ffffff; --line:#e3ded4; --fg:#2a211b; --muted:#73685c;
+  --accent:#b8701a; --accent-soft:#f6e7cf; --done:#4e7b47; --done-soft:#e3eedf;
+  --tip-bg:#fbf6ec; --tip-line:#ead8b8;
+  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#181512; --surface:#221e1a; --line:#363029; --fg:#efe8df; --muted:#a99d90;
+    --accent:#e2a24c; --accent-soft:#3a2c1a; --done:#8cbd82; --done-soft:#24301f;
+    --tip-bg:#2a2319; --tip-line:#4a3b26; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#181512; --surface:#221e1a; --line:#363029; --fg:#efe8df; --muted:#a99d90;
+  --accent:#e2a24c; --accent-soft:#3a2c1a; --done:#8cbd82; --done-soft:#24301f;
+  --tip-bg:#2a2319; --tip-line:#4a3b26; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.55;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:20px 48px}
+.wrap{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+header{display:flex;flex-direction:column;gap:12px}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(28px,7vw,40px);line-height:1.1;margin:0;text-wrap:balance;letter-spacing:-0.01em}
+.lead{margin:0;color:var(--muted);font-size:15px}
+.tabs{display:flex;gap:4px;padding:4px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.variant{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.variant-label{font-size:12px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.seg{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:99px;background:var(--surface)}
+.seg-btn{font:inherit;font-size:14px;font-weight:500;border:0;background:transparent;color:var(--muted);padding:6px 13px;border-radius:99px;cursor:pointer}
+.seg-btn[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.tab{flex:1;min-width:0;font:inherit;font-size:14px;line-height:1.25;font-weight:600;padding:9px 6px;border:0;border-radius:9px;background:transparent;color:var(--muted);cursor:pointer}
+.tab[aria-selected="true"]{background:var(--accent-soft);color:var(--fg)}
+.progress{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.bar{flex:1;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar span{display:block;height:100%;width:0;background:var(--done);border-radius:99px;transition:width .3s ease}
+.sync{margin:-4px 0 0;font-size:13px;color:var(--muted)}
+.list{display:flex;flex-direction:column;gap:10px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.step.is-done{background:var(--done-soft);border-color:transparent}
+.head{display:flex;align-items:stretch}
+.check{flex:none;width:56px;display:grid;place-items:center;background:none;border:0;cursor:pointer;padding:0}
+.box{width:26px;height:26px;border-radius:8px;border:2px solid var(--muted);display:grid;place-items:center;transition:background .15s,border-color .15s}
+.box svg{width:16px;height:16px;opacity:0}
+.check[aria-pressed="true"] .box{background:var(--done);border-color:var(--done)}
+.check[aria-pressed="true"] .box svg{opacity:1}
+.box svg path{stroke:var(--surface)}
+.step.is-done .box svg path{stroke:var(--done-soft)}
+.toggle{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:14px 14px 14px 0;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.ttl{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.num{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.name{font-family:var(--display);font-weight:600;font-size:18px;line-height:1.25}
+.step.is-done .name{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1.5px}
+.time{flex:none;font-size:12.5px;font-weight:500;color:var(--muted);background:var(--bg);border-radius:99px;padding:3px 9px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.step.is-done .time{background:transparent}
+.chev{flex:none;width:18px;height:18px;color:var(--muted);transition:transform .2s}
+.toggle[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.body{padding:2px 16px 16px 56px;display:flex;flex-direction:column;gap:12px}
+.body-top{display:flex;align-items:flex-start;gap:10px}
+.tasks{flex:1;min-width:0;margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.tasks li{position:relative;padding-left:16px}
+.tasks li::before{content:"";position:absolute;left:0;top:.68em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.tasks li.sub{padding-left:0}
+.tasks li.sub::before{display:none}
+.tasks li.note{color:var(--muted);font-size:14.5px}
+.subcheck{display:flex;align-items:center;gap:10px;width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.subcheck .box{width:22px;height:22px;border-radius:6px;flex:none}
+.subcheck .box svg{width:14px;height:14px}
+.subcheck[aria-pressed="true"] .box{background:var(--done);border-color:var(--done)}
+.subcheck[aria-pressed="true"] .box svg{opacity:1}
+.subcheck[aria-pressed="true"] .lbl{color:var(--muted);text-decoration:line-through}
+.subcheck .box svg path{stroke:var(--surface)}
+.info{flex:none;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--accent);background:transparent;color:var(--accent);font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:700;font-size:17px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.info[aria-expanded="true"]{background:var(--accent);color:var(--surface)}
+.tips{background:var(--tip-bg);border:1px solid var(--tip-line);border-radius:10px;padding:12px 14px;font-size:14.5px}
+.tips h3{margin:0 0 6px;font-size:12px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--accent)}
+.tips ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.trouble{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+.trouble h2{font-family:var(--display);font-weight:600;font-size:19px;margin:0 0 10px}
+.trouble dl{margin:0;display:flex;flex-direction:column;gap:10px}
+.trouble dt{font-weight:600}
+.trouble dd{margin:2px 0 0;color:var(--muted)}
+.reset-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:center}
+.btn{font:inherit;font-size:14px;font-weight:500;border-radius:99px;padding:8px 16px;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--fg)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.time-inline{display:none;font-size:12.5px;color:var(--muted)}
+@media (max-width:420px){
+  .check{width:48px}
+  .body{padding-left:16px}
+  .time{display:none}
+  .toggle .time-inline{display:block}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1 id="h1">Házi cipó</h1>
+    <div class="tabs" role="tablist" aria-label="Receptek">
+      <button class="tab" role="tab" id="tab-cipo" data-tab="cipo" type="button">Házi cipó</button>
+      <button class="tab" role="tab" id="tab-kovasz" data-tab="kovasz" type="button">Kovász</button>
+      <button class="tab" role="tab" id="tab-bejgli" data-tab="bejgli" type="button">Bejgli</button>
+      <button class="tab" role="tab" id="tab-karacsony" data-tab="karacsony" type="button">Karácsony</button>
+    </div>
+    <div class="variant" id="variantRow">
+      <span class="variant-label">Recept</span>
+      <div class="seg" id="segCipo" role="group" aria-label="Recept változat">
+        <button class="seg-btn" data-variant="kovaszos" type="button" aria-pressed="true">Kovászos</button>
+        <button class="seg-btn" data-variant="barnabas" type="button" aria-pressed="false">Barnabás</button>
+        <button class="seg-btn" data-variant="eleszto" type="button" aria-pressed="false">Élesztős</button>
+      </div>
+      <div class="seg" id="segBejgli" role="group" aria-label="Bejgli változat" hidden>
+        <button class="seg-btn" data-bvariant="eleszto" type="button" aria-pressed="true">Élesztős</button>
+        <button class="seg-btn" data-bvariant="kovasz" type="button" aria-pressed="false">Kovászos</button>
+      </div>
+      <div class="seg" id="segKari" role="group" aria-label="Karácsonyi recept" hidden>
+        <button class="seg-btn" data-kvariant="kalacs" type="button" aria-pressed="true">Kalács</button>
+        <button class="seg-btn" data-kvariant="csiga" type="button" aria-pressed="false">Csiga</button>
+        <button class="seg-btn" data-kvariant="keksz" type="button" aria-pressed="false">Keksz</button>
+      </div>
+      <div class="seg" id="segKov" role="group" aria-label="Kovász" hidden>
+        <button class="seg-btn" data-ovariant="gondozas" type="button" aria-pressed="true">Gondozás</button>
+        <button class="seg-btn" data-ovariant="inditas" type="button" aria-pressed="false">Indítás</button>
+      </div>
+    </div>
+    <p class="lead" id="lead"></p>
+    <div class="progress"><div class="bar"><span id="bar"></span></div><span id="count">0 / 0</span></div>
+    <p class="sync" id="sync"></p>
+  </header>
+
+  <div class="list" id="list" role="tabpanel"></div>
+
+  <section class="trouble">
+    <h2>Ha valami nem úgy sikerült</h2>
+    <dl id="trouble"></dl>
+  </section>
+
+  <div class="reset-row" id="resetRow"></div>
+</div>
+
+<script>
+const CHECK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const CHEV = '<svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+const RECIPES = {
+cipo: {
+  title:"Ropogós házi cipó",
+  lead:"Pipáld ki a lépéseket menet közben. Koppints egy lépésre a teendőkért, az i ikonra a tippekért.",
+  key:"hazi-cipo-v1",
+  trouble:[
+    ["Lapos lett, szétfolyt","Túlkelt, vagy nem volt elég feszes a formázás."],
+    ["Tömör, nehéz lett","Kevés volt a kelesztés, vagy túl sok liszt került bele dagasztáskor."],
+    ["Sápadt és puha a héja","Kevés volt a gőz vagy a hő, vagy túl korán került ki a sütőből."],
+    ["Ragacsos a belseje","Melegen vágtad fel, vagy nem sült ki eléggé."],
+    ["Összevissza repedt fel","Nem volt elég mély a bevágás, vagy kevés volt a gőz."]
+  ],
+  steps:[
+  {id:"hozzavalok", name:"Hozzávalók kikészítése", time:"5 perc",
+   tasks:[
+     {sub:"h1", t:"500 g kenyérliszt (BL80 vagy BL55)"},
+     {sub:"h2", t:"350 g langyos víz"},
+     {sub:"h3", t:"20 g friss élesztő vagy 7 g szárított"},
+     {sub:"h4", t:"10 g só"},
+     {sub:"h5", t:"5 g cukor"},
+     {sub:"h6", t:"15 g olívaolaj"}
+   ],
+   tips:["Mérj konyhai mérleggel, ne bögrével. A kenyérnél sokat számít a pontosság.",
+         "Tegyél ki egy kis tál plusz lisztet is, ha lágyabb lenne a tészta."]},
+
+  {id:"futtatas", name:"Az élesztő felfuttatása", time:"10–15 perc",
+   tasks:["Egy bögrébe önts kb. 100 g-ot a langyos vízből.",
+          "Morzsold bele az élesztőt, és add hozzá a cukrot.",
+          "Várj 10–15 percet, amíg pezsegni vagy habozni kezd."],
+   tips:["A víz kézmeleg legyen, nagyjából testhőmérsékletű. A forró víz megöli az élesztőt.",
+         "Ha több vízben futtatod, nem lesz vastag hab, csak pezsgés. Ez is jó: az élesztő él.",
+         "Ha 15 perc után sincs rajta egy buborék sem, az élesztő nem jó, kezdd újra frissel.",
+         "Szárított élesztőt nem kell futtatni, mehet egyenesen a lisztbe."]},
+
+  {id:"osszeallitas", name:"A tészta összeállítása", time:"5 perc",
+   tasks:["A lisztet keverd össze a sóval a dagasztótálban.",
+          "Öntsd hozzá a felfuttatott élesztőt és az olajat.",
+          "A maradék vizet apránként add hozzá."],
+   tips:["A só ne kerüljön közvetlenül az élesztőre, mert lassítja.",
+         "A teljes vízmennyiség 350 g. Ha a futtatáshoz többet használtál, annyival kevesebb menjen a lisztbe.",
+         "Ha a tészta már összeállt és csak kicsit ragad, ne önts bele több vizet."]},
+
+  {id:"dagasztas", name:"Dagasztás", time:"8–10 perc",
+   tasks:["Dagaszd géppel közepes fokozaton, vagy kézzel 8–10 percig.",
+          "Akkor jó, ha a tészta elválik a tál falától, és egy gombócban rátekeredik a dagasztókarra.",
+          "A tál faláról kaparj le mindent, és nyomkodd a tésztához."],
+   tips:["Ha túl lágy és a tál aljához tapad, evőkanalanként szórj bele lisztet. Két kanál között hagyj fél percet.",
+         "Ha 50 g-nál több plusz liszt kell bele, adj hozzá egy csipet sót is.",
+         "Ha még szakadozik, de egy darabban marad, ne dagaszd tovább a gépben, mert csak túlmelegszik. A hajtogatás megerősíti.",
+         "Kézi dagasztásnál vizes kézzel dolgozz, és ne lisztezd túl, mert tömör lesz tőle a kenyér."]},
+
+  {id:"hajtogatas", name:"Kelesztés hajtogatással", time:"1,5 óra",
+   tasks:["Tedd a tésztát olajozott tálba, és takard le folpackkal vagy nedves konyharuhával.",
+          {note:true, t:"Hajtogatás: vizes kézzel nyúlj a tészta alá, húzd fel az egyik szélét, és hajtsd át a túloldalára. Fordítsd el a tálat negyed fordulattal, és ismételd meg négyszer."},
+          {sub:"f1", t:"1. hajtogatás – 30 perc után"},
+          {sub:"f2", t:"2. hajtogatás – 60 perc után"},
+          {sub:"f3", t:"3. hajtogatás – 90 perc után"}],
+   tips:["Az első hajtogatásnál még szakadozni fog, a harmadikra sima és rugalmas lesz.",
+         "A sikér pihenés közben is erősödik, ezért nem kell tovább dagasztani.",
+         "Langyos helyen (24–26 °C) kel a legjobban. Hideg lakásban jó hely a kikapcsolt sütő égő lámpával."]},
+
+  {id:"hartya", name:"Hártyapróba", time:"1 perc",
+   tasks:["A 3. hajtogatás után csípj le egy kis darabot, és húzd szét vékonyra az ujjaid között.",
+          "Ha átlátszó hártyává nyúlik, kész.",
+          "Ha nagyjából nyúlik és csak a végén szakad, az is elég.",
+          "A lecsípett darabot nyomd vissza a tésztába."],
+   tips:["Ha azonnal elszakad, hajtogasd át még egyszer, és várj 20 percet.",
+         "A hártyapróba segédeszköz, nem feltétel. Egy egyszerű házi fehér kenyérnél nem kell tökéletesnek lennie."]},
+
+  {id:"duplajara", name:"Kelesztés a duplájára", time:"30–60 perc",
+   tasks:["Letakarva hagyd kelni, amíg a duplájára nő."],
+   tips:["Nem az óra számít: hidegben tovább tart, melegben gyorsabban kel.",
+         "Ízesebb lesz, ha most egy éjszakára hűtőbe teszed. Reggel hagyd 1 órát szobahőn, utána formázd."]},
+
+  {id:"eloformazas", name:"Előformázás (kerekítés)", time:"+ 15–20 perc pihentetés",
+   tasks:["Borítsd ki lisztezetlen pultra, és ne nyomkodd ki belőle az összes levegőt.",
+          "Hajtsd a széleit középre, és fordítsd meg, hogy a hajtás alulra kerüljön.",
+          "Tenyérrel a pulton magad felé húzva kerekítsd gömbbé.",
+          "Letakarva pihentesd 15–20 percig ott a pulton."],
+   tips:["A pult tapadása feszíti meg a tészta felszínét. Lisztes pulton csúszik, és nem feszül.",
+         "Ettől nő majd felfelé a kenyér, és nem folyik szét.",
+         "Takarásnak a legjobb egy ráborított tál. Meleg hely nem kell, a szobahő elég."]},
+
+  {id:"formazas", name:"Formázás", time:"5 perc",
+   tasks:["Ugyanígy, csak szorosabban formázz cipót.",
+          "A teteje legyen sima és feszes.",
+          "Tedd bőven lisztezett szakajtóba slusszal (a ráncos záródással) felfelé, vagy sütőpapírra slusszal lefelé."],
+   tips:["Szakajtó helyett jó egy szűrő vagy tál, sima konyharuhával bélelve és nagyon bőven lisztezve.",
+         "Rizsliszttel vagy búzadarával keverve a liszt biztosan nem ragad.",
+         "A lényeg, hogy sütéskor a ráncos rész mindig alul legyen."]},
+
+  {id:"masodik", name:"Második kelesztés, sütő előmelegítése", time:"kb. 45 perc",
+   tasks:["Letakarva keleszd.",
+          "Közben melegítsd elő a sütőt 240 °C-ra, alsó-felső sütésre, legalább 30–45 percig.",
+          "Tegyél alulra egy üres tepsit, vagy melegítsd elő a fém formát, amire a cipó kerül.",
+          {note:true, t:"Ujjpróba: lisztes ujjal nyomj bele 1 cm mélyen. Ha azonnal visszaugrik, még kell neki idő. Ha lassan, félig jön vissza, mehet a sütőbe. Ha a gödör megmarad, túlkelt."}],
+   tips:["Ha túlkelt, ne várj tovább, azonnal süsd.",
+         "Jénait üresen ne melegíts elő, mert a hideg tésztától megrepedhet. Búraként, szobahőmérsékletűen ráborítva viszont jó.",
+         "Öntöttvas lábast nyugodtan előmelegíthetsz üresen."]},
+
+  {id:"gozzel", name:"Bevágás és sütés gőzzel", time:"15 perc · 240 °C",
+   tasks:["Borítsd a cipót sütőpapírra.",
+          "Vágd be a tetejét pengével vagy éles késsel, kb. 1 cm mélyen, egy határozott mozdulattal.",
+          "Tedd a forró formára, és borítsd rá a jénait. Vagy tedd a rácsra, és az alsó tepsibe önts egy bögre forró vizet.",
+          "Süsd 15 percig 240 °C-on."],
+   tips:["A gőz az elején puhán tartja a héjat, így a kenyér rendesen meg tud nőni. Ettől lesz ropogós és fényes.",
+         "Közben ne nyitogasd a sütőt, mert kiszökik a gőz.",
+         "A vizet sütőkesztyűben öntsd, és hajolj el a sütőtől, mert a gőz forró.",
+         "A cipó és a búra teteje között legyen legalább 3–4 cm hely."]},
+
+  {id:"kisutes", name:"Kisütés gőz nélkül", time:"25–35 perc · 210–230 °C",
+   tasks:["Vedd le a búrát, vagy engedd ki a gőzt.",
+          "A forró üveget fa deszkára vagy száraz ruhára tedd, ne a hideg pultra.",
+          "Ha tortaformában sütöd, vedd le a peremét, hogy az oldala is barnuljon.",
+          "Süsd sötét aranybarnára. A bevágások színét figyeld, ne a lisztes részekét.",
+          "Kopogtasd meg az alját: ha kong, kész."],
+   tips:["Ne félj a sötét héjtól. A sápadt kenyér íztelen, a sötétebb héjnak van íze.",
+         "Ha lassan barnul, emeld 230 °C-ra, és kapcsold be a légkeverést.",
+         "Ha van maghőmérőd, a belseje legyen kb. 96 °C."]},
+
+  {id:"hutes", name:"Hűtés", time:"legalább 1 óra",
+   tasks:["Tedd rácsra fedetlenül, hogy az alja ne izzadjon be.",
+          "Várj legalább 1 órát, mielőtt felvágod."],
+   tips:["Frissen a héja kemény. Hűlés közben kicsit megpuhul, de ropogós marad.",
+         "Ha puhább héjat szeretnél, takard le konyharuhával, vagy kend meg vékonyan olajjal.",
+         "Vászonzacskóban vagy kenyértartóban tárold, ne nejlonban. Szeletelve le is fagyaszthatod."]}
+  ]
+},
+
+kovasz: {
+  title:"Kovász indítása",
+  lead:"Napi 5 perc munka és 1–2 hét türelem. Pipáld ki az etetéseket, hogy lásd, hol tartasz.",
+  key:"kovasz-v1",
+  trouble:[
+    ["Szürkés folyadék a tetején","Csak éhes. Öntsd le a folyadékot, és etesd meg."],
+    ["Aceton- vagy körömlakklemosó-szaga van","Éhes. Etesd rendszeresebben, vagy naponta kétszer."],
+    ["Napok óta nem mozdul","Vagy hideg van, vagy a 4–7. napi csendes szakaszban van. Tedd melegebb helyre, és etesd tovább."],
+    ["Kimaradt egy etetés","Nem baj, a következőnél folytasd ugyanúgy. Egy kihagyástól nem pusztul el."],
+    ["Rózsaszín, narancssárga vagy szőrös folt","Ez penész. Ilyenkor dobd ki, és kezdd újra tiszta üvegben."]
+  ],
+  steps:[
+  {id:"k-eszkoz", name:"Eszközök és hozzávalók", time:"5 perc",
+   tasks:[
+     {sub:"ke1", t:"Befőttesüveg (0,5–1 literes), lazán ráhelyezett tetővel"},
+     {sub:"ke2", t:"Konyhai mérleg"},
+     {sub:"ke3", t:"Rozsliszt vagy teljes kiőrlésű búzaliszt"},
+     {sub:"ke4", t:"Langyos víz"},
+     {sub:"ke5", t:"Befőttesgumi a szint jelöléséhez"}
+   ],
+   tips:["Rozs- vagy teljes kiőrlésű liszttel sokkal könnyebben indul be, mint fehér liszttel.",
+         "Ha a csapvíz erősen klóros szagú, hagyd előtte pár órát állni nyitott edényben.",
+         "Az üveg legyen tiszta, de fertőtleníteni nem kell."]},
+
+  {id:"k-nap1", name:"1. nap: indítás", time:"5 perc + 24 óra",
+   tasks:["Keverj össze 50 g lisztet és 50 g langyos vizet sűrű, sima péppé.",
+          "Kaparj le mindent az üveg faláról.",
+          "Takard le lazán, és hagyd szobahőn 24 órát."],
+   tips:["24–26 °C-on indul be a leggyorsabban. Hideg lakásban keress neki meleg helyet, például a hűtő tetejét.",
+         "A tetőt ne csavard rá szorosan, mert a gáznak ki kell tudnia jönni."]},
+
+  {id:"k-nap2", name:"2. nap: első etetés", time:"5 perc + 24 óra",
+   tasks:["Adj hozzá 50 g lisztet és 50 g langyos vizet.",
+          "Keverd simára, kaparj le az üveg faláról, és takard le lazán.",
+          "Hagyd szobahőn 24 órát."],
+   tips:["Lehet, hogy még semmi nem látszik rajta. Ez normális.",
+         "Ma még nem kell kidobni belőle semmit."]},
+
+  {id:"k-het1", name:"3–7. nap: napi etetés", time:"naponta 5 perc",
+   tasks:[{note:true, t:"Minden nap nagyjából ugyanakkor: tarts meg kb. 50 g kovászt, a többit dobd ki. Adj hozzá 50 g lisztet és 50 g vizet, keverd simára, és jelöld meg a szintjét befőttesgumival."},
+          {sub:"kd3", t:"3. nap"},
+          {sub:"kd4", t:"4. nap"},
+          {sub:"kd5", t:"5. nap"},
+          {sub:"kd6", t:"6. nap"},
+          {sub:"kd7", t:"7. nap"}],
+   tips:["A 2–4. nap körül gyakran nagyon felpezseg. Ezt még nem az élesztők csinálják, ezért nem jelenti, hogy kész.",
+         "A 4–7. nap körül sokszor elcsendesedik, mintha meghalt volna. Etesd tovább, ez a legfontosabb szakasz.",
+         "Ettől kezdve a liszt fele lehet sima kenyérliszt is.",
+         "A kidobott részből süthetsz palacsintát vagy lepényt."]},
+
+  {id:"k-het2", name:"8–14. nap: napi etetés", time:"naponta 5 perc",
+   tasks:[{note:true, t:"Ugyanúgy, mint eddig: 50 g kovász + 50 g liszt + 50 g víz, naponta egyszer."},
+          {sub:"kd8", t:"8. nap"},
+          {sub:"kd9", t:"9. nap"},
+          {sub:"kd10", t:"10. nap"},
+          {sub:"kd11", t:"11. nap"},
+          {sub:"kd12", t:"12. nap"},
+          {sub:"kd13", t:"13. nap"},
+          {sub:"kd14", t:"14. nap"}],
+   tips:["Ilyenkor újra beindul, és egyre kiszámíthatóbban dolgozik.",
+         "Ha 4 óránál hamarabb éri el a csúcsát, és utána összeesik, etesd naponta kétszer.",
+         "Hidegebb lakásban tovább tarthat, akár 3 hétig is. Ez sem baj.",
+         "Ha korábban átmegy az érettségi próbán, ezt a lépést nyugodtan zárd le."]},
+
+  {id:"k-erett", name:"Érettségi próba", time:"4–8 óra etetés után",
+   tasks:[{sub:"kr1", t:"Etetés után 4–8 órán belül a duplájára nő"},
+          {sub:"kr2", t:"Ezt több napig egymás után megcsinálja"},
+          {sub:"kr3", t:"Savanykás, joghurtos az illata, nem aceton- vagy zoknis"},
+          {sub:"kr4", t:"Úszópróba: egy kanálnyi kovász fennmarad a víz tetején"}],
+   tips:["Az úszópróbát a csúcsán csináld, amikor a teteje domború és tele van buborékkal.",
+         "Ha már összeesett, és a falán látszik, meddig ért fel, kicsit túlérett. Lehet vele sütni, csak savanyúbb lesz a kenyér."]},
+
+  {id:"k-tartas", name:"Tartás hűtőben", time:"hetente 5 perc",
+   tasks:["Etetés után 1–2 órával tedd a hűtőbe.",
+          "Hetente egyszer etesd: tarts meg 1 evőkanálnyit, és adj hozzá 50 g lisztet és 50 g vizet.",
+          "Sütés előtt 1–2 nappal vedd ki, és szobahőn etesd meg 1–2-szer, amíg újra a duplájára nő."],
+   tips:["Ha hetente többször sütsz, szobahőn is tarthatod, de akkor napi 1–2 etetés kell.",
+         "A sűrűbb kovász (kétszer annyi liszt, mint víz) lassabban dolgozik, ezért tovább bírja étlen.",
+         "Tartaléknak szárítsd meg egy részét: kend ki vékonyan sütőpapírra, hagyd megszáradni, és tedd el befőttesüvegben. Hónapokig eláll."]}
+  ]
+},
+
+kovaszos: {
+  title:"Kovászos kenyér",
+  lead:"Kétnapos menet: reggel felfrissíted a kovászt, délután bekevered a tésztát, éjjel a hűtőben kel, másnap reggel sütsz.",
+  key:"kovaszos-v1",
+  trouble:[
+    ["Lapos lett, szétfolyt","Túl sokáig kelt az első kelesztésnél, vagy nem volt elég feszes a formázás."],
+    ["Tömör, felül egy nagy lyukkal","Kevés volt a kelesztés, vagy a kovász még nem volt a csúcsán, amikor bekeverted."],
+    ["Túl savanyú","Túlérett, már összeesett kovászt használtál, vagy túl sokáig volt a hűtőben."],
+    ["Leragadt a szakajtóhoz","Kevés volt a liszt a ruhán. Legközelebb rizsliszttel vagy búzadarával keverd."],
+    ["Sápadt a héja","Rövid volt a sütés. A búra levétele után merd sötétbarnára sütni."]
+  ],
+  steps:[
+  {id:"s-frissites", name:"A kovász felfrissítése", time:"reggel · 4–8 óra",
+   tasks:["Etesd meg a kovászt reggel, ahogy szoktad: 50 g kovász + 50 g liszt + 50 g víz.",
+          "Húzd a gumit a szintjéhez, és várd meg, amíg a csúcsára ér.",
+          {note:true, t:"Kész, ha a duplájára nőtt, a teteje domború és buborékos, és egy kanálnyi fennmarad egy pohár víz tetején (úszópróba)."}],
+   tips:["A csúcsán használd, ne akkor, amikor már összeesett. 24 fokon ez nálad kb. 8 óra.",
+         "A tésztához 100 g kell. Ami marad, az lesz a következő kovászod: ugyanúgy eteted tovább, vagy hűtőbe teszed.",
+         "Ha az úszópróba nem sikerül, várj még 1 órát, és próbáld újra."]},
+
+  {id:"s-hozzavalok", name:"Hozzávalók kikészítése", time:"5 perc",
+   tasks:[
+     {sub:"sh1", t:"100 g aktív kovász, a csúcsán"},
+     {sub:"sh2", t:"450 g kenyérliszt (BL80)"},
+     {sub:"sh3", t:"50 g teljes kiőrlésű liszt"},
+     {sub:"sh4", t:"320 g langyos víz"},
+     {sub:"sh5", t:"10 g só"}
+   ],
+   tips:["Ez egy kezdőbarát, nem túl lágy tészta. Ha később lyukacsosabb bélzetet szeretnél, emeld a vizet 340–350 g-ra.",
+         "A teljes kiőrlésű liszt elhagyható, akkor 500 g kenyérliszt kell.",
+         "Ide nem kell élesztő, cukor és olaj sem."]},
+
+  {id:"s-bekeveres", name:"Bekeverés és pihentetés", time:"5 perc + 30 perc",
+   tasks:["A gép táljába önts 300 g vizet, add hozzá a kovászt, és kanállal keverd el, amíg nagyjából feloldódik. A maradék 20 g vizet tedd félre.",
+          "Add hozzá a liszteket, és a dagasztókarral, a legalacsonyabb fokozaton keverd 1–2 percig, amíg nem marad száraz liszt. Most még nem kell simának lennie.",
+          "Takard le a tálat, és pihentesd 30 percig. A gépen is maradhat.",
+          "Szórd rá a sót, és öntsd rá a félretett 20 g vizet. Ezeket a dagasztás dolgozza bele."],
+   tips:["Kézzel is megy: egy nagy tálban keverd össze, a pihentetés után pedig a sót a 20 g vízzel nyomkodd, gyúrd bele.",
+         "A 30 perces pihenő alatt a liszt magába szívja a vizet, és a sikér magától fejlődni kezd. Így kevesebbet kell dagasztani.",
+         "A só azért megy bele később, mert lassítja a kovászt és a sikér fejlődését."]},
+
+  {id:"s-dagasztas", name:"Rövid dagasztás", time:"5–6 perc",
+   tasks:["Indítsd el a gépet közepes fokozaton, és dagaszd 5–6 percig, amíg a só és a víz teljesen beledolgozódik, és a tészta egy gombócba áll.",
+          "Kaparj le mindent a tál faláról, és tedd a tésztát enyhén olajozott tálba vagy dobozba."],
+   tips:["Nem kell tökéletesen simának lennie, a hajtogatás befejezi a munkát.",
+         "Ha nagyon ragad, inkább vizes kézzel dolgozz, mint hogy lisztet adj hozzá.",
+         "Átlátszó, egyenes falú dobozban sokkal könnyebb látni, mennyit nőtt."]},
+
+  {id:"s-hajtogatas", name:"Első kelesztés hajtogatással", time:"4–5 óra · 24 °C",
+   tasks:[{note:true, t:"Hajtogatás: vizes kézzel nyúlj a tészta alá, húzd fel az egyik szélét, és hajtsd át a túloldalára. Fordítsd el a tálat negyed fordulattal, és ismételd meg négyszer."},
+          {sub:"sf1", t:"1. hajtogatás – 30 perc után"},
+          {sub:"sf2", t:"2. hajtogatás – 60 perc után"},
+          {sub:"sf3", t:"3. hajtogatás – 90 perc után"},
+          {sub:"sf4", t:"4. hajtogatás – 120 perc után"},
+          "Az utolsó hajtogatás után hagyd letakarva békén kelni.",
+          {note:true, t:"Kész, ha kb. másfélszeresére (50–75%-kal) nőtt, a teteje domború, a szélén és a tetején buborékok látszanak, és ha megmozdítod a tálat, a tészta rezeg, mint a kocsonya."}],
+   tips:["Kovászos tésztánál ne várd meg a duplázást, mert a hűtőben még tovább kel, és szétfolyhat.",
+         "24 fokon nagyjából 4–5 óra. Hidegebben tovább tart, melegebben gyorsabban.",
+         "Ez a legfontosabb lépés. Inkább a tésztát figyeld, ne az órát.",
+         "Megjelölheted a doboz oldalán a kezdő szintet, így könnyebb látni a növekedést."]},
+
+  {id:"s-eloformazas", name:"Előformázás", time:"+ 20–30 perc pihentetés",
+   tasks:["Óvatosan borítsd ki lisztezetlen pultra, hogy a buborékok bent maradjanak.",
+          "Hajtsd a széleit középre, fordítsd meg, és a pulton magad felé húzva kerekítsd gömbbé.",
+          "Letakarva pihentesd 20–30 percig."],
+   tips:["Ugyanaz a mozdulat, mint az élesztős cipónál.",
+         "Ha pihentetés közben nagyon szétterül, a végleges formázásnál feszítsd erősebben."]},
+
+  {id:"s-formazas", name:"Formázás és szakajtóba tétel", time:"5 perc",
+   tasks:["Formázz szoros, feszes tetejű cipót.",
+          "Tedd a bőven lisztezett szűrős-konyharuhás szakajtóba, slusszal felfelé.",
+          "A tetejét is szórd meg kevés liszttel, és hajtsd rá a ruha végeit."],
+   tips:["A kovászos tészta lágyabb és ragadósabb, mint az élesztős, ezért a ruhát még bővebben lisztezd.",
+         "Rizsliszttel vagy búzadarával keverve biztosan nem ragad le."]},
+
+  {id:"s-hutos", name:"Hűtős kelesztés éjszakára", time:"10–14 óra",
+   tasks:["Tedd a szakajtót egy nagy zacskóba, vagy borítsd le, hogy ne száradjon ki.",
+          "Tedd a hűtőbe reggelig."],
+   tips:["A hideg lassítja a kelést, közben pedig kialakul a kovászos kenyér jellegzetes íze.",
+         "10 és 16 óra között bármikor megsütheted, nem kell pontosnak lenned.",
+         "Minél tovább van bent, annál savanyúbb lesz."]},
+
+  {id:"s-elomelegites", name:"A sütő előmelegítése", time:"45 perc",
+   tasks:["Reggel kapcsold be a sütőt 250 °C-ra, alsó-felső sütésre.",
+          "Tedd bele a fém tortaformát, amire a kenyér kerül. A jénai búra maradjon kint, szobahőmérsékleten.",
+          "A tésztát addig hagyd a hűtőben."],
+   tips:["A hideg tésztát könnyebb bevágni, és jobban megtartja a formáját, ezért egyenesen a hűtőből megy a sütőbe.",
+         "Ha az ujjpróbánál túl lassan jön vissza, és még nem tűnik megkeltnek, hagyd szobahőn még 30–60 percig."]},
+
+  {id:"s-gozzel", name:"Bevágás és sütés búra alatt", time:"20 perc · 250 °C",
+   tasks:["Borítsd a cipót sütőpapírra, és söpörd le róla a felesleges lisztet.",
+          "Vágd be pengével egy határozott, ferde mozdulattal, kb. 1 cm mélyen.",
+          "Tedd a forró formára, borítsd rá a jénait, és tedd be a sütőbe.",
+          "Süsd 20 percig 250 °C-on letakarva."],
+   tips:["Egyetlen hosszú, ferde vágással szép „fül” nyílik a kenyéren.",
+         "A cipó és a búra teteje között legyen legalább 3–4 cm hely.",
+         "Búra nélkül: tepsi alul, és egy bögre forró víz bele, amikor beteszed a kenyeret."]},
+
+  {id:"s-kisutes", name:"Kisütés búra nélkül", time:"20–25 perc · 230 °C",
+   tasks:["Vedd le a búrát, és tedd fa deszkára vagy száraz ruhára, ne a hideg pultra.",
+          "Vedd le a tortaforma peremét.",
+          "Vedd vissza a sütőt 230 °C-ra, és süsd mély, sötétbarnára.",
+          "Kopogtasd meg az alját: ha kong, kész."],
+   tips:["A kovászos kenyér héja sötétebben szép. Ne vedd ki aranyszínűen.",
+         "Ha lassan barnul, kapcsold be a légkeverést az utolsó 10 percre.",
+         "Maghőmérővel mérve a belseje legyen kb. 96–98 °C."]},
+
+  {id:"s-hutes", name:"Hűtés", time:"legalább 2 óra",
+   tasks:["Tedd rácsra fedetlenül.",
+          "Várj legalább 2 órát, mielőtt felvágod."],
+   tips:["A kovászos kenyér belseje lassabban áll össze, mint az élesztősé, ezért kell neki több idő.",
+         "Vászonzacskóban vagy vágott felével lefelé a deszkán 3–4 napig is friss marad."]}
+  ]
+}
+};
+
+/* Barnabás kenyere: a kovászos recept magvas, félig teljes kiőrlésű változata */
+RECIPES.barnabas = (()=>{
+  const r = JSON.parse(JSON.stringify(RECIPES.kovaszos));
+  r.title = "Barnabás kenyere";
+  r.key = "barnabas-v1";
+  r.lead = "Magvas, félig teljes kiőrlésű kovászos cipó. Előző este beáztatod a magokat, reggel megeteted Barnabást, délután bekevered a tésztát, éjjel a hűtőben kel, másnap reggel sütsz.";
+  r.steps.forEach(s=>{ s.id = s.id.replace(/^s-/, "b-"); });
+  const byId = id => r.steps.find(s=>s.id === id);
+  r.steps.unshift({id:"b-magok", name:"Magok beáztatása", time:"előző este",
+    tasks:[{sub:"bm1", t:"60 g magkeverék: lenmag, napraforgó, tökmag, szezám vagy zabpehely"},
+           {sub:"bm2", t:"60 g víz"},
+           "Keverd össze egy kis tálban, takard le, és hagyd reggelig szobahőn."],
+    tips:["A lenmag beáztatva nyálkás, kocsonyás lesz. Ez normális, ettől marad szaftos a kenyér.",
+          "Ha előtte serpenyőben megpirítod a napraforgót és a tökmagot, sokkal ízesebb lesz.",
+          "Ha elfelejtetted, forró vízzel 1 óra áztatás is elég.",
+          "Beáztatás nélkül a magok kiszívnák a vizet a tésztából, és tömör lenne a kenyér."]});
+  const fr = byId("b-frissites");
+  fr.name = "Barnabás megetetése";
+  const hv = byId("b-hozzavalok");
+  hv.tasks = [
+    {sub:"bh1", t:"100 g aktív kovász (Barnabás), a csúcsán"},
+    {sub:"bh2", t:"350 g kenyérliszt (BL80)"},
+    {sub:"bh3", t:"150 g teljes kiőrlésű liszt"},
+    {sub:"bh4", t:"370 g langyos víz"},
+    {sub:"bh5", t:"9 g só"},
+    {sub:"bh6", t:"a beáztatott magok"}
+  ];
+  hv.tips = ["A teljes kiőrlésű liszt több vizet köt meg, ezért kell több víz, mint a sima kovászos kenyérbe.",
+             "Ha bekeverés után még mindig keménynek érzed, adj hozzá 10–20 g vizet.",
+             "A teljes kiőrlésű liszt lehet búza, tönköly vagy rozs is. Rozzsal ragacsosabb, de nagyon ízes lesz."];
+  const bk = byId("b-bekeveres");
+  bk.tasks = bk.tasks.map(t => typeof t === "string" ? t.replace("300 g vizet", "350 g vizet") : t);
+  const hj = byId("b-hajtogatas");
+  hj.tasks.splice(1, 0, {note:true, t:"Az első hajtogatás előtt csorgasd le a magokat, terítsd szét a tészta tetején, és a hajtogatással dolgozd bele őket."});
+  hj.tips.push("A magoktól a tészta kicsit lassabban kel, ezért ne siettesd.");
+  r.trouble = r.trouble.concat([["A magok kipotyognak szeleteléskor","Kevés ideig áztak, vagy nem keveredtek el egyenletesen. Legközelebb az első két hajtogatásnál is dolgozd őket."]]);
+  return r;
+})();
+
+/* Bejgli: klasszikus mákos és diós, 4 rúd */
+RECIPES.bejgli = {
+  title:"Bejgli",
+  lead:"Klasszikus mákos és diós bejgli, 4 rúd. A tésztát és a töltelékeket előző nap is elkészítheted. A titok a hideg töltelék és a kétszeri kenés.",
+  key:"bejgli-v1",
+  trouble:[
+    ["Megrepedt a teteje","Langyos vagy túl híg volt a töltelék, túl szorosan tekerted, vagy a tészta megkelt sütés előtt. A szurkálást se hagyd ki."],
+    ["Üreg van a szeletben a töltelék és a tészta között","Túl vastagon vagy egyenetlenül kented a tölteléket. Kend vékonyan és egyenletesen, és tekerés közben kicsit nyomkodd a tésztához."],
+    ["Nem lett márványos a teteje","Nem száradt meg eléggé a két kenés között, vagy meleg helyen állt."],
+    ["Kemény, száraz lett a tészta","Túl sokáig gyúrtad, vagy túlsütötted. Aranybarnánál vedd ki."],
+    ["Kifolyt a töltelék","Nem hajtottad be a rövid oldalakat, vagy túl sok töltelék került bele."]
+  ],
+  steps:[
+  {id:"bj-hozzavalok", name:"Hozzávalók kikészítése", time:"10 perc",
+   tasks:[
+     {note:true, t:"Tészta (4 rúdhoz)"},
+     {sub:"bjh1", t:"500 g finomliszt (BL55)"},
+     {sub:"bjh2", t:"250 g hideg vaj"},
+     {sub:"bjh3", t:"25 g friss élesztő"},
+     {sub:"bjh4", t:"100 g langyos tej"},
+     {sub:"bjh5", t:"30 g porcukor"},
+     {sub:"bjh6", t:"1 tojássárgája"},
+     {sub:"bjh7", t:"1 csipet só és 1 citrom reszelt héja"},
+     {note:true, t:"Mákos töltelék (2 rúdhoz)"},
+     {sub:"bjh8", t:"250 g darált mák"},
+     {sub:"bjh9", t:"150–180 g cukor és 20 g méz"},
+     {sub:"bjh10", t:"150 g tej"},
+     {sub:"bjh11", t:"1 citrom reszelt héja, 50 g mazsola (elhagyható)"},
+     {note:true, t:"Diós töltelék (2 rúdhoz)"},
+     {sub:"bjh12", t:"250 g darált dió"},
+     {sub:"bjh13", t:"150–180 g cukor"},
+     {sub:"bjh14", t:"125 g tej"},
+     {sub:"bjh15", t:"1 citrom reszelt héja, 1 csipet fahéj, 50 g mazsola (elhagyható)"},
+     {note:true, t:"Kenéshez"},
+     {sub:"bjh16", t:"2 tojás, a sárgája és a fehérje külön"}
+   ],
+   tips:["Ha csak mákosat vagy csak diósat szeretnél, a választott töltelékből készíts dupla adagot.",
+         "A mazsolát előtte áztasd be langyos vízbe vagy egy kevés rumba, attól szaftosabb lesz.",
+         "Mérj konyhai mérleggel, a bejglinél is sokat számít a pontosság."]},
+
+  {id:"bj-teszta", name:"A tészta összeállítása", time:"15 perc",
+   tasks:["Az élesztőt morzsold a langyos tejbe, adj hozzá egy kávéskanálnyit a porcukorból, és hagyd 10 percig felfutni.",
+          "Egy tálban morzsold el a lisztet a hideg, kockára vágott vajjal, amíg morzsás nem lesz.",
+          "Add hozzá a sót, a maradék porcukrot és a citromhéjat, majd a tojássárgáját és az élesztős tejet.",
+          "Gyorsan gyúrd össze sima tésztává, csak addig, amíg összeáll."],
+   tips:["A vaj legyen hideg, ettől lesz omlós a tészta.",
+         "Géppel is megy: dagasztókarral, alacsony fokozaton 2–3 perc.",
+         "Ha morzsás marad, adj hozzá 15–30 g tejet. Ha ragad, egy kevés lisztet.",
+         "A sok gyúrástól rugós lesz, és nehezen nyújtható."]},
+
+  {id:"bj-pihentetes", name:"Pihentetés hűtőben", time:"1 óra – egy éjszaka",
+   tasks:["Oszd a tésztát 4 egyforma részre, lapítsd korongra, és csomagold fóliába.",
+          "Tedd a hűtőbe legalább 1 órára."],
+   tips:["Mérleggel oszd el, így egyforma rudak lesznek, és egyszerre sülnek meg.",
+         "Előző nap is elkészítheted, egy éjszakát nyugodtan bírja a hűtőben."]},
+
+  {id:"bj-toltelek", name:"A töltelékek főzése", time:"20 perc + hűlés",
+   tasks:["Mákos: a tejet a cukorral és a mézzel forrald fel, keverd bele a mákot, a citromhéjat és a mazsolát, és kevergetve főzd 2–3 percig sűrűre.",
+          "Diós: ugyanígy, a tejet a cukorral forrald fel, és keverd bele a diót, a citromhéjat, a fahéjat és a mazsolát.",
+          "Hagyd mindkettőt teljesen kihűlni."],
+   tips:["A töltelék legyen hideg és sűrű, jól kenhető. A meleg vagy híg töltelék megrepeszti a bejglit.",
+         "Ha túl híg lett, keverj bele 1–2 evőkanál zsemlemorzsát vagy darált kekszet.",
+         "A töltelékeket is elkészítheted előző nap, és hűtőben tarthatod."]},
+
+  {id:"bj-tekeres", name:"Nyújtás, töltés, tekerés", time:"20 perc",
+   tasks:["Egy tésztadarabot nyújts ki enyhén lisztezett pulton kb. 25 × 30 cm-es, 3–4 mm vastag téglalappá.",
+          "Kend rá egyenletesen az egyik tölteléket, a széleken hagyj 1–2 cm-t szabadon.",
+          "Hajtsd be a két rövidebb oldalát, és a hosszabb oldaláról kezdve tekerd fel lazán.",
+          "Varrással lefelé tedd sütőpapíros tepsire. A többi rúddal ugyanígy, egymástól 5 cm-re."],
+   tips:["Ne tekerd szorosan, mert a töltelék sütés közben dagad, és szétfeszíti a tésztát.",
+         "A töltelékréteg legyen mindenhol egyforma vastag, így nem lesz üreg a szeletekben.",
+         "Amíg az egyik rúddal dolgozol, a többi tészta maradjon a hűtőben."]},
+
+  {id:"bj-kenes1", name:"Kenés tojássárgájával", time:"20–30 perc száradás",
+   tasks:["Kend meg a rudak tetejét és oldalát a felvert tojássárgájával.",
+          "Hagyd hűvös helyen száradni, amíg a felülete matt nem lesz."],
+   tips:["Hűvös helyen száradjon, ne melegben, mert a tészta nem kelhet meg.",
+         "Ecsettel vékonyan kend, ne álljon meg rajta a tojás."]},
+
+  {id:"bj-kenes2", name:"Kenés tojásfehérjével", time:"30–60 perc száradás",
+   tasks:["Kend meg a rudakat vékonyan a felvert tojásfehérjével.",
+          "Hagyd újra száradni, amíg a felülete fényes és száraz nem lesz.",
+          "Közben melegítsd elő a sütőt 180 °C-ra, alsó-felső sütésre."],
+   tips:["A két kenés és a száradás adja a márványos, repedezett mintát a tetején.",
+         "Ha a felülete még ragacsos, várj vele tovább."]},
+
+  {id:"bj-szurkalas", name:"Szurkálás", time:"2 perc",
+   tasks:["Hurkapálcával szurkáld meg a rudakat oldalt és felül, kb. 2 cm-enként, egészen a töltelékig."],
+   tips:["A lyukakon át távozik a gőz, így a bejgli nem reped meg."]},
+
+  {id:"bj-sutes", name:"Sütés", time:"25–35 perc · 180 °C",
+   tasks:["Tedd a tepsit a sütő középső sínjére.",
+          "Süsd aranybarnára, fényesre."],
+   tips:["Közben ne nyitogasd a sütőt.",
+         "Légkeveréssel 160–170 °C elég.",
+         "Ha egyenetlenül barnul, félidőben fordítsd meg a tepsit."]},
+
+  {id:"bj-hutes", name:"Hűtés és szeletelés", time:"legalább 2–3 óra",
+   tasks:["Hagyd 10 percig a tepsiben, aztán tedd rácsra.",
+          "Csak teljesen kihűlve szeleteld, éles, fogazott késsel."],
+   tips:["Másnap a legfinomabb, addigra összeérnek az ízek.",
+         "Fóliába vagy alufóliába csomagolva hűvös helyen 1–2 hétig eláll.",
+         "Egészben vagy szeletelve le is fagyaszthatod."]}
+  ]
+};
+
+/* Bejgli kovásszal: az élesztő helyett Barnabás, egy éjszakás érleléssel */
+RECIPES.bejgliKovasz = (()=>{
+  const r = JSON.parse(JSON.stringify(RECIPES.bejgli));
+  r.title = "Bejgli kovásszal";
+  r.key = "bejgli-kovasz-v1";
+  r.lead = "Bejgli Barnabással, bevált kovászos arányokkal. Este bekevered, éjjel a hűtőben érik, másnap töltöd, kb. 6 órát kel szobahőn, és sütöd.";
+  r.steps.forEach(s=>{ s.id = s.id.replace(/^bj-/, "bk-"); });
+  const byId = id => r.steps.find(s=>s.id === id);
+  r.steps.unshift({id:"bk-barnabas", name:"Barnabás megetetése", time:"a bekeverés napján · 4–8 óra",
+    tasks:["Etesd meg Barnabást bővebben: 80 g kovász + 80 g liszt + 80 g víz.",
+           "Várd meg, amíg a csúcsára ér: a duplájára nő, domború és buborékos."],
+    tips:["Ha hűtőben tartod, előző este vedd ki, és szobahőn etesd meg egyszer.",
+          "A tésztához 200 g kell, a maradékot ugyanúgy eteted tovább.",
+          "Ha több üvegben tartod, két üvegből is összeszedheted a 200 g-ot.",
+          "A csúcsán használd. Az összeesett kovásztól savanyúbb lesz a tészta."]});
+  const hv = byId("bk-hozzavalok");
+  const swap = {bjh1:"500 g finomliszt (BL55)", bjh2:"200 g hideg vaj (vagy 130 g vaj + 70 g zír)", bjh3:"200 g aktív Barnabás, a csúcsán", bjh4:"125 g hideg tej", bjh5:"50 g porcukor"};
+  hv.tasks = hv.tasks.map(t => t.sub && swap[t.sub] ? {sub:t.sub, t:swap[t.sub]} : t);
+  hv.tips = ["Az arányok egy bevált kovászos bejgli receptet követnek (Kovásztündér). Azért kell bele 200 g kovász, mert a vajas tésztában lassan dolgozik."].concat(hv.tips);
+  const ts = byId("bk-teszta");
+  ts.tasks[0] = "Barnabást keverd simára a hideg tejjel és a tojássárgájával.";
+  ts.tasks[2] = "Add hozzá a sót, a porcukrot és a citromhéjat, majd a kovászos tejet.";
+  const ph = byId("bk-pihentetes");
+  ph.name = "Érlelés hűtőben";
+  ph.time = "1–2 óra + egy éjszaka";
+  ph.tasks = ["Oszd a tésztát 4 egyforma részre, lapítsd korongra, és csomagold fóliába.",
+              "Tedd a hűtőbe egy éjszakára, 12–24 órára."];
+  ph.tasks.unshift("Gyúrás után takard le, és hagyd 1–2 órát szobahőn pihenni.");
+  ph.tips = ["A sok vaj lassítja a kovászt, ezért kell neki a hosszú érlelés.",
+             "24 óránál tovább ne hagyd, mert savanyú lesz.",
+             "Ha biztosra mennél, a kovász mellé tegyél 5–10 g friss élesztőt is."];
+  const k1 = byId("bk-kenes1");
+  k1.name = "Kenés sárgájával, kelesztés";
+  k1.time = "kb. 3 óra · 20–24 °C";
+  k1.tasks = ["Kend meg a rudak tetejét és oldalát a felvert tojássárgájával.",
+              "Hagyd szobahőn, huzatmentes helyen kelni és száradni kb. 3 órát."];
+  k1.tips = ["A kovászos bejglinek sokkal hosszabb kelés kell, mint az élesztősnek: összesen kb. 6 óra. Ne tedd hűvös helyre.",
+             "Ecsettel vékonyan kend, ne álljon meg rajta a tojás.",
+             "20 foknál hűvösebb lakásban számolj több idővel."];
+  const k2 = byId("bk-kenes2");
+  k2.name = "Kenés fehérjével, tovább kelesztés";
+  k2.time = "kb. 2–3 óra";
+  k2.tasks = ["Ha a sárgája megszáradt és matt, kend meg vékonyan a felvert tojásfehérjével.",
+              "Hagyd kelni még kb. 3 órát, amíg a rudak kicsit megpuffadnak, és a felületük száraz, finoman repedezett lesz.",
+              "Az utolsó fél órában melegítsd elő a sütőt 180 °C-ra, alsó-felső sütésre."];
+  k2.tips = ["A márványos mintát a két tojásréteg száradása adja.",
+             "Ha a felülete még ragacsos, várj vele tovább.",
+             "24 fokon összesen kb. 5 óra kelés elég. Ha a teteje már repedezik, ne várj tovább, kapcsold be a sütőt, mert túlkelve sütés közben oldalt felnyílik.",
+             "A mákos töltelék legyen kenhető, de ne nagyon nedves. A túl laza töltelék sütés közben gőzölög, és szétfeszíti a rudat."];
+  r.trouble = r.trouble.concat([["Tömör, kemény lett, alig nőtt","Kevés ideig kelt formázás után. A kovászos bejglinek kb. 6 óra kell szobahőn."],["Savanykás lett","Túlérett, már összeesett kovászt használtál, vagy a tészta 24 óránál tovább érett a hűtőben."]]);
+  return r;
+})();
+
+/* Karácsonyi sütés kovásszal: fonott kalács, fahéjas csiga, sajtos keksz */
+RECIPES.kalacs = {
+  title:"Kovászos fonott kalács",
+  lead:"Egy nagy fonott kalács a finomlisztes Barnabással. Este bekevered, éjjel a hűtőben érik, reggel megfonod, és délre kész.",
+  key:"kalacs-v1",
+  trouble:[
+    ["Tömör lett, alig nőtt meg","Kevés ideig kelt. A vajas, cukros tészta lassan kel kovásszal, legközelebb adj neki több időt meleg helyen."],
+    ["Szétnyílt vagy elmosódott a fonás","Túlkelt, vagy túl lazán fontad. A második kelésnél ne hagyd túl sokáig."],
+    ["Kívül sötét, belül nyers","Túl magas volt a hő. Ha gyorsan barnul, takard le alufóliával, és süsd tovább."],
+    ["Száraz lett","Túlsütötted, vagy kevés volt benne a vaj és a tej."]
+  ],
+  steps:[
+  {id:"kl-barnabas", name:"Barnabás megetetése", time:"reggel · 4–8 óra",
+   tasks:["Etesd meg a finomlisztes Barnabást: 50 g kovász + 60 g liszt + 60 g víz.",
+          "Várd meg, amíg a csúcsára ér: a duplájára nő, domború és buborékos."],
+   tips:["A finomlisztes kovász enyhe, ezért a kalács nem lesz savanyú.",
+         "A tésztához 100 g kell, a maradékot ugyanúgy eteted tovább."]},
+
+  {id:"kl-hozzavalok", name:"Hozzávalók kikészítése", time:"5 perc",
+   tasks:[
+     {sub:"klh1", t:"100 g aktív Barnabás (finomlisztes), a csúcsán"},
+     {sub:"klh2", t:"450 g finomliszt (BL55)"},
+     {sub:"klh3", t:"170 g langyos tej"},
+     {sub:"klh4", t:"2 tojás a tésztába + 1 tojás a kenéshez"},
+     {sub:"klh5", t:"60 g cukor"},
+     {sub:"klh6", t:"70 g puha vaj"},
+     {sub:"klh7", t:"8 g só"},
+     {sub:"klh8", t:"1 citrom reszelt héja vagy 1 csomag vaníliás cukor"}
+   ],
+   tips:["A vaj legyen szobahőmérsékletű, puha, de ne olvadt.",
+         "Ha biztosra mennél, tegyél bele 10 g friss élesztőt is. Így gyorsabban és biztosabban kel."]},
+
+  {id:"kl-dagasztas", name:"Dagasztás", time:"15 perc",
+   tasks:["A gép táljában keverd simára Barnabást a langyos tejjel.",
+          "Add hozzá a lisztet, a cukrot, a sót, a 2 tojást és a citromhéjat, és dagaszd 5 percig, amíg összeáll.",
+          "A vajat apránként add hozzá, és dagaszd tovább 5–8 percig, amíg sima, fényes és rugalmas nem lesz."],
+   tips:["Akkor jó, ha elválik a tál falától, és a hártyapróbánál vékonyra nyúlik.",
+         "A vajtól eleinte szétesik a tészta, de pár perc dagasztás után újra összeáll.",
+         "Lágyabb tészta, mint a kenyérté. Ne adj hozzá sok lisztet."]},
+
+  {id:"kl-keleszt", name:"Kelesztés, aztán hűtő", time:"3–4 óra + egy éjszaka",
+   tasks:["Tedd olajozott tálba, takard le, és hagyd szobahőn 3–4 órát, amíg kb. másfélszeresére nő.",
+          "Utána tedd a tálat a hűtőbe reggelig."],
+   tips:["A vaj és a cukor lassítja a kovászt, ezért lassabban kel, mint a kenyér.",
+         "A hideg tésztát reggel sokkal könnyebb fonni."]},
+
+  {id:"kl-fonas", name:"Fonás", time:"20 perc",
+   tasks:["Reggel vedd ki, és oszd 3 egyforma részre mérleggel.",
+          "Mindegyikből sodorj kb. 40 cm-es rudat, és hagyd 10 percig pihenni.",
+          "Fond össze középről kifelé, a végeit csípd össze, és hajtsd alá.",
+          "Tedd sütőpapíros tepsire."],
+   tips:["Ha sodrás közben visszaugrik, hagyd még pár percig pihenni.",
+         "Középről indítva egyenletesebb lesz a fonás.",
+         "Lisztet ne használj a pulton, mert a rudak megcsúsznak."]},
+
+  {id:"kl-masodik", name:"Második kelesztés", time:"2–4 óra",
+   tasks:["Kend meg vékonyan felvert tojással, takard le lazán, és hagyd langyos helyen kelni.",
+          {note:true, t:"Kész, ha láthatóan megpuffadt, és az ujjpróbánál lassan, félig jön vissza."},
+          "Az utolsó fél órában melegítsd elő a sütőt 170 °C-ra, alsó-felső sütésre."],
+   tips:["A hideg tésztának idő kell, mire újra beindul. Ne siettesd.",
+         "A kikapcsolt sütő égő lámpával jó meleg hely."]},
+
+  {id:"kl-sutes", name:"Sütés", time:"30–35 perc · 170 °C",
+   tasks:["Kend meg még egyszer tojással.",
+          "Süsd mély aranybarnára.",
+          "Kopogtasd meg az alját: ha kong, kész."],
+   tips:["A kétszeri kenéstől lesz szép fényes.",
+         "Ha 20 perc után már nagyon barna, takard le alufóliával.",
+         "Maghőmérővel mérve a belseje legyen kb. 90 °C."]},
+
+  {id:"kl-hutes", name:"Hűtés", time:"30 perc",
+   tasks:["Tedd rácsra, és hagyd langyosra hűlni."],
+   tips:["Langyosan is szeletelhető, vajjal, lekvárral isteni.",
+         "Fóliába csomagolva 2–3 napig puha marad."]}
+  ]
+};
+
+RECIPES.csiga = {
+  title:"Kovászos fahéjas csiga",
+  lead:"12 fahéjas csiga ünnepi reggelire. Este feltekered és a hűtőbe teszed, reggel csak kelni hagyod és kisütöd.",
+  key:"csiga-v1",
+  trouble:[
+    ["Kifolyt a töltelék","Túl puha vagy olvadt volt a vaj, vagy lazán tekerted fel."],
+    ["Szétnyíltak a csigák","Nem elég szorosan tekerted, vagy túl korán vágtad fel. A hideg tekercset könnyebb szépen vágni."],
+    ["Tömör, nem kelt meg","Kevés ideig kelt reggel. A hűtőből kivéve idő kell neki, amíg újra beindul."],
+    ["Kemény lett az alja","Túlsütötted, vagy túl alacsonyra tetted a tepsit. Középső sínen süsd."]
+  ],
+  steps:[
+  {id:"cs-barnabas", name:"Barnabás megetetése", time:"reggel · 4–8 óra",
+   tasks:["Etesd meg a finomlisztes Barnabást: 50 g kovász + 60 g liszt + 60 g víz.",
+          "Várd meg, amíg a csúcsára ér."],
+   tips:["A tésztához 100 g kell, a maradékot eteted tovább."]},
+
+  {id:"cs-hozzavalok", name:"Hozzávalók kikészítése", time:"5 perc",
+   tasks:[
+     {note:true, t:"Tészta"},
+     {sub:"csh1", t:"100 g aktív Barnabás (finomlisztes), a csúcsán"},
+     {sub:"csh2", t:"400 g finomliszt (BL55)"},
+     {sub:"csh3", t:"150 g langyos tej"},
+     {sub:"csh4", t:"1 tojás"},
+     {sub:"csh5", t:"50 g cukor"},
+     {sub:"csh6", t:"60 g puha vaj"},
+     {sub:"csh7", t:"6 g só"},
+     {note:true, t:"Töltelék"},
+     {sub:"csh8", t:"70 g puha vaj"},
+     {sub:"csh9", t:"100 g barna cukor"},
+     {sub:"csh10", t:"15 g őrölt fahéj"},
+     {note:true, t:"Máz"},
+     {sub:"csh11", t:"100 g porcukor + 30 g tej vagy citromlé, vagy 80 g krémsajt porcukorral"}
+   ],
+   tips:["A töltelékhez a vaj legyen puha és kenhető, de ne olvadt, mert kifolyik.",
+         "Kb. 20 × 30 cm-es tepsi vagy 26 cm-es tortaforma kell hozzá."]},
+
+  {id:"cs-dagasztas", name:"Dagasztás", time:"15 perc",
+   tasks:["A gép táljában keverd simára Barnabást a langyos tejjel.",
+          "Add hozzá a lisztet, a cukrot, a sót és a tojást, és dagaszd 5 percig.",
+          "A vajat apránként add hozzá, és dagaszd tovább 5–8 percig, amíg sima és fényes nem lesz."],
+   tips:["Ugyanaz a tészta, mint a kalácsé, csak kevesebb."]},
+
+  {id:"cs-keleszt", name:"Kelesztés", time:"3–4 óra",
+   tasks:["Tedd olajozott tálba, takard le, és hagyd szobahőn, amíg kb. másfélszeresére nő."],
+   tips:["Ha korán kezdted, a végén tehetsz rá egy órát a hűtőben. A hideg tésztát könnyebb nyújtani."]},
+
+  {id:"cs-tekeres", name:"Nyújtás, töltés, vágás", time:"20 perc",
+   tasks:["Enyhén lisztezett pulton nyújtsd ki kb. 40 × 30 cm-es téglalappá.",
+          "Kend meg egyenletesen a puha vajjal, és szórd meg a fahéjas cukorral.",
+          "A hosszabb oldaláról kezdve tekerd fel szorosan, és a végét csípd hozzá.",
+          "Vágd 12 egyforma szeletre, és tedd őket kibélelt formába, kis hézaggal egymás mellé."],
+   tips:["Cérnával vágd: csúsztasd a tekercs alá, keresztezd fölötte a végeit, és húzd meg. Így nem nyomódik össze.",
+         "Előbb vágd félbe, aztán a feleket megint félbe, így egyformák lesznek."]},
+
+  {id:"cs-huto", name:"Hűtő éjszakára", time:"8–14 óra",
+   tasks:["Takard le fóliával, és tedd a hűtőbe reggelig."],
+   tips:["Ha még aznap sütnéd, hagyd szobahőn kelni 2–3 órát, és utána mehet a sütőbe."]},
+
+  {id:"cs-reggel", name:"Reggeli kelesztés", time:"1–2 óra",
+   tasks:["Vedd ki a hűtőből, és hagyd langyos helyen kelni, amíg a csigák megpuffadnak és összeérnek.",
+          "Közben melegítsd elő a sütőt 180 °C-ra."],
+   tips:["Ha még kicsik és tömörek, adj nekik több időt."]},
+
+  {id:"cs-sutes", name:"Sütés és máz", time:"22–28 perc · 180 °C",
+   tasks:["Süsd a középső sínen aranybarnára.",
+          "Keverd ki a mázat, és még melegen csorgasd a csigákra."],
+   tips:["Ha a tetejük túl gyorsan barnul, takard le alufóliával.",
+         "Melegen a legfinomabb, de másnap pár másodperc mikróval újra puha lesz."]}
+  ]
+};
+
+RECIPES.keksz = {
+  title:"Sajtos kovászkeksz",
+  lead:"Ropogós sajtos keksz a kidobott kovászból. Nem kell aktívnak lennie, egy hétig gyűjtheted a hűtőben. Szép ajándék egy üvegben.",
+  key:"keksz-v1",
+  trouble:[
+    ["Nem lett ropogós","Túl vastagra nyújtottad, vagy kevés ideig sült. Tedd vissza még 5 percre."],
+    ["A széle megégett, a közepe puha","A szélső darabok hamarabb sülnek. Szedd ki őket előbb, a többit süsd tovább."],
+    ["Tárolás közben megpuhult","Nem volt légmentes az üveg. 150 °C-on 5 perc alatt újra ropogós lesz."]
+  ],
+  steps:[
+  {id:"kk-gyujtes", name:"Kovász gyűjtése", time:"pár nap",
+   tasks:["Az etetéseknél kimaradó kovászt gyűjtsd egy üvegben a hűtőben, amíg összejön 200 g."],
+   tips:["Mindhárom Barnabásé mehet bele, akár vegyesen is.",
+         "Egy hétnél tovább ne tárold, és ha penészes, dobd ki."]},
+
+  {id:"kk-hozzavalok", name:"Hozzávalók kikészítése", time:"5 perc",
+   tasks:[
+     {sub:"kkh1", t:"200 g kidobott kovász"},
+     {sub:"kkh2", t:"100 g liszt (lehet teljes kiőrlésű is)"},
+     {sub:"kkh3", t:"50 g puha vaj vagy 40 g olívaolaj"},
+     {sub:"kkh4", t:"60 g reszelt sajt (parmezán, trappista vagy cheddar)"},
+     {sub:"kkh5", t:"4 g só + a tetejére pelyhes só"},
+     {sub:"kkh6", t:"ízlés szerint: szezám, köménymag, rozmaring vagy chilipehely"}
+   ],
+   tips:["Minél savanyúbb a kovász, annál karakteresebb lesz a keksz.",
+         "Teljes kiőrlésű liszttel ízesebb és rusztikusabb."]},
+
+  {id:"kk-teszta", name:"A tészta összeállítása", time:"5 perc + 30 perc",
+   tasks:["Keverd össze az összes hozzávalót sima, gyúrható tésztává.",
+          "Csomagold fóliába, és tedd a hűtőbe legalább 30 percre."],
+   tips:["Ha ragad, adj hozzá egy kevés lisztet, ha morzsás, egy kanál vizet.",
+         "Akár egy éjszakára is hűtőben hagyhatod."]},
+
+  {id:"kk-nyujtas", name:"Nyújtás és vágás", time:"15 perc",
+   tasks:["Nyújtsd ki sütőpapíron nagyon vékonyra, kb. 2 mm-esre.",
+          "Derelyevágóval vagy késsel vágd kockákra, és villával szurkáld meg.",
+          "Szórd meg pelyhes sóval és magokkal, és nyomkodd őket bele kicsit.",
+          "Melegítsd elő a sütőt 180 °C-ra."],
+   tips:["Minél vékonyabb, annál ropogósabb lesz.",
+         "Nem kell szétszedni a darabokat, sülés közben szétválnak."]},
+
+  {id:"kk-sutes", name:"Sütés", time:"18–25 perc · 180 °C",
+   tasks:["Süsd a sütőpapírral együtt tepsin, amíg aranyszínű és ropogós nem lesz.",
+          "A szélső darabokat, ha hamarabb megbarnulnak, szedd ki előbb."],
+   tips:["Kihűlve lesz igazán ropogós, ezért ne ijedj meg, ha melegen még kicsit hajlik."]},
+
+  {id:"kk-tarolas", name:"Hűtés és tárolás", time:"30 perc",
+   tasks:["Hagyd rácson teljesen kihűlni.",
+          "Tedd légmentesen záródó üvegbe vagy dobozba."],
+   tips:["Így 1–2 hétig ropogós marad.",
+         "Ajándéknak szép egy befőttesüvegben, masnival."]}
+  ]
+};
+
+/* Kovász gondozása: napi etetés, időzítés, hűtős tartás, tartalék */
+RECIPES.gondozas = {
+  title:"Kovász gondozása",
+  lead:"Hogyan tartsd életben és erőben a kovászt: napi etetés, időzítés a sütéshez, takarékos és hűtős tartás, tartalék szabadság idejére.",
+  key:"kovasz-gondozas-v1",
+  trouble:[
+    ["Szürkés folyadék a tetején","Éhes. Öntsd le, vagy keverd bele (attól savanyúbb lesz), és etesd meg."],
+    ["Aceton- vagy körömlakklemosó-szaga van","Éhes. Etesd gyakrabban, vagy etetéskor tarts meg kevesebb kovászt, hogy több liszt jusson neki."],
+    ["Nem nő meg etetés után","Hideg van, vagy még lusta a hűtő után. Tedd melegebb helyre, és etesd meg 1–2-szer egymás után."],
+    ["Gyorsan nő, aztán hamar összeesik","Erős, csak gyorsan elfogy a tápláléka. Etesd 1:2:2 aránnyal, vagy tartsd hűvösebb helyen."],
+    ["Túl híg, folyós","Túlérett, vagy sok benne a víz. Etess kevesebb vízzel, például 50 g liszttel és 40 g vízzel."],
+    ["Rózsaszín, narancssárga csík vagy szőrös penész","Ez fertőzés. Dobd ki az egészet az üveggel együtt, ne próbáld megmenteni."]
+  ],
+  steps:[
+  {id:"g-napi", name:"Napi etetés szobahőn", time:"naponta 5 perc",
+   tasks:["Keverd át, és tarts meg belőle 50 g-ot. A többi a felesleg.",
+          "Add hozzá az 50 g lisztet és az 50 g vizet, és keverd simára.",
+          "Kaparj le mindent az üveg faláról, húzd a gumit a szintjéhez, és takard le lazán."],
+   tips:["24 fokon, 1:1:1 aránnyal kb. 3,5–4 óra alatt éri el a csúcsát, utána lassan visszaesik.",
+         "Nagyjából mindig ugyanakkor etesd, így kiszámítható marad.",
+         "A tetőt ne csavard rá szorosan, mert a gáznak ki kell tudnia jönni.",
+         "Erősen klóros csapvizet hagyj előtte pár órát állni nyitott edényben."]},
+
+  {id:"g-arany", name:"Etetési arány és időzítés", time:"a sütéshez igazítva",
+   tasks:["1:1:1 (50 g kovász + 50 g liszt + 50 g víz): csúcs kb. 4 óra múlva.",
+          "1:2:2 (25 g kovász + 50 g liszt + 50 g víz): csúcs kb. 6–8 óra múlva.",
+          "1:5:5 (10 g kovász + 50 g liszt + 50 g víz): csúcs kb. 10–12 óra múlva, éjszakára jó."],
+   tips:["Minél kevesebb kovászt tartasz meg etetéskor, annál lassabban éri el a csúcsot.",
+         "Hidegebb helyen minden lassabb, melegebben gyorsabb.",
+         "Ha reggel sütnél, este 1:5:5 aránnyal etesd, és reggelre a csúcsán lesz."]},
+
+  {id:"g-csucs", name:"A csúcs felismerése", time:"4–8 óra etetés után",
+   tasks:["A duplájára nőtt, a teteje domború, és tele van buborékkal.",
+          "Ha a teteje ellaposodik vagy behorpad, és az üveg falán csík mutatja, meddig ért fel, már túl van a csúcson.",
+          "Úszópróba: egy kanálnyi kovász fennmarad egy pohár víz tetején."],
+   tips:["Kenyérhez, kalácshoz és bejglihez a csúcson használd.",
+         "Kicsivel a csúcs után még bátran használható, csak kicsit savanyúbb.",
+         "Palacsintához, lepényhez, kekszhez az összeesett kovász is jó."]},
+
+  {id:"g-sutes", name:"Etetés sütés előtt", time:"a sütés napján",
+   tasks:["Nézd meg, mennyi kovász kell a tésztához, és 30–50 g-mal többet etess, hogy a folytatáshoz is maradjon.",
+          "Például 200 g-hoz: 80 g kovász + 80 g liszt + 80 g víz.",
+          "A csúcson keverd a tésztába, a maradékot pedig etesd tovább."],
+   tips:["Több üvegből is összeszedheted a szükséges mennyiséget.",
+         "Édes, vajas tésztához a finomlisztes kovász a legenyhébb.",
+         "Teljes kiőrlésű kovásztól ízesebb, savanyúbb lesz a kenyér."]},
+
+  {id:"g-takarekos", name:"Takarékos etetés", time:"nem sütős napokon",
+   tasks:["Ha aznap nem sütsz, kevesebbel is etetheted: 20 g kovász + 20 g liszt + 20 g víz.",
+          "A sütés előtti napon etesd újra a szokott mennyiséggel."],
+   tips:["A kovász így is ugyanolyan erős marad, csak kevesebb van belőle.",
+         "Kevesebb felesleg keletkezik, és kevesebb liszt fogy."]},
+
+  {id:"g-huto", name:"Tartás hűtőben", time:"hetente 5 perc",
+   tasks:["Etetés után hagyd 1–2 órát szobahőn, aztán tedd a hűtőbe.",
+          "Hetente egyszer vedd ki: tarts meg 20 g-ot, etesd meg 50 g liszttel és 50 g vízzel, és 1–2 óra múlva tedd vissza.",
+          "Sütés előtt 1–2 nappal vedd ki, és szobahőn etesd meg 1–2-szer, amíg újra a duplájára nő."],
+   tips:["Ha ritkán sütsz, így sokkal kevesebb vele a munka és a felesleg.",
+         "A hűtőből kivett kovász az első etetés után még lusta, a második után lesz újra a régi.",
+         "Sűrűbben etetve (50 g liszt + 25 g víz) lassabban dolgozik, és tovább bírja étlen."]},
+
+  {id:"g-felesleg", name:"A felesleg", time:"legfeljebb egy hétig",
+   tasks:["Gyűjtsd egy üvegben a hűtőben, legfeljebb egy hétig.",
+          "Süss belőle palacsintát, serpenyős lepényt vagy sajtos kekszet (Karácsony fül)."],
+   tips:["Ezekhez nem kell aktívnak lennie, az összeesett kovász is jó.",
+         "Ha penészes vagy rózsaszínes lett, dobd ki."]},
+
+  {id:"g-uveg", name:"Üvegcsere", time:"hetente egyszer",
+   tasks:["Etetéskor tedd át a megtartott kovászt egy tiszta üvegbe.",
+          "A régi üveget hideg vízben áztasd be, utána mosd el."],
+   tips:["Meleg víztől a kovász ráragad az üvegre, mint a csiriz.",
+         "A falra száradt kovász idővel penészedhet, ezért érdemes hetente cserélni.",
+         "Fertőtleníteni nem kell, elég a tiszta üveg."]},
+
+  {id:"g-tartalek", name:"Tartalék és szabadság", time:"ha elutazol",
+   tasks:["1–2 hétre: etesd meg sűrűbben (20 g kovász + 50 g liszt + 25 g víz), és tedd a hűtőbe.",
+          "Hosszabb időre: kenj vékonyan sütőpapírra egy kevés kovászt, hagyd megszáradni, morzsold össze, és tedd el befőttesüvegben.",
+          "Visszaélesztés: a száraz morzsát áztasd be egy kevés vízbe, aztán pár napig etesd naponta."],
+   tips:["A szárított kovász hónapokig eláll.",
+         "Érdemes mindig tartani egy kis szárított tartalékot, ha a kovásszal baj lenne.",
+         "Ha valaki vigyáz rá, adj neki egy kis üveggel és ezt az oldalt."]}
+  ]
+};
+
+function load(r){
+  let s = {done:{}, sub:{}, open:null};
+  try{ const v = JSON.parse(localStorage.getItem(r.key)); if(v) s = Object.assign(s, v); }catch(e){}
+  if(s.open === null){ const f = r.steps.find(x=>!s.done[x.id]); s.open = f ? f.id : null; }
+  return s;
+}
+const states = {};
+Object.keys(RECIPES).forEach(k=>{ states[k] = load(RECIPES[k]); });
+
+const UI_KEY = "kenyer-ui-v1";
+let ui = {tab:"cipo", variant:"kovaszos", bvariant:"eleszto", kvariant:"kalacs", ovariant:"gondozas"};
+try{ const v = JSON.parse(localStorage.getItem(UI_KEY)); if(v) ui = Object.assign(ui, v); }catch(e){}
+function saveUi(){ try{ localStorage.setItem(UI_KEY, JSON.stringify(ui)); }catch(e){} }
+function activeKey(){ if(ui.tab === "kovasz") return ui.ovariant === "inditas" ? "kovasz" : "gondozas"; if(ui.tab === "bejgli") return ui.bvariant === "kovasz" ? "bejgliKovasz" : "bejgli"; if(ui.tab === "karacsony") return ["kalacs","csiga","keksz"].includes(ui.kvariant) ? ui.kvariant : "kalacs"; return ui.variant === "eleszto" ? "cipo" : ui.variant === "barnabas" ? "barnabas" : "kovaszos"; }
+
+const tipsOpen = {};
+function save(){ const k = activeKey(); try{ localStorage.setItem(RECIPES[k].key, JSON.stringify(states[k])); }catch(e){} schedulePush(); }
+function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+
+function render(){
+  const key = activeKey(), r = RECIPES[key], state = states[key];
+  document.getElementById("h1").textContent = ({kovasz:"Kovász", bejgli:"Bejgli", karacsony:"Karácsony"})[ui.tab] || "Házi cipó";
+  document.getElementById("lead").textContent = r.lead;
+  document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected", t.dataset.tab === ui.tab));
+  document.getElementById("variantRow").hidden = false;
+  document.getElementById("segKov").hidden = ui.tab !== "kovasz";
+  document.getElementById("segCipo").hidden = ui.tab !== "cipo";
+  document.getElementById("segBejgli").hidden = ui.tab !== "bejgli";
+  document.getElementById("segKari").hidden = ui.tab !== "karacsony";
+  document.querySelectorAll(".seg-btn").forEach(b=>b.setAttribute("aria-pressed", b.dataset.ovariant ? b.dataset.ovariant === ui.ovariant : b.dataset.kvariant ? b.dataset.kvariant === ui.kvariant : b.dataset.bvariant ? b.dataset.bvariant === ui.bvariant : b.dataset.variant === ui.variant));
+  document.getElementById("list").setAttribute("aria-labelledby", "tab-"+ui.tab);
+
+  document.getElementById("list").innerHTML = r.steps.map((s,i)=>{
+    const done = !!state.done[s.id], open = state.open === s.id, tOpen = !!tipsOpen[s.id];
+    const tasks = s.tasks.map(t=>{
+      if(typeof t === "string") return `<li>${esc(t)}</li>`;
+      if(t.note) return `<li class="note">${esc(t.t)}</li>`;
+      const on = !!state.sub[t.sub];
+      return `<li class="sub"><button type="button" class="subcheck" data-sub="${t.sub}" aria-pressed="${on}"><span class="box">${CHECK}</span><span class="lbl">${esc(t.t)}</span></button></li>`;
+    }).join("");
+    return `<section class="step${done?" is-done":""}" id="step-${s.id}">
+      <div class="head">
+        <button type="button" class="check" data-check="${s.id}" aria-pressed="${done}" aria-label="${esc(s.name)} kész"><span class="box">${CHECK}</span></button>
+        <button type="button" class="toggle" data-toggle="${s.id}" aria-expanded="${open}" aria-controls="body-${s.id}">
+          <span class="ttl"><span class="num">${i+1}. lépés</span><span class="name">${esc(s.name)}</span><span class="time-inline">${esc(s.time)}</span></span>
+          <span class="time">${esc(s.time)}</span>${CHEV}
+        </button>
+      </div>
+      <div class="body" id="body-${s.id}"${open?"":" hidden"}>
+        <div class="body-top">
+          <ul class="tasks">${tasks}</ul>
+          <button type="button" class="info" data-tips="${s.id}" aria-expanded="${tOpen}" aria-controls="tips-${s.id}" aria-label="Tippek">i</button>
+        </div>
+        <div class="tips" id="tips-${s.id}"${tOpen?"":" hidden"}>
+          <h3>Tippek</h3>
+          <ul>${s.tips.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>
+        </div>
+      </div>
+    </section>`;
+  }).join("");
+
+  document.getElementById("trouble").innerHTML = r.trouble.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("");
+  const n = r.steps.filter(s=>state.done[s.id]).length;
+  document.getElementById("count").textContent = `${n} / ${r.steps.length} kész`;
+  document.getElementById("bar").style.width = (n/r.steps.length*100)+"%";
+}
+
+document.getElementById("list").addEventListener("click", e=>{
+  const key = activeKey(), r = RECIPES[key], state = states[key];
+  const c = e.target.closest("[data-check]"), t = e.target.closest("[data-toggle]"),
+        i = e.target.closest("[data-tips]"), sb = e.target.closest("[data-sub]");
+  if(c){
+    const id = c.dataset.check, now = !state.done[id];
+    state.done[id] = now;
+    if(now){
+      const idx = r.steps.findIndex(s=>s.id===id);
+      const next = r.steps.slice(idx+1).find(s=>!state.done[s.id]);
+      state.open = next ? next.id : null;
+      save(); render();
+      if(next){ const el = document.getElementById("step-"+next.id); el && el.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"nearest"}); }
+      return;
+    }
+  } else if(t){
+    const id = t.dataset.toggle; state.open = state.open === id ? null : id;
+  } else if(i){
+    const id = i.dataset.tips; tipsOpen[id] = !tipsOpen[id];
+  } else if(sb){
+    const k = sb.dataset.sub; state.sub[k] = !state.sub[k];
+  } else return;
+  save(); render();
+});
+
+function setTab(name, fromHash){
+  if(name === "kovaszos" || name === "eleszto" || name === "barnabas"){ ui.variant = name; name = "cipo"; }
+  if(name !== "cipo" && name !== "kovasz" && name !== "bejgli" && name !== "karacsony") name = "cipo";
+  ui.tab = name; saveUi();
+  if(!fromHash && location.hash !== "#"+name){ try{ history.replaceState(null, "", "#"+name); }catch(e){ location.hash = name; } }
+  showReset(); render();
+}
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click", ()=>setTab(b.dataset.tab)));
+document.querySelectorAll(".seg-btn").forEach(b=>b.addEventListener("click", ()=>{ if(b.dataset.ovariant) ui.ovariant = b.dataset.ovariant; else if(b.dataset.kvariant) ui.kvariant = b.dataset.kvariant; else if(b.dataset.bvariant) ui.bvariant = b.dataset.bvariant; else ui.variant = b.dataset.variant; saveUi(); showReset(); render(); }));
+window.addEventListener("hashchange", ()=>setTab(location.hash.slice(1), true));
+
+const row = document.getElementById("resetRow");
+function showReset(){
+  row.innerHTML = '<button class="btn" id="resetBtn" type="button">Pipák törlése ebben a receptben</button>';
+  document.getElementById("resetBtn").onclick = ()=>{
+    row.innerHTML = '<span>Biztosan törlöd a pipákat ebben a receptben?</span><button class="btn primary" id="yes" type="button">Igen, törlöm</button><button class="btn" id="no" type="button">Mégse</button>';
+    document.getElementById("yes").onclick = ()=>{ const k = activeKey(); states[k] = {done:{}, sub:{}, open:RECIPES[k].steps[0].id}; save(); render(); showReset(); };
+    document.getElementById("no").onclick = showReset;
+  };
+}
+
+setTab(location.hash.slice(1) || ui.tab, true);
+
+/* Fiókos mentés: a pipák a bejelentkezett néző saját, privát tárhelyére kerülnek (db capability).
+   Ha ez nem érhető el (kijelentkezve, más oldalon, pl. GitHub Pages), marad a böngészős tárolás. */
+let docRef = null, writing = false, dirty = false, pushTimer = null, migrated = false;
+function setSync(mode){
+  const el = document.getElementById("sync"); if(!el) return;
+  const t = {
+    local:"A pipák ezen az eszközön, a böngészőben mentődnek.",
+    loading:"Mentés betöltése…",
+    ok:"A pipák a fiókodban mentődnek, minden eszközön ugyanazok.",
+    slow:"A fiókos mentés most nem érhető el, a pipák addig ezen az eszközön maradnak.",
+    err:"Most nem sikerült menteni a fiókodba. A következő pipánál újra megpróbálom."
+  }[mode] || "";
+  el.textContent = t; el.dataset.mode = mode;
+}
+function cleanState(v){
+  const o = (v && typeof v === "object") ? v : {};
+  const obj = x => (x && typeof x === "object" && !Array.isArray(x)) ? Object.fromEntries(Object.entries(x).filter(([,b])=>typeof b === "boolean")) : {};
+  return { done:obj(o.done), sub:obj(o.sub), open: typeof o.open === "string" ? o.open : null };
+}
+function hasProgress(){ return Object.values(states).some(s=>Object.values(s.done).some(Boolean) || Object.values(s.sub).some(Boolean)); }
+function schedulePush(){
+  if(!docRef) return;
+  dirty = true; clearTimeout(pushTimer); pushTimer = setTimeout(flush, 700);
+}
+async function flush(){
+  if(writing || !dirty || !docRef) return;
+  writing = true; dirty = false;
+  const body = { v:1, states:{} };
+  Object.keys(RECIPES).forEach(k=>{ body.states[k] = states[k]; });
+  try{ await docRef.set(JSON.parse(JSON.stringify(body))); setSync("ok"); }
+  catch(e){ if(e && (e.code === "invalid_argument" || e.code === "revoked" || e.code === "not_granted")){ docRef = null; setSync("local"); } else setSync("err"); }
+  writing = false;
+  if(dirty) flush();
+}
+(async ()=>{
+  try{
+    if(!window.claude || typeof window.claude.use !== "function"){ setSync("local"); return; }
+    setSync("loading");
+    const [db, user] = await Promise.all([claude.use("db"), claude.use("user")]);
+    const uid = user ? await user.id() : null;
+    if(!db || !uid){ setSync("local"); return; }
+    docRef = db.doc("data/users/" + uid + "/progress");
+    const slow = setTimeout(()=>setSync("slow"), 10000);
+    docRef.onSnapshot(snap=>{
+      if(!snap.metadata.fromCache) clearTimeout(slow);
+      if(snap.exists){
+        if(dirty || (writing && !snap.metadata.hasPendingWrites)) return;
+        const d = snap.data() || {}, remote = d.states || {};
+        Object.keys(RECIPES).forEach(k=>{
+          if(remote[k]){
+            states[k] = cleanState(remote[k]);
+            try{ localStorage.setItem(RECIPES[k].key, JSON.stringify(states[k])); }catch(e){}
+          }
+        });
+        if(!snap.metadata.fromCache) setSync("ok");
+        render();
+      } else if(!snap.metadata.fromCache){
+        setSync("ok");
+        if(!migrated){ migrated = true; if(hasProgress()) schedulePush(); }
+      }
+    }, ()=>{ clearTimeout(slow); docRef = null; setSync("local"); });
+  }catch(e){ docRef = null; setSync("local"); }
+})();
+
+</script>
+
+</body></html>
