@@ -4,6 +4,10 @@
 
 A tulajdonosnak, és azoknak, akik otthon kovászt szeretnének tartani és sütni belőle.
 
+Egy persona van, a **pék**: otthon kovászt tart, és süt belőle, kezdőként vagy
+gyakorlottan. Az itemek user storyja az ő szemével szól („Mint pék…”). A pék jelzővel
+pontosítható, ha egy item egy helyzetére szól (például kezdő pék).
+
 ## Mit ad
 
 Végigvezet a kovász útján: megkapod vagy nulláról kineveled, életben tartod, és sütsz
