@@ -13,3 +13,18 @@ Entry format, newest last:
     - Repeats: the rule or lesson this repeats, when it does; the retro then moves it one step up.
 
 ---
+
+## 2026-12-16 Push-ban probe run where the deny list was not loaded
+
+- What happened: a `git push --dry-run` meant to prove the push ban went through, because the session had loaded
+  its settings at start from the lane folder, where `.claude/settings.json` did not exist yet (it was only in the
+  task worktree).
+- Do instead: probe a change to `.claude/settings.json` only from a session whose start folder already holds the
+  committed file (after the merge into `dev`), and say beforehand which settings the probe will hit.
+
+## 2026-12-16 Board field value proposed without checking what the board accepts
+
+- What happened: the owner approved an effort of "5-6h" for a board item, which `kandem_update` then refused
+  (allowed: `<1h`, `1-2h`, `3-4h`, `1d`, `2d+`), so the same decision had to be asked twice.
+- Do instead: before proposing a value for a board field with a fixed list (effort, state, kind), take the value
+  from that list, and name the list when it matters to the owner's choice.
