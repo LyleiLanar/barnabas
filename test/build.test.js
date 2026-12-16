@@ -1,14 +1,39 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
-import { build } from "../scripts/build.js";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { build, bundle, readText } from "../scripts/build.js";
 
 const root = new URL("../", import.meta.url);
 
 test("a generált fájlok naprakészek (különben: node scripts/build.js)", () => {
   const { page, fragment } = build();
-  assert.equal(readFileSync(new URL("index.html", root), "utf8"), page);
-  assert.equal(readFileSync(new URL("dist/claude-artifact.html", root), "utf8"), fragment);
+  // Git may swap line endings on checkout (Windows), so they don't count as a difference.
+  assert.equal(readText(new URL("index.html", root)), page);
+  assert.equal(readText(new URL("dist/claude-artifact.html", root)), fragment);
+});
+
+test("module paths in the bundle use forward slashes on every OS", () => {
+  const { page } = build();
+  assert.match(page, /^\/\/ src\/js\/main\.js$/m);
+  assert.doesNotMatch(page, /^\/\/ .*\\/m);
+});
+
+test("a CRLF source bundles the same as an LF one", () => {
+  const dir = mkdtempSync(join(tmpdir(), "barnabas-build-"));
+  try {
+    const lf = 'import { a } from "./a.js";\n\nexport function b() {\n  return a + 1;\n}\n';
+    writeFileSync(join(dir, "a.js"), "export const a = 1;\r\n");
+    writeFileSync(join(dir, "lf.js"), lf);
+    writeFileSync(join(dir, "crlf.js"), lf.replaceAll("\n", "\r\n"));
+    const fromLf = bundle(join(dir, "lf.js"));
+    const fromCrlf = bundle(join(dir, "crlf.js"));
+    assert.doesNotMatch(fromCrlf, /\r/);
+    assert.equal(fromCrlf.replace(/crlf/g, "lf"), fromLf);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });
 
 test("a kész oldal önálló: nincs benne külső script vagy helyi stíluslap", () => {
