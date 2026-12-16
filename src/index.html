@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- build:fragment-start -->
+<title>Házi cipó</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Kipipálható, lépésről lépésre receptek házi sütéshez: kovászos, magvas és élesztős kenyér, kovászindítás és kovászgondozás, mákos-diós bejgli élesztővel vagy kovásszal, valamint kovászos fonott kalács, fahéjas csiga és sajtos keksz. Minden lépés lenyitható, a tippek egy i ikon mögött vannak, alul hibakereső segít. Meleg, kenyérhéj-színű, letisztult receptkártyás oldal.">
+<meta name="description" content="Kipipálható, lépésről lépésre receptek házi sütéshez: kenyér, kovász, bejgli, kalács, csiga és keksz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 id="h1">Házi cipó</h1>
+    <div class="tabs" id="tabs" role="tablist" aria-label="Receptek"></div>
+    <div class="variant">
+      <span class="variant-label">Recept</span>
+      <div id="variants"></div>
+    </div>
+    <p class="lead" id="lead"></p>
+    <div class="progress"><div class="bar"><span id="bar"></span></div><span id="count">0 / 0</span></div>
+    <p class="sync" id="sync"></p>
+  </header>
+
+  <div class="list" id="list" role="tabpanel"></div>
+
+  <section class="trouble">
+    <h2>Ha valami nem úgy sikerült</h2>
+    <dl id="trouble"></dl>
+  </section>
+
+  <div class="reset-row" id="resetRow"></div>
+</div>
+<script type="module" src="js/main.js"></script>
+<!-- build:fragment-end -->
+</body>
+</html>

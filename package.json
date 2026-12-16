@@ -1,0 +1,14 @@
+{
+  "name": "barnabas",
+  "private": true,
+  "description": "Házi sütés lépésről lépésre: kenyér, kovász, bejgli és karácsonyi receptek, kipipálható lépésekkel.",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "check": "node scripts/build.js --check",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
