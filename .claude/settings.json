@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "deny": [
+      "Bash(git push)",
+      "Bash(git push *)",
+      "PowerShell(git push)",
+      "PowerShell(git push *)",
+      "Bash(git -C * push)",
+      "Bash(git -C * push *)",
+      "PowerShell(git -C * push)",
+      "PowerShell(git -C * push *)",
+      "Bash(npx git *)",
+      "PowerShell(npx git *)",
+      "Bash(npx * git *)",
+      "PowerShell(npx * git *)",
+      "mcp__git__git_push"
+    ]
+  }
+}
