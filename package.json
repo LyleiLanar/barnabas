@@ -4,6 +4,7 @@
   "description": "Házi sütés lépésről lépésre: kenyér, kovász, bejgli és karácsonyi receptek, kipipálható lépésekkel.",
   "type": "module",
   "scripts": {
+    "start": "node scripts/serve.js",
     "build": "node scripts/build.js",
     "check": "node scripts/build.js --check",
     "test": "node --test"

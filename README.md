@@ -64,7 +64,7 @@ node scripts/build.js --check  # csak azt nézi, naprakész-e a build
 A forrás közvetlenül is futtatható, ES modulokkal (a modulok miatt helyi szerver kell):
 
 ```sh
-cd src && python3 -m http.server 8000   # majd: http://localhost:8000
+npm start                      # majd: http://localhost:8000 (más port: PORT=3000 npm start)
 ```
 
 ## Új recept
