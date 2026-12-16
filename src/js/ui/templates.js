@@ -9,12 +9,11 @@ import { formatWhen, formatRemaining } from "../core/timing.js";
 /** @typedef {import("../config/navigation.js").Tab} Tab */
 
 /**
- * Minden, amire a lépések kirajzolásához szükség van.
  * @typedef {object} StepView
  * @property {Progress} progress
  * @property {(stepId: string) => boolean} tipsOpen
- * @property {(text: string) => string} say   A kovász nevét a felhasználóéra cseréli.
- * @property {Record<string, number>} due     Esedékes tételek (id → időbélyeg).
+ * @property {(text: string) => string} say   Replaces the starter's name with the user's chosen name.
+ * @property {Record<string, number>} due     Items that are due (id → timestamp).
  * @property {number} now
  */
 
@@ -97,7 +96,7 @@ function taskHtml(task, view) {
   return `<li class="sub"><button type="button" class="subcheck" data-action="sub" data-id="${e(task.sub)}" aria-pressed="${on}"><span class="box">${ICONS.check}</span><span class="lbl">${e(say(task.t))}</span>${subMeta(task.sub, on, view)}</button></li>`;
 }
 
-/** Kipipálás ideje, vagy ha várni kell rá, mikorra esedékes. @param {string} sub @param {boolean} on @param {StepView} view */
+/** When it was checked, or if it has to wait, when it is due. @param {string} sub @param {boolean} on @param {StepView} view */
 function subMeta(sub, on, { progress, due, now }) {
   const at = progress.subAt[sub];
   if (on && at) return `<span class="meta stamp">${e(formatWhen(at, now))}</span>`;

@@ -1,7 +1,7 @@
 /** @typedef {import("./types.js").Recipe} Recipe */
 
 /**
- * Élesztős cipó: a legegyszerűbb, egynapos fehér kenyér.
+ * Yeasted loaf: the simplest one-day white bread.
  * @type {Recipe}
  */
 export const elesztosCipo = {

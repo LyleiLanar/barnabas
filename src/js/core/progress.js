@@ -1,19 +1,19 @@
 /**
- * A pipák állapota egy recepthez. Minden függvény új objektumot ad vissza,
- * a bemenetet nem módosítja, ezért könnyen tesztelhető.
+ * Tick state for one recipe. Every function returns a new object and never
+ * mutates its input, which keeps them easy to test.
  *
  * @typedef {object} Progress
- * @property {Record<string, boolean>} done  Kész lépések (lépés id → igaz).
- * @property {Record<string, boolean>} sub   Kipipált tételek (sub id → igaz).
- * @property {string | null} open           A lenyitott lépés, vagy null.
- * @property {Record<string, number>} doneAt  Mikor lett kész egy lépés (ms időbélyeg).
- * @property {Record<string, number>} subAt   Mikor lett kipipálva egy tétel (ms időbélyeg).
+ * @property {Record<string, boolean>} done  Completed steps (step id → true).
+ * @property {Record<string, boolean>} sub   Ticked items (sub id → true).
+ * @property {string | null} open           The expanded step, or null.
+ * @property {Record<string, number>} doneAt  When each step was completed (ms timestamp).
+ * @property {Record<string, number>} subAt   When each item was ticked (ms timestamp).
  */
 /** @typedef {import("../recipes/types.js").Recipe} Recipe */
 
 /**
- * Bármilyen mentett értékből (localStorage, fiók) érvényes állapotot készít.
- * Az ismeretlen vagy hibás mezőket eldobja.
+ * Builds a valid state from any saved value (localStorage, account).
+ * Unknown or malformed fields are dropped.
  * @param {unknown} value
  * @returns {Progress}
  */
@@ -29,7 +29,7 @@ export function normalizeProgress(value) {
 }
 
 /**
- * Böngészőből betöltött állapot: ha nincs lenyitott lépés, az első még nem kész lépés nyílik le.
+ * State loaded from the browser: if no step is expanded, the first unfinished step opens.
  * @param {Recipe} recipe
  * @param {unknown} saved
  * @returns {Progress}
@@ -40,7 +40,6 @@ export function restoreProgress(recipe, saved) {
 }
 
 /**
- * Üres állapot, az első lépés lenyitva.
  * @param {Recipe} recipe
  * @returns {Progress}
  */
@@ -49,12 +48,12 @@ export function emptyProgress(recipe) {
 }
 
 /**
- * Lépés kész/nem kész. Ha kész lett, a következő, még nem kész lépés nyílik le.
+ * Toggles a step's done state. When it becomes done, the next unfinished step opens.
  * @param {Recipe} recipe
  * @param {Progress} p
  * @param {string} stepId
- * @param {number} [now]  Az időbélyeg, alapból a mostani idő.
- * @returns {{ progress: Progress, opened: string | null }}  `opened`: az újonnan lenyitott lépés.
+ * @param {number} [now]
+ * @returns {{ progress: Progress, opened: string | null }}  `opened`: the newly expanded step.
  */
 export function toggleStep(recipe, p, stepId, now = Date.now()) {
   const nowDone = !p.done[stepId];
@@ -78,7 +77,6 @@ export function toggleSub(p, subId, now = Date.now()) {
 }
 
 /**
- * Lenyitja a lépést, vagy ha már nyitva volt, becsukja.
  * @param {Progress} p
  * @param {string} stepId
  * @returns {Progress}
@@ -98,7 +96,7 @@ export function countDone(recipe, p) {
 
 /**
  * @param {Progress} p
- * @returns {boolean}  Van-e bármilyen pipa.
+ * @returns {boolean}
  */
 export function hasProgress(p) {
   return Object.values(p.done).some(Boolean) || Object.values(p.sub).some(Boolean);
@@ -116,7 +114,7 @@ function timeMap(x) {
   return Object.fromEntries(Object.entries(x).filter(([, v]) => Number.isFinite(v) && /** @type {number} */ (v) > 0));
 }
 
-/** Időbélyeg beírása vagy törlése. @param {Record<string, number>} map @param {string} id @param {boolean} on @param {number} now */
+/** @param {Record<string, number>} map @param {string} id @param {boolean} on @param {number} now */
 function stamp(map, id, on, now) {
   const next = { ...map };
   if (on) next[id] = now;

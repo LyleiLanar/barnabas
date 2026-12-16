@@ -7,7 +7,7 @@ import { build, bundle, readText } from "../scripts/build.js";
 
 const root = new URL("../", import.meta.url);
 
-test("a generált fájlok naprakészek (különben: node scripts/build.js)", () => {
+test("the generated files are up to date (otherwise run: node scripts/build.js)", () => {
   const { page, fragment } = build();
   // Git may swap line endings on checkout (Windows), so they don't count as a difference.
   assert.equal(readText(new URL("index.html", root)), page);
@@ -36,14 +36,14 @@ test("a CRLF source bundles the same as an LF one", () => {
   }
 });
 
-test("a kész oldal önálló: nincs benne külső script vagy helyi stíluslap", () => {
+test("the built page is self-contained: no external script or local stylesheet", () => {
   const { page } = build();
   assert.doesNotMatch(page, /<script[^>]+src=/);
   assert.doesNotMatch(page, /href="styles\.css"/);
   assert.match(page, /^<!doctype html>/);
 });
 
-test("a claude.ai-os változatban nincs <html>, <head> vagy <body> váz", () => {
+test("the claude.ai version has no <html>, <head> or <body> shell", () => {
   const { fragment } = build();
   assert.doesNotMatch(fragment, /<\/?(html|head|body)[\s>]/);
   assert.match(fragment, /<title>Házi cipó<\/title>/);

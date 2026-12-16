@@ -2,8 +2,8 @@ import { deriveRecipe, replaceSubTexts } from "./derive.js";
 import { bejgli } from "./bejgli.js";
 
 /**
- * Kovászos bejgli: ugyanaz a bejgli élesztő helyett kovásszal, egy éjszakás érleléssel
- * és hosszú, kb. 5–6 órás kelesztéssel.
+ * Sourdough bejgli: the same bejgli with starter instead of yeast, an overnight
+ * cold rest and a long rise of about 5–6 hours.
  * @type {import("./types.js").Recipe}
  */
 export const kovaszosBejgli = deriveRecipe(bejgli, {

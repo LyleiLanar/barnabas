@@ -1,11 +1,11 @@
 /**
- * Böngészős tárolás. Privát ablakban, letiltott sütiknél vagy beágyazott nézetben a
- * localStorage hibát dobhat, ilyenkor az oldal tárolás nélkül is működik tovább.
+ * Browser storage. In private windows, with cookies blocked or in embedded views
+ * localStorage may throw; the page then keeps working without storage.
  */
 
 /**
  * @param {string} key
- * @returns {unknown}  A mentett érték, vagy null, ha nincs vagy nem olvasható.
+ * @returns {unknown}  The saved value, or null if it is missing or unreadable.
  */
 export function readJson(key) {
   try {
@@ -24,6 +24,6 @@ export function writeJson(key, value) {
   try {
     localStorage.setItem(key, JSON.stringify(value));
   } catch {
-    /* tárolás nélkül is működik */
+    /* the page works without storage */
   }
 }

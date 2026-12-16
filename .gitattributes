@@ -1,0 +1,4 @@
+* text=auto eol=lf
+
+# Lessons are appended on more than one machine: a merge keeps both sides instead of stopping on a conflict.
+.claude/lessons.md merge=union

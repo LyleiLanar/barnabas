@@ -1,7 +1,7 @@
 /** @typedef {import("./types.js").Recipe} Recipe */
 
 /**
- * A kovász gondozása: etetés, időzítés, hűtős tartás, tartalék.
+ * Starter care: feeding, timing, keeping it in the fridge, backup.
  * @type {Recipe}
  */
 export const kovaszGondozas = {

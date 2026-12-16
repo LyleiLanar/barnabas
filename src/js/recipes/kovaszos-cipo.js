@@ -1,7 +1,7 @@
 /** @typedef {import("./types.js").Recipe} Recipe */
 
 /**
- * Kovászos cipó: kétnapos menet, éjszakai hűtős kelesztéssel.
+ * Sourdough loaf: a two-day process with an overnight rise in the fridge.
  * @type {Recipe}
  */
 export const kovaszosCipo = {

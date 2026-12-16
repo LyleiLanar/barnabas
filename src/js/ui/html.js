@@ -1,6 +1,6 @@
 /**
- * Minimális HTML-sablonozás. Minden dinamikus érték a `escapeHtml`-en megy át,
- * így a receptek szövege nem tud HTML-t injektálni.
+ * Minimal HTML templating. Every dynamic value goes through `escapeHtml`,
+ * so recipe texts cannot inject HTML.
  */
 
 const ENTITIES = /** @type {const} */ ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" });
@@ -10,7 +10,7 @@ export function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, ch => ENTITIES[/** @type {keyof typeof ENTITIES} */ (ch)]);
 }
 
-/** Feltételes attribútum: `attr("hidden", !open)` → ` hidden` vagy üres. */
+/** Conditional boolean attribute: `flag("hidden", !open)` → ` hidden` or empty. */
 export function flag(/** @type {string} */ name, /** @type {boolean} */ on) {
   return on ? ` ${name}` : "";
 }

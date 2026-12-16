@@ -10,10 +10,8 @@ import { csiga } from "./csiga.js";
 import { sajtosKeksz } from "./sajtos-keksz.js";
 
 /**
- * Az összes recept azonosító szerint.
- *
- * A kulcsok a fiókos mentésben is szerepelnek (`states.<kulcs>`), ezért egy meglévő
- * kulcsot ne nevezz át. Új receptet nyugodtan hozzáadhatsz.
+ * The keys also appear in the account save (`states.<key>`), so never rename an
+ * existing key. Adding new recipes is fine.
  *
  * @type {Readonly<Record<string, import("./types.js").Recipe>>}
  */

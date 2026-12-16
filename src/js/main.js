@@ -13,7 +13,7 @@ import { SYNC_MESSAGES } from "./ui/text.js";
 
 /** @typedef {import("./core/progress.js").Progress} Progress */
 
-/** A felület állapota (aktív fül és változatok). A kulcs a régi oldallal közös. */
+/** UI state (active tab and variants). The key is shared with the old page. */
 const UI_STORAGE_KEY = "kenyer-ui-v1";
 const UNDO_MS = 8_000;
 const CLOCK_TICK_MS = 30_000;
@@ -36,10 +36,10 @@ const state = {
   /** @type {Record<string, Progress>} */
   progress: Object.fromEntries(RECIPE_IDS.map(id => [id, restoreProgress(RECIPES[id], readJson(RECIPES[id].key))])),
   prefs: loadPrefs(),
-  /** Lenyitott tipp-panelek, „receptId:lépésId” formában. Nem mentődik. */
+  /** Open tip panels, as "recipeId:stepId". Not saved. */
   tipsOpen: new Set(),
   confirmingReset: false,
-  /** Melyik fül változatválasztója van épp kirajzolva. */
+  /** The tab whose variant picker is currently rendered. */
   renderedGroup: "",
   /** @type {{ recipeId: string, previous: Progress, stepId: string, timer: ReturnType<typeof setTimeout> } | null} */
   undo: null,
@@ -66,7 +66,7 @@ const sync = connectAccountSync({
   },
 });
 
-/* ---------- Állapotváltások ---------- */
+/* ---------- State changes ---------- */
 
 /** @param {string} recipeId @param {Progress} progress */
 function setProgress(recipeId, progress) {
@@ -90,7 +90,7 @@ function setUi(ui) {
 }
 
 /**
- * @param {string} name  Fül azonosító vagy régi link (pl. „kovaszos”).
+ * @param {string} name  Tab id or legacy link (e.g. "kovaszos").
  * @param {{ updateHash?: boolean }} [options]
  */
 function goTo(name, { updateHash = true } = {}) {
@@ -101,7 +101,7 @@ function goTo(name, { updateHash = true } = {}) {
   setUi(ui);
 }
 
-/* ---------- Visszavonás ---------- */
+/* ---------- Undo ---------- */
 
 /** @param {string} recipeId @param {Progress} previous @param {string} stepId */
 function offerUndo(recipeId, previous, stepId) {
@@ -128,7 +128,7 @@ function applyUndo() {
   scrollToStep(stepId);
 }
 
-/* ---------- Kirajzolás ---------- */
+/* ---------- Rendering ---------- */
 
 function render() {
   const { tab, variantId, recipeId } = resolveView(state.ui);
@@ -175,8 +175,8 @@ function render() {
 }
 
 /**
- * Újrarajzolás után a fókusz ugyanarra a gombra kerül vissza, így billentyűzettel is
- * folyamatosan lehet pipálni.
+ * After a re-render, focus returns to the same button, so keyboard users can keep
+ * checking items without losing their place.
  * @param {HTMLElement} container
  * @param {() => void} draw
  */
@@ -191,7 +191,7 @@ function keepFocus(container, draw) {
 function focusSelector(el) {
   const { action, id, reset } = el.dataset;
   if (action && id) return `[data-action="${action}"][data-id="${CSS.escape(id)}"]`;
-  // A megerősítésnél a „Mégse” kapja a fókuszt, nem a törlés.
+  // When confirming, focus goes to "Mégse" (cancel), not to the delete button.
   if (reset) return `[data-reset="cancel"], [data-reset="ask"]`;
   return null;
 }
@@ -202,7 +202,7 @@ function scrollToStep(stepId, block = "nearest") {
   document.getElementById(`step-${stepId}`)?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block });
 }
 
-/* ---------- Párbeszédablakok ---------- */
+/* ---------- Dialogs ---------- */
 
 /** @param {HTMLDialogElement} dialog */
 function openDialog(dialog) {
@@ -224,7 +224,7 @@ function openSettings() {
   openDialog(dom.settings);
 }
 
-/* ---------- Események ---------- */
+/* ---------- Events ---------- */
 
 dom.tabs.innerHTML = tabsHtml(TABS);
 
@@ -304,14 +304,14 @@ dom.settingsForm.addEventListener("submit", event => {
   savePrefs({ starterName: dom.starterName.value, keepAwake: dom.keepAwake.checked });
   state.prefs = loadPrefs();
   wakeLock.set(state.prefs.keepAwake);
-  state.renderedGroup = ""; // a változatok felirata is tartalmazhatja a nevet
+  state.renderedGroup = ""; // variant labels may contain the starter's name too
   closeDialog(dom.settings);
   render();
 });
 
 window.addEventListener("hashchange", () => goTo(location.hash.slice(1), { updateHash: false }));
 
-// Az esedékességek („még 12 perc”) frissítése, és visszatéréskor azonnal.
+// Refresh the due times ("még 12 perc") periodically, and right away when the page becomes visible again.
 setInterval(() => {
   if (document.visibilityState !== "visible") return;
   const { recipeId } = resolveView(state.ui);
@@ -319,11 +319,11 @@ setInterval(() => {
 }, CLOCK_TICK_MS);
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") render(); });
 
-/* ---------- Indulás ---------- */
+/* ---------- Startup ---------- */
 
 goTo(location.hash.slice(1) || state.ui.tab, { updateHash: false });
 {
-  // Visszatéréskor oda ugrunk, ahol tartasz.
+  // On a return visit, jump to the step the user is on.
   const { recipeId } = resolveView(state.ui);
   const { open } = state.progress[recipeId];
   if (open && open !== RECIPES[recipeId].steps[0].id) scrollToStep(open, "start");

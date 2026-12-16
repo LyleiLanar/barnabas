@@ -1,4 +1,4 @@
-/** A felület állandó szövegei egy helyen. */
+/** The UI's fixed strings, kept in one place. */
 
 /** @type {Record<import("../core/account-sync.js").SyncStatus, string>} */
 export const SYNC_MESSAGES = {

@@ -1,11 +1,11 @@
-/* Alap: a claude.ai is ezt adja az oldal köré, GitHub Pages-en viszont nekünk kell. */
+/* Base: claude.ai provides these around the page itself, but on GitHub Pages we have to. */
 :root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0}
 img{max-width:100%}
 [hidden]:not([hidden=until-found i]){display:none!important}
 
-/* Layout: egyetlen keskeny oszlop, felül fülek és haladásjelző, alatta lenyitható lépéskártyák */
+/* Layout: a single narrow column, tabs and progress bar on top, collapsible step cards below */
 :root{
   --bg:#f4f3ef; --surface:#ffffff; --line:#e3ded4; --fg:#2a211b; --muted:#73685c;
   --accent:#b8701a; --accent-ink:#8f5410; --accent-soft:#f6e7cf; --done:#4e7b47; --done-soft:#e3eedf;
@@ -105,36 +105,34 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent-ink);out
   .toggle .time-inline{display:block}
 }
 
-/* Fejléc gombok */
 .topbar{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .actions{display:flex;gap:6px;flex:none}
 .icon-btn{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:inherit;font-size:19px;font-weight:600;cursor:pointer}
 .icon-btn svg{width:22px;height:22px}
 
-/* Ugrás oda, ahol tartasz */
+/* "Jump to where you left off" link */
 .jump{align-self:flex-start;min-height:44px;margin-top:-8px;padding:8px 0;border:0;background:none;color:var(--accent-ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 
-/* Kész lépés: tömör, egysoros */
+/* Done step: compact, single line */
 .step.is-done .toggle{padding-block:9px}
 .step.is-done .num{display:none}
 
-/* Időpontok a tételeken */
+/* Done and due times on checklist items */
 .subcheck{flex-wrap:wrap}
 .subcheck .lbl{flex:1;min-width:0}
 .meta{font-size:12.5px;font-weight:500;font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
 .meta.due{flex-basis:100%;margin-left:32px;color:var(--accent-ink)}
 .meta.due.is-ready{flex-basis:auto;color:var(--surface);background:var(--accent-ink);border-radius:99px;padding:2px 9px}
 
-/* Visszavonás üzenet */
+/* Undo toast */
 .toast{position:fixed;z-index:20;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));width:max-content;max-width:calc(100% - 32px);display:flex;align-items:center;gap:12px;padding:8px 8px 8px 18px;border-radius:99px;background:var(--fg);color:var(--bg);box-shadow:0 6px 24px rgb(0 0 0 / .25);font-size:14px}
 .toast span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .toast .btn{background:var(--bg);color:var(--fg);border-color:transparent;font-weight:600}
 
-/* Párbeszédablakok */
 .dialog{width:min(560px, calc(100% - 32px));max-height:calc(100% - 48px);padding:0;overflow:hidden;border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--fg)}
 .dialog::backdrop{background:rgb(0 0 0 / .45)}
 .dialog h2{font-family:var(--display);font-weight:700;font-size:24px;margin:0;padding:20px 20px 0}
-/* A fejléc és a gombok mindig látszanak, csak a tartalom görög. */
+/* The title and the buttons stay visible; only the content scrolls. */
 .dialog[open],#settingsForm{display:flex;flex-direction:column;min-height:0}
 #settingsForm{flex:1}
 .dialog-body{padding:8px 20px 4px;display:flex;flex-direction:column;gap:10px;font-size:15px;overflow-y:auto;min-height:0;flex:1}

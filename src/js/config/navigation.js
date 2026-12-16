@@ -1,18 +1,18 @@
 /**
- * A fülek és a változatválasztók leírása. A felület ebből épül fel,
- * és ebből dől el, melyik recept látszik.
+ * Tabs and variant pickers. The UI is built from this, and it decides which
+ * recipe is shown.
  *
- * `uiKey`: melyik mezőben tárolódik a fülön kiválasztott változat a felület
- * állapotában. A meglévő mentett állapottal kompatibilis, ezért ne nevezd át.
+ * `uiKey`: the field of the UI state that stores the variant chosen on the tab.
+ * It matches existing saved state, so do not rename it.
  *
  * @typedef {{ id: string, label: string, recipe: string }} Variant
  * @typedef {object} Tab
- * @property {string} id          A fül azonosítója, egyben az URL-ben a #hash.
- * @property {string} label       A fül felirata.
- * @property {string} title       A nagy cím, amikor a fül aktív.
- * @property {string} groupLabel  A változatválasztó akadálymentes neve.
+ * @property {string} id          Also the #hash in the URL.
+ * @property {string} label
+ * @property {string} title       The main heading while the tab is active.
+ * @property {string} groupLabel  Accessible name of the variant picker.
  * @property {string} uiKey
- * @property {Variant[]} variants Az első az alapértelmezett.
+ * @property {Variant[]} variants The first one is the default.
  */
 
 /** @type {readonly Tab[]} */
@@ -50,7 +50,7 @@ export const TABS = Object.freeze([
 ]);
 
 /**
- * Régi linkek (#kovaszos, #eleszto, #barnabas), amelyek még az önálló fülek idejéből valók.
+ * Old links (#kovaszos, #eleszto, #barnabas) from when these were separate tabs.
  * @type {Readonly<Record<string, { tab: string, variant: string }>>}
  */
 export const LEGACY_ROUTES = Object.freeze({
