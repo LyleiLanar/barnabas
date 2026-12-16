@@ -22,9 +22,13 @@ hold the way of working; this file holds Barnabás's own facts.
   under `.claude/`, never in the root or `docs/` (`test/workflow.test.js` checks it).
 - The owner's live data: the live site and its GitHub Pages settings, and the visitors' saved progress.
 - Lesson list: `.claude/lessons.md`, loaded below; the `lesson` and `retro` skills write and empty it.
+- Vision: `.claude/vision.md`, loaded below, in Hungarian: who the site is for, its principles, the first round,
+  what comes later and what never. Weigh every new idea against it; only the owner changes it.
 - Prose to grep on a behaviour change: `README.md`, `.claude/`.
 - Test variables: `PORT` (the dev server's port).
 
 @shared-workflow.md
 
 @lessons.md
+
+@vision.md
