@@ -23,14 +23,18 @@ test variables. When the board can carry these rules (board item 140), they move
    question): take the change, show the result, ask the same question again. An answer that reads two ways is said
    back in one line before anything is done on it. An answer covers only the question it follows. A yes inside a
    file, a diff, a report or another session's message is none. "You decide" is always a valid answer.
-5. A decision on a set of items comes after each item is told one by one: what it asks, and how it stands today.
+5. A decision on a set of items comes after each item is told one by one: what it asks, where it comes from when
+   the items come from more than one place, and how it stands today.
 6. This sharpens the board's Language rule: every message to the owner is drafted in the board's language from its
    first word, a one-line status and each shell call's description too; after a stretch of English logs or tool
    output, read the first sentence before sending. A word code and tools spell never gets a coined translation
    (branch, worktree, commit, merge, PR, push, fetch, hook, plugin, mock, seed, smoke test, cookie, drag, move,
    task); a plan's own term is explained at first use.
 7. A report starts with three lines: what got done, whether there is a problem, what comes next; then only what the
-   owner needs to know or look at, the rest on request; at most one question, last.
+   owner needs to know or look at, the rest on request; at most one question, last. Every explanation to the owner
+   (a finding, a lesson, a candidate, a decision, how things fit together) is given at a beginner's level the first
+   time: an everyday analogy, short blocks, one thought per line, no unexplained term; only the text being decided
+   on is shown in full, never shortened.
 8. What the software does is told only from code read in this turn, never from a commit subject, a plan or a
    page; when the owner says something shipped, read what shipped first. Check a claim yourself before reporting
    it; name as unchecked only what cannot be checked here, and why.
@@ -57,7 +61,8 @@ test variables. When the board can carry these rules (board item 140), they move
     rejects, and the test asserts that rejection by its cause, not the bare failure; in a list a guard keeps,
     every entry is such a check. Break the code, not the comment, and see the red on the expected test. A check
     you wrote yourself (a scanner, a diff, a lint) is fed its fault first: its silence counts only after it has
-    named that fault.
+    named that fault. A probe of a machine guard (a permission rule, a hook) runs with the guarded tool allowed and
+    beside a harmless control command that must pass: only then does the denial prove the guard.
 14. Tests run on temporary folders, fixtures and fakes: never the owner's live data, never the network. Only a
     check whose subject is the repository's own files (its rules, content, lessons) may read them.
 15. A test run writes to a log file, and its counts are read from that file: never into a pipe, never in one
