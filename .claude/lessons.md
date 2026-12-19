@@ -35,3 +35,10 @@ Entry format, newest last:
   and the owner asked to see them again one by one, then changed one of them on the way.
 - Do instead: show a new item's page alone, ask the yes for that one item, add it, and only then show the next.
 - Repeats: shared workflow rule 5 (a decision on a set comes after each item is told one by one).
+
+## 2026-12-19 Close outcome proposed past the board's length limit
+
+- What happened: the owner approved a closing sentence for item 228 that `kandem_close` then refused (`outcome`:
+  at most 200 characters), so the owner had to approve a shorter sentence a second time.
+- Do instead: keep a proposed close outcome within 200 characters, and count them before asking the owner.
+- Repeats: 2026-12-16 Board field value proposed without checking what the board accepts.
