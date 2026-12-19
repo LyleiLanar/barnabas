@@ -5,13 +5,15 @@ A static Hungarian baking site: step-by-step recipes with steps to tick off. The
 as the live site. What the site does is in `README.md`. The board's rules and the shared workflow (loaded below)
 hold the way of working; this file holds Barnabás's own facts.
 
-- Branches: `dev` is the integration branch, and this checkout stays on it. A task runs in
-  `.claude/worktrees/<id>-<slug>` on a branch `<id>-<slug>` from `dev`; there are no packages to install. When the
-  owner asks for the merge, merge it into `dev` in this checkout with `--no-ff`, run the checks there, then remove
-  the worktree and its branch.
-- Checks: `npm test`. It also fails when the built files are stale: then `npm run build` and commit the result.
-  CI runs `node --test` on every push and pull request.
-- Gates beyond the shared ones: merging `dev` into `main` (it publishes the live site), a change to
+- Branches: `dev` is the integration branch, and this checkout stays on it; nothing is committed straight onto
+  `dev` or `main`. A task runs in `.claude/worktrees/<id>-<slug>` on a branch `<id>-<slug>` from `dev`; there are
+  no packages to install. It reaches `dev` by a pull request the owner merges with a merge commit, as the board's
+  Finish the work says. After that merge, remove the worktree and the local branch.
+- Checks, also what a pull request needs before it is offered (until a lane prompt holds it): `npm test`. It also
+  fails when the built files are stale: then `npm run build` and commit the result. CI runs `node --test` on every
+  push and pull request: tell the owner its result with the pull request.
+- Gates beyond the shared ones: a release (a pull request from `dev` into `main`) and a hotfix's pull request into
+  `main`, both by the board's steps (Finish the work, Start by kind), as `main` is the live site; a change to
   `.claude/settings.json`.
 - Storage: Barnabás keeps nothing outside the visitor's browser: no outside service, no server. The one exception
   is the claude.ai version's existing account save (`src/js/core/account-sync.js`). A new place needs the owner's
