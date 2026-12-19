@@ -1,12 +1,17 @@
 ---
 name: retro
-description: Turn the open lessons in .claude/lessons.md into lasting workflow changes, as the shared workflow's rules 21-24 say. Use on the owner's yes, offered from five open lessons on, before merging dev into main, or when the owner asks to improve the workflow.
+description: Turn the open lessons in .claude/lessons.md into lasting workflow changes, as the shared workflow's rules 21-24 say. Use on the owner's yes, offered from five open lessons on, before a release into main, or when the owner asks to improve the workflow.
 ---
 
 # Retro: make the lessons stick
 
 How a lesson is weighed, raised one step, and offered as a shared candidate is in `.claude/shared-workflow.md`
 (rules 22-24). In Barnabás:
+
+## 0. Branch
+
+The retro runs on a branch `retro-<date>` from `dev`, in its own worktree under `.claude/worktrees/`, and reaches
+`dev` by its own pull request, which the owner merges. Never on `dev` or `main`.
 
 ## 1. Gather
 
@@ -31,7 +36,7 @@ item.
 ## 3. Check and commit
 
 - `npm test`; a retro that changed only Markdown runs `node --test test/workflow.test.js`, into a log file.
-- Commit on `dev` as `Retro: <what changed, in a few words>`.
+- Commit on the retro's branch as `Retro: <what changed, in a few words>`.
 
 ## 4. Report, in Hungarian
 
