@@ -10,8 +10,8 @@ hold the way of working; this file holds Barnabás's own facts.
   no packages to install. It reaches `dev` by a pull request the owner merges with a merge commit, as the board's
   Finish the work says. After that merge, remove the worktree and the local branch.
 - Checks, also what a pull request needs before it is offered (until a lane prompt holds it): `npm test`. It also
-  fails when the built files are stale: then `npm run build` and commit the result. CI runs `node --test` on every
-  push and pull request: tell the owner its result with the pull request.
+  fails when the built files are stale: then `npm run build` and commit the result. CI runs `node --test` on pull
+  requests only, never on a push: tell the owner its result with the pull request.
 - Gates beyond the shared ones: a release (a pull request from `dev` into `main`) and a hotfix's pull request into
   `main`, both by the board's steps (Finish the work, Start by kind), as `main` is the live site; a change to
   `.claude/settings.json`.
